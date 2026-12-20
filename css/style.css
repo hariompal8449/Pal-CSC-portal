@@ -877,3 +877,97 @@ body.dark-theme .sarkari-links-table tbody td a,
 html.dark-theme .sarkari-links-table tbody td a {
   color: #60a5fa;
 }
+
+/* Major Online Services grid (responsive cards) */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Individual service card (video jaisa white shadow card) */
+.service-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #111c9e; /* <-- CHANGE 1: Green top line */
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+  border-top-color: #111c9e; /* <-- CHANGE 2: Hover par top line blue */
+}
+
+/* Top icon styling */
+.service-icon {
+  font-size: 2rem;
+  color: #ea580c;
+  margin-bottom: 12px;
+}
+
+/* Card title */
+.service-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #d97706;
+}
+
+/* Card description */
+.service-desc {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #475569;
+  flex: 1;
+}
+
+/* Full-width green "View Service" button */
+.service-btn {
+  width: 100%;
+  box-sizing: border-box;
+  background: #15803d;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Hover par green se blue (baaki cards jaisa) */
+.service-btn:hover,
+.service-btn:focus-visible {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* Dark mode support (existing theme toggle ke saath sync) */
+body.dark-theme .service-card,
+html.dark-theme .service-card {
+  background: #1e293b;
+  border-color: #334155;
+  border-top-color: #22c55e; /* <-- CHANGE 3: Dark mode top line */
+}
+
+body.dark-theme .service-desc,
+html.dark-theme .service-desc {
+  color: #cbd5e1;
+}
+
+body.dark-theme .service-btn:hover,
+html.dark-theme .service-btn:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
