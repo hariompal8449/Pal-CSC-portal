@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Splitter | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 860px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .upload-box { border: 2px dashed #15803d; border-radius: 8px; padding: 16px; background: #f8fafc; }
+    body.dark-theme .upload-box, html.dark-theme .upload-box { background: #0f172a; border-color: #22c55e; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+    .controls label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+    .controls input[type="text"], .controls select {
+      padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls input[type="text"], html.dark-theme .controls input[type="text"],
+    body.dark-theme .controls select, html.dark-theme .controls select {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 12px; font-weight: 600; color: #ea580c; min-height: 20px; }
+    .results-list { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .result-item {
+      border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; background: #f8fafc;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    body.dark-theme .result-item, html.dark-theme .result-item { background: #0f172a; border-color: #334155; }
+    .dl-link {
+      display: inline-block; text-align: center; background: #15803d; color: #fff;
+      text-decoration: none; padding: 7px 10px; border-radius: 6px; font-weight: 700; font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">PDF Splitter (Extract Pages)</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="upload-box">
+        <label style="display:flex; flex-direction:column; gap:8px; font-weight:700;">
+          <span>Select PDF File</span>
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
+        </label>
+        <div id="pdfInfo" style="margin-top:8px; font-size:0.92rem;"></div>
+      </div>
+
+      <div class="controls">
+        <label>
+          Page Ranges (e.g. <code>1-3, 5, 7-8</code>)
+          <input type="text" id="rangeInput" placeholder="1-2, 4" />
+        </label>
+        <label>
+          Output File Name
+          <input type="text" id="outName" value="extracted-pages" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="extractRangeBtn">
+          <i class="fa-solid fa-scissors"></i> Extract Selected PDF
+        </button>
+        <button type="button" class="btn-blue" id="splitAllBtn">
+          <i class="fa-solid fa-copy"></i> Split Every Page (Individual PDFs)
+        </button>
+        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+      <div class="results-list" id="resultsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const pdfInput = document.getElementById('pdfInput');
+    const pdfInfo = document.getElementById('pdfInfo');
+    const rangeInput = document.getElementById('rangeInput');
+    const outNameEl = document.getElementById('outName');
+    const extractRangeBtn = document.getElementById('extractRangeBtn');
+    const splitAllBtn = document.getElementById('splitAllBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const resultsList = document.getElementById('resultsList');
+
+    let loadedBytes = null;
+    let totalPages = 0;
+
+    function sanitizeName(name) {
+      return (name || 'extracted-pages')
+        .trim()
+        .replace(/[^a-zA-Z0-9-_]+/g, '-')
+        .replace(/\.pdf$/i, '') || 'extracted-pages';
+    }
+
+    function parsePageRanges(expr, maxPages) {
+      const cleaned = expr.replace(/\s+/g, '');
+      if (!cleaned) return [];
+
+      const pages = new Set();
+      const parts = cleaned.split(',');
+
+      for (const part of parts) {
+        if (!part) continue;
+        if (part.includes('-')) {
+          const [startStr, endStr] = part.split('-');
+          const start = Number(startStr);
+          const end = Number(endStr);
+          if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end > maxPages || start > end) {
+            throw new Error(`Invalid range: ${part}`);
+          }
+          for (let p = start; p <= end; p++) pages.add(p - 1);
+        } else {
+          const p = Number(part);
+          if (!Number.isInteger(p) || p < 1 || p > maxPages) {
+            throw new Error(`Invalid page number: ${part}`);
+          }
+          pages.add(p - 1);
+        }
+      }
+      return Array.from(pages).sort((a, b) => a - b);
+    }
+
+    pdfInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      resultsList.innerHTML = '';
+      statusMsg.textContent = '';
+
+      if (!file) {
+        loadedBytes = null;
+        totalPages = 0;
+        pdfInfo.textContent = '';
+        return;
+      }
+
+      if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+        statusMsg.textContent = 'pdf-lib load nahi hui—internet check karke refresh karein.';
+        return;
+      }
+
+      try {
+        loadedBytes = await file.arrayBuffer();
+        const doc = await window.PDFLib.PDFDocument.load(loadedBytes, { ignoreEncryption: true });
+        totalPages = doc.getPageCount();
+        pdfInfo.textContent = `File: ${file.name} • Total Pages: ${totalPages}`;
+        rangeInput.placeholder = `1-${Math.min(2, totalPages)}`;
+      } catch (err) {
+        loadedBytes = null;
+        totalPages = 0;
+        pdfInfo.textContent = '';
+        statusMsg.textContent = 'PDF read nahi ho payi—shayad password-protected ya corrupted hai.';
+      }
+    });
+
+    extractRangeBtn.addEventListener('click', async () => {
+      if (!loadedBytes || !totalPages) {
+        statusMsg.textContent = 'Pehle ek valid PDF file select karein.';
+        return;
+      }
+
+      let indices;
+      try {
+        indices = parsePageRanges(rangeInput.value, totalPages);
+      } catch (err) {
+        statusMsg.textContent = `${err.message} (1 se ${totalPages} ke beech likhein).`;
+        return;
+      }
+
+      if (!indices.length) {
+        statusMsg.textContent = `Kam se kam ek page ya range likhein (example: 1-${Math.min(2, totalPages)}).`;
+        return;
+      }
+
+      resultsList.innerHTML = '';
+      statusMsg.textContent = 'Selected pages extract ho rahe hain...';
+
+      try {
+        const { PDFDocument } = window.PDFLib;
+        const srcDoc = await PDFDocument.load(loadedBytes);
+        const outDoc = await PDFDocument.create();
+        const copied = await outDoc.copyPages(srcDoc, indices);
+        copied.forEach((page) => outDoc.addPage(page));
+
+        const bytes = await outDoc.save();
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const base = sanitizeName(outNameEl.value);
+
+        const card = document.createElement('div');
+        card.className = 'result-item';
+        card.innerHTML = `
+          <strong>${indices.length} Page(s) Extracted</strong>
+          <small>Pages: ${indices.map((i) => i + 1).join(', ')}</small>
+          <a class="dl-link" href="${url}" download="${base}.pdf">Download ${base}.pdf</a>
+        `;
+        resultsList.appendChild(card);
+        statusMsg.textContent = 'Extracted PDF ready hai!';
+      } catch (err) {
+        statusMsg.textContent = 'Split fail hua—password-protected PDF support nahi hoti.';
+      }
+    });
+
+    splitAllBtn.addEventListener('click', async () => {
+      if (!loadedBytes || !totalPages) {
+        statusMsg.textContent = 'Pehle ek valid PDF file select karein.';
+        return;
+      }
+
+      resultsList.innerHTML = '';
+      statusMsg.textContent = `Sabhi ${totalPages} pages split ho rahe hain...`;
+
+      try {
+        const { PDFDocument } = window.PDFLib;
+        const srcDoc = await PDFDocument.load(loadedBytes);
+        const base = sanitizeName(outNameEl.value);
+
+        for (let i = 0; i < totalPages; i++) {
+          const singleDoc = await PDFDocument.create();
+          const [copied] = await singleDoc.copyPages(srcDoc, [i]);
+          singleDoc.addPage(copied);
+
+          const bytes = await singleDoc.save();
+          const blob = new Blob([bytes], { type: 'application/pdf' });
+          const url = URL.createObjectURL(blob);
+
+          const card = document.createElement('div');
+          card.className = 'result-item';
+          card.innerHTML = `
+            <strong>Page ${i + 1}</strong>
+            <a class="dl-link" href="${url}" download="${base}-page-${i + 1}.pdf">Download Page ${i + 1}</a>
+          `;
+          resultsList.appendChild(card);
+        }
+        statusMsg.textContent = `Done! ${totalPages} individual PDFs ready hain.`;
+      } catch (err) {
+        statusMsg.textContent = 'Split fail hua—password-protected PDF support nahi hoti.';
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      pdfInput.value = '';
+      rangeInput.value = '';
+      pdfInfo.textContent = '';
+      resultsList.innerHTML = '';
+      statusMsg.textContent = '';
+      loadedBytes = null;
+      totalPages = 0;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR Text Extractor | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 900px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .controls label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+    .controls select, .controls input[type="file"] {
+      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls select, html.dark-theme .controls select,
+    body.dark-theme .controls input[type="file"], html.dark-theme .controls input[type="file"] {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .preview-wrap { margin: 12px 0; text-align: center; }
+    .preview-wrap img { max-width: 100%; max-height: 260px; border-radius: 8px; border: 1px solid #cbd5e1; }
+    .progress-bar { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .progress-fill { height: 100%; width: 0%; background: #15803d; transition: width 0.2s ease; }
+    textarea#ocrOutput {
+      width: 100%; min-height: 230px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92rem;
+      background: #f8fafc; color: #0f172a; resize: vertical; box-sizing: border-box;
+    }
+    body.dark-theme textarea#ocrOutput, html.dark-theme textarea#ocrOutput {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 8px; font-weight: 600; color: #ea580c; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">OCR Text Extractor</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="controls">
+        <label>
+          Upload Image (JPG / PNG / WEBP)
+          <input type="file" id="ocrInput" accept="image/jpeg,image/jpg,image/png,image/webp" />
+        </label>
+        <label>
+          Language
+          <select id="ocrLang">
+            <option value="eng" selected>English</option>
+            <option value="hin+eng">Hindi + English</option>
+            <option value="hin">Hindi</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="preview-wrap" id="previewWrap" style="display:none;">
+        <img id="previewImg" alt="Selected document preview" />
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="runOcrBtn">
+          <i class="fa-solid fa-text-height"></i> Extract Text
+        </button>
+        <button type="button" class="btn-blue" id="copyBtn">
+          <i class="fa-regular fa-copy"></i> Copy Text
+        </button>
+        <button type="button" class="btn-secondary" id="downloadTxtBtn">
+          <i class="fa-solid fa-file-lines"></i> Download .txt
+        </button>
+        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+
+      <textarea id="ocrOutput" placeholder="Extracted text yahan aayega..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    const ocrInput = document.getElementById('ocrInput');
+    const ocrLang = document.getElementById('ocrLang');
+    const previewWrap = document.getElementById('previewWrap');
+    const previewImg = document.getElementById('previewImg');
+    const runOcrBtn = document.getElementById('runOcrBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadTxtBtn = document.getElementById('downloadTxtBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const progressFill = document.getElementById('progressFill');
+    const statusMsg = document.getElementById('statusMsg');
+    const ocrOutput = document.getElementById('ocrOutput');
+
+    let selectedFile = null;
+
+    ocrInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      selectedFile = file;
+      const url = URL.createObjectURL(file);
+      previewImg.src = url;
+      previewWrap.style.display = 'block';
+      statusMsg.textContent = `Selected: ${file.name}. "Extract Text" par click karein.`;
+    });
+
+    runOcrBtn.addEventListener('click', async () => {
+      if (!selectedFile) {
+        statusMsg.textContent = 'Pehle ek image select karein.';
+        return;
+      }
+      if (!window.Tesseract) {
+        statusMsg.textContent = 'Tesseract.js load nahi hui—internet check karke refresh karein.';
+        return;
+      }
+
+      runOcrBtn.disabled = true;
+      progressFill.style.width = '5%';
+      statusMsg.textContent = 'OCR engine start ho raha hai...';
+
+      try {
+        const result = await window.Tesseract.recognize(selectedFile, ocrLang.value, {
+          logger: (m) => {
+            if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+              const pct = Math.round(m.progress * 100);
+              progressFill.style.width = `${pct}%`;
+              statusMsg.textContent = `Text extract ho raha hai... ${pct}%`;
+            } else if (m.status) {
+              statusMsg.textContent = `${m.status}...`;
+            }
+          }
+        });
+
+        ocrOutput.value = (result?.data?.text || '').trim();
+        progressFill.style.width = '100%';
+        statusMsg.textContent = 'OCR complete! Text copy ya download kar sakte hain.';
+      } catch (err) {
+        statusMsg.textContent = 'OCR fail hua—clear/high-contrast image try karein.';
+      } finally {
+        runOcrBtn.disabled = false;
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      if (!ocrOutput.value.trim()) {
+        statusMsg.textContent = 'Copy karne ke liye pehle text extract karein.';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(ocrOutput.value);
+        statusMsg.textContent = 'Text clipboard mein copy ho gaya.';
+      } catch (err) {
+        ocrOutput.select();
+        document.execCommand('copy');
+        statusMsg.textContent = 'Text copy ho gaya.';
+      }
+    });
+
+    downloadTxtBtn.addEventListener('click', () => {
+      if (!ocrOutput.value.trim()) {
+        statusMsg.textContent = 'Download karne ke liye pehle text extract karein.';
+        return;
+      }
+      const blob = new Blob([ocrOutput.value], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'extracted-text.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      statusMsg.textContent = 'extracted-text.txt download ho gayi.';
+    });
+
+    clearBtn.addEventListener('click', () => {
+      selectedFile = null;
+      ocrInput.value = '';
+      previewImg.src = '';
+      previewWrap.style.display = 'none';
+      ocrOutput.value = '';
+      progressFill.style.width = '0%';
+      statusMsg.textContent = '';
+    });
+  </script>
+</body>
+</html>

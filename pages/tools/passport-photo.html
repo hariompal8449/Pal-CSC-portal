@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passport Photo Maker | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 900px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { .grid-layout { grid-template-columns: 1fr; } }
+    .controls { display: flex; flex-direction: column; gap: 12px; }
+    .controls label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.92rem; }
+    .controls select, .controls input[type="file"], .controls input[type="number"] {
+      padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls select, html.dark-theme .controls select,
+    body.dark-theme .controls input[type="file"], html.dark-theme .controls input[type="file"],
+    body.dark-theme .controls input[type="number"], html.dark-theme .controls input[type="number"] {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .preview-box { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    canvas#photoCanvas {
+      border: 2px solid #15803d;
+      border-radius: 6px;
+      background: #f1f5f9;
+      max-width: 100%;
+      height: auto;
+      cursor: grab;
+    }
+    canvas#photoCanvas:active { cursor: grabbing; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { font-weight: 600; color: #ea580c; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">Passport Photo Maker</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="grid-layout">
+        <div class="controls">
+          <label>
+            Upload Photo (JPG / PNG)
+            <input type="file" id="photoInput" accept="image/jpeg,image/jpg,image/png,image/webp" />
+          </label>
+
+          <label>
+            Standard Size
+            <select id="sizePreset">
+              <option value="35x45" selected>India Passport (35 × 45 mm)</option>
+              <option value="51x51">USA / Visa (2 × 2 inch)</option>
+              <option value="35x35">Stamp Size (35 × 35 mm)</option>
+            </select>
+          </label>
+
+          <label>
+            Zoom: <span id="zoomVal">100%</span>
+            <input type="range" id="zoomRange" min="50" max="250" value="100" />
+          </label>
+
+          <label>
+            Brightness: <span id="brightVal">100%</span>
+            <input type="range" id="brightRange" min="70" max="140" value="100" />
+          </label>
+
+          <label>
+            Contrast: <span id="contrastVal">100%</span>
+            <input type="range" id="contrastRange" min="70" max="140" value="100" />
+          </label>
+
+          <label>
+            A4 Sheet Copies
+            <input type="number" id="copiesCount" min="1" max="24" value="8" />
+          </label>
+
+          <div class="actions">
+            <button type="button" class="btn-primary" id="downloadSingleBtn">
+              <i class="fa-solid fa-download"></i> Single Photo
+            </button>
+            <button type="button" class="btn-blue" id="downloadSheetBtn">
+              <i class="fa-solid fa-layer-group"></i> A4 Print Sheet
+            </button>
+            <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+          </div>
+
+          <div class="status-msg" id="statusMsg"></div>
+        </div>
+
+        <div class="preview-box">
+          <canvas id="photoCanvas" width="350" height="450"></canvas>
+          <small>Tip: Photo ko drag karke face center mein set karein.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const photoInput = document.getElementById('photoInput');
+    const sizePreset = document.getElementById('sizePreset');
+    const zoomRange = document.getElementById('zoomRange');
+    const brightRange = document.getElementById('brightRange');
+    const contrastRange = document.getElementById('contrastRange');
+    const copiesCount = document.getElementById('copiesCount');
+    const zoomVal = document.getElementById('zoomVal');
+    const brightVal = document.getElementById('brightVal');
+    const contrastVal = document.getElementById('contrastVal');
+    const statusMsg = document.getElementById('statusMsg');
+
+    const canvas = document.getElementById('photoCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let img = null;
+    let offsetX = 0;
+    let offsetY = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    function applyCanvasDimensions() {
+      const preset = sizePreset.value;
+      if (preset === '51x51') {
+        canvas.width = 400;
+        canvas.height = 400;
+      } else if (preset === '35x35') {
+        canvas.width = 350;
+        canvas.height = 350;
+      } else {
+        canvas.width = 350;
+        canvas.height = 450;
+      }
+      drawPhoto();
+    }
+
+    function drawPhoto() {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (!img) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Upload photo to preview', canvas.width / 2, canvas.height / 2);
+        return;
+      }
+
+      const zoom = Number(zoomRange.value) / 100;
+      const bright = Number(brightRange.value);
+      const contrast = Number(contrastRange.value);
+
+      const baseScale = Math.max(canvas.width / img.width, canvas.height / img.height);
+      const drawW = img.width * baseScale * zoom;
+      const drawH = img.height * baseScale * zoom;
+      const x = (canvas.width - drawW) / 2 + offsetX;
+      const y = (canvas.height - drawH) / 2 + offsetY;
+
+      ctx.save();
+      ctx.filter = `brightness(${bright}%) contrast(${contrast}%)`;
+      ctx.drawImage(img, x, y, drawW, drawH);
+      ctx.restore();
+    }
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const loaded = new Image();
+        loaded.onload = () => {
+          img = loaded;
+          offsetX = 0;
+          offsetY = 0;
+          statusMsg.textContent = 'Photo loaded. Drag karke position adjust karein.';
+          drawPhoto();
+        };
+        loaded.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!img) return;
+      isDragging = true;
+      dragStartX = e.clientX - offsetX;
+      dragStartY = e.clientY - offsetY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      offsetX = e.clientX - dragStartX;
+      offsetY = e.clientY - dragStartY;
+      drawPhoto();
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      isDragging = false;
+    });
+
+    function syncLabelsAndDraw() {
+      zoomVal.textContent = `${zoomRange.value}%`;
+      brightVal.textContent = `${brightRange.value}%`;
+      contrastVal.textContent = `${contrastRange.value}%`;
+      drawPhoto();
+    }
+
+    sizePreset.addEventListener('change', applyCanvasDimensions);
+    zoomRange.addEventListener('input', syncLabelsAndDraw);
+    brightRange.addEventListener('input', syncLabelsAndDraw);
+    contrastRange.addEventListener('input', syncLabelsAndDraw);
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      zoomRange.value = 100;
+      brightRange.value = 100;
+      contrastRange.value = 100;
+      offsetX = 0;
+      offsetY = 0;
+      syncLabelsAndDraw();
+      statusMsg.textContent = 'Settings reset ho gayi.';
+    });
+
+    document.getElementById('downloadSingleBtn').addEventListener('click', () => {
+      if (!img) {
+        statusMsg.textContent = 'Pehle photo upload karein.';
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = `passport-photo-${sizePreset.value}.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.95);
+      link.click();
+      statusMsg.textContent = 'Single passport photo download ho gayi.';
+    });
+
+    document.getElementById('downloadSheetBtn').addEventListener('click', () => {
+      if (!img) {
+        statusMsg.textContent = 'Pehle photo upload karein.';
+        return;
+      }
+      const count = Math.max(1, Math.min(24, Number(copiesCount.value) || 8));
+      const sheet = document.createElement('canvas');
+      // A4 approx at 150 DPI
+      sheet.width = 1240;
+      sheet.height = 1754;
+      const sctx = sheet.getContext('2d');
+      sctx.fillStyle = '#ffffff';
+      sctx.fillRect(0, 0, sheet.width, sheet.height);
+
+      const gap = 24;
+      const margin = 40;
+      const cols = 4;
+      const cellW = Math.floor((sheet.width - margin * 2 - gap * (cols - 1)) / cols);
+      const ratio = canvas.height / canvas.width;
+      const cellH = Math.round(cellW * ratio);
+
+      for (let i = 0; i < count; i++) {
+        const r = Math.floor(i / cols);
+        const c = i % cols;
+        const x = margin + c * (cellW + gap);
+        const y = margin + r * (cellH + gap);
+        if (y + cellH > sheet.height - margin) break;
+        sctx.drawImage(canvas, x, y, cellW, cellH);
+        sctx.strokeStyle = '#cbd5e1';
+        sctx.lineWidth = 2;
+        sctx.strokeRect(x, y, cellW, cellH);
+      }
+
+      const link = document.createElement('a');
+      link.download = `passport-a4-sheet-${count}-copies.jpg`;
+      link.href = sheet.toDataURL('image/jpeg', 0.95);
+      link.click();
+      statusMsg.textContent = `A4 print sheet (${count} copies) download ho gayi.`;
+    });
+
+    applyCanvasDimensions();
+  </script>
+</body>
+</html>

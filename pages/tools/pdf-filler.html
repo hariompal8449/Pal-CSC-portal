@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Form Filler | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 980px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .controls label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; }
+    .controls input, .controls select {
+      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls input, html.dark-theme .controls input,
+    body.dark-theme .controls select, html.dark-theme .controls select {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .fields-box {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
+      margin: 14px 0; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;
+    }
+    body.dark-theme .fields-box, html.dark-theme .fields-box { background: #0f172a; border-color: #334155; }
+    .stage-wrap {
+      margin-top: 14px; border: 2px solid #15803d; border-radius: 8px;
+      overflow: auto; max-height: 620px; background: #e2e8f0; padding: 12px; text-align: center;
+    }
+    .page-shell { position: relative; display: inline-block; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+    .page-shell canvas { display: block; cursor: crosshair; }
+    .stamp-tag {
+      position: absolute; transform: translate(-2px, -85%); pointer-events: none;
+      background: rgba(254, 240, 138, 0.85); color: #0f172a; border: 1px dashed #d97706;
+      padding: 1px 5px; border-radius: 3px; font-weight: 700; white-space: nowrap;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">PDF Form Filler</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="controls">
+        <label>
+          Upload PDF Form
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
+        </label>
+        <label>
+          Page Number
+          <select id="pageSelect" disabled><option value="1">Page 1</option></select>
+        </label>
+        <label>
+          Stamp Text (Flat / Scanned PDF)
+          <input type="text" id="stampText" placeholder="e.g. Hariom Pal / 12-05-2002" />
+        </label>
+        <label>
+          Font Size (pt)
+          <input type="number" id="fontSize" min="8" max="36" value="12" />
+        </label>
+      </div>
+
+      <div class="fields-box" id="acroFieldsBox" style="display:none;"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-blue" id="saveAcroBtn" style="display:none;">
+          <i class="fa-solid fa-file-pen"></i> Save Form Fields PDF
+        </button>
+        <button type="button" class="btn-primary" id="exportStampedBtn">
+          <i class="fa-solid fa-download"></i> Download Stamped PDF
+        </button>
+        <button type="button" class="btn-secondary" id="undoStampBtn">Undo Last Stamp</button>
+        <button type="button" class="btn-secondary" id="clearStampsBtn">Clear Stamps</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+
+      <div class="stage-wrap">
+        <div class="page-shell" id="pageShell">
+          <canvas id="pdfCanvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const pdfInput = document.getElementById('pdfInput');
+    const pageSelect = document.getElementById('pageSelect');
+    const stampText = document.getElementById('stampText');
+    const fontSizeEl = document.getElementById('fontSize');
+    const acroFieldsBox = document.getElementById('acroFieldsBox');
+    const saveAcroBtn = document.getElementById('saveAcroBtn');
+    const exportStampedBtn = document.getElementById('exportStampedBtn');
+    const undoStampBtn = document.getElementById('undoStampBtn');
+    const clearStampsBtn = document.getElementById('clearStampsBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const pageShell = document.getElementById('pageShell');
+    const canvas = document.getElementById('pdfCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let pdfBytes = null;
+    let pdfJsDoc = null;
+    let currentPageNum = 1;
+    let currentViewport = null;
+    let acroInputs = [];
+    let stamps = []; // { page, xNorm, yNorm, text, size }
+
+    function renderOverlayTags() {
+      pageShell.querySelectorAll('.stamp-tag').forEach((el) => el.remove());
+      stamps
+        .filter((s) => s.page === currentPageNum)
+        .forEach((s) => {
+          const tag = document.createElement('div');
+          tag.className = 'stamp-tag';
+          tag.style.left = `${s.xNorm * canvas.width}px`;
+          tag.style.top = `${s.yNorm * canvas.height}px`;
+          tag.style.fontSize = `${s.size}px`;
+          tag.textContent = s.text;
+          pageShell.appendChild(tag);
+        });
+    }
+
+    async function renderPage(pageNum) {
+      if (!pdfJsDoc) return;
+      currentPageNum = pageNum;
+      const page = await pdfJsDoc.getPage(pageNum);
+      currentViewport = page.getViewport({ scale: 1.35 });
+      canvas.width = Math.round(currentViewport.width);
+      canvas.height = Math.round(currentViewport.height);
+      await page.render({ canvasContext: ctx, viewport: currentViewport }).promise;
+      renderOverlayTags();
+    }
+
+    async function detectAcroFields(bytes) {
+      acroFieldsBox.innerHTML = '';
+      acroFieldsBox.style.display = 'none';
+      saveAcroBtn.style.display = 'none';
+      acroInputs = [];
+
+      if (!window.PDFLib || !window.PDFLib.PDFDocument) return;
+      try {
+        const doc = await window.PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+        const form = doc.getForm();
+        const fields = form.getFields();
+        if (!fields.length) return;
+
+        fields.slice(0, 30).forEach((field) => {
+          const name = field.getName();
+          const wrap = document.createElement('label');
+          wrap.style.display = 'flex';
+          wrap.style.flexDirection = 'column';
+          wrap.style.gap = '4px';
+          wrap.style.fontSize = '0.85rem';
+          wrap.style.fontWeight = '600';
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.dataset.fieldName = name;
+          inp.placeholder = name;
+          try {
+            if (typeof field.getText === 'function') inp.value = field.getText() || '';
+          } catch (e) {}
+
+          wrap.append(name, inp);
+          acroFieldsBox.appendChild(wrap);
+          acroInputs.push(inp);
+        });
+
+        acroFieldsBox.style.display = 'grid';
+        saveAcroBtn.style.display = 'inline-block';
+      } catch (e) {}
+    }
+
+    pdfInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      stamps = [];
+      statusMsg.textContent = 'PDF load ho rahi hai...';
+
+      pdfBytes = await file.arrayBuffer();
+      pdfJsDoc = await pdfjsLib.getDocument({ data: pdfBytes.slice(0) }).promise;
+
+      pageSelect.innerHTML = '';
+      for (let i = 1; i <= pdfJsDoc.numPages; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `Page ${i} / ${pdfJsDoc.numPages}`;
+        pageSelect.appendChild(opt);
+      }
+      pageSelect.disabled = false;
+
+      await detectAcroFields(pdfBytes);
+      await renderPage(1);
+
+      statusMsg.textContent =
+        acroInputs.length
+          ? `${acroInputs.length} editable form fields mile. Ya page par click karke text stamp karein.`
+          : 'Flat/Scanned PDF: "Stamp Text" likhein aur page par click karke place karein.';
+    });
+
+    pageSelect.addEventListener('change', () => {
+      renderPage(Number(pageSelect.value) || 1);
+    });
+
+    canvas.addEventListener('click', (e) => {
+      if (!pdfJsDoc) return;
+      const text = stampText.value.trim();
+      if (!text) {
+        statusMsg.textContent = 'Pehle "Stamp Text" box mein text likhein, phir page par click karein.';
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const xNorm = (e.clientX - rect.left) / rect.width;
+      const yNorm = (e.clientY - rect.top) / rect.height;
+      const size = Math.max(8, Math.min(36, Number(fontSizeEl.value) || 12));
+
+      stamps.push({ page: currentPageNum, xNorm, yNorm, text, size });
+      renderOverlayTags();
+      statusMsg.textContent = `Page ${currentPageNum} par text place ho gaya (${stamps.length} total).`;
+    });
+
+    undoStampBtn.addEventListener('click', () => {
+      stamps.pop();
+      renderOverlayTags();
+      statusMsg.textContent = 'Last stamp undo ho gaya.';
+    });
+
+    clearStampsBtn.addEventListener('click', () => {
+      stamps = [];
+      renderOverlayTags();
+      statusMsg.textContent = 'Sab stamps clear ho gaye.';
+    });
+
+    saveAcroBtn.addEventListener('click', async () => {
+      if (!pdfBytes || !window.PDFLib) return;
+      try {
+        const { PDFDocument } = window.PDFLib;
+        const doc = await PDFDocument.load(pdfBytes);
+        const form = doc.getForm();
+        acroInputs.forEach((inp) => {
+          try {
+            form.getTextField(inp.dataset.fieldName).setText(inp.value);
+          } catch (e) {}
+        });
+        const out = await doc.save();
+        const blob = new Blob([out], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'filled-form.pdf';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        statusMsg.textContent = 'filled-form.pdf download ho gayi!';
+      } catch (e) {
+        statusMsg.textContent = 'Form fields save nahi ho sake.';
+      }
+    });
+
+    exportStampedBtn.addEventListener('click', async () => {
+      if (!pdfBytes || !window.PDFLib) {
+        statusMsg.textContent = 'Pehle PDF upload karein.';
+        return;
+      }
+      try {
+        const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
+        const doc = await PDFDocument.load(pdfBytes);
+        const font = await doc.embedFont(StandardFonts.HelveticaBold);
+        const pages = doc.getPages();
+
+        stamps.forEach((s) => {
+          const page = pages[s.page - 1];
+          if (!page) return;
+          const { width, height } = page.getSize();
+          const x = s.xNorm * width;
+          const y = height - s.yNorm * height;
+          page.drawText(s.text, {
+            x,
+            y,
+            size: s.size,
+            font,
+            color: rgb(0.06, 0.09, 0.16)
+          });
+        });
+
+        const out = await doc.save();
+        const blob = new Blob([out], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'stamped-form.pdf';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        statusMsg.textContent = 'stamped-form.pdf download ho gayi!';
+      } catch (e) {
+        statusMsg.textContent = 'Stamped PDF export fail hua (shayad PDF encrypted hai).';
+      }
+    });
+  </script>
+</body>
+</html>

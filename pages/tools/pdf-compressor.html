@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Compressor | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 860px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .upload-box { border: 2px dashed #15803d; border-radius: 8px; padding: 16px; background: #f8fafc; }
+    body.dark-theme .upload-box, html.dark-theme .upload-box { background: #0f172a; border-color: #22c55e; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+    .controls label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+    .controls select, .controls input[type="text"] {
+      padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls select, html.dark-theme .controls select,
+    body.dark-theme .controls input[type="text"], html.dark-theme .controls input[type="text"] {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .progress-bar { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 14px; }
+    .progress-fill { height: 100%; width: 0%; background: #15803d; transition: width 0.2s ease; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 12px; font-weight: 600; color: #ea580c; min-height: 20px; }
+    .summary-box {
+      margin-top: 14px; padding: 14px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #f8fafc; display: none; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    }
+    body.dark-theme .summary-box, html.dark-theme .summary-box { background: #0f172a; border-color: #334155; }
+    .dl-btn {
+      display: inline-block; background: #2563eb; color: #fff; text-decoration: none;
+      padding: 9px 16px; border-radius: 6px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">PDF Compressor</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="upload-box">
+        <label style="display:flex; flex-direction:column; gap:8px; font-weight:700;">
+          <span>Select PDF File</span>
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
+        </label>
+        <div id="origInfo" style="margin-top:8px; font-size:0.92rem;"></div>
+      </div>
+
+      <div class="controls">
+        <label>
+          Compression Level
+          <select id="qualityPreset">
+            <option value="low">High Compression (Smallest Size - CSC Forms)</option>
+            <option value="medium" selected>Balanced (Medium Quality)</option>
+            <option value="high">Light Compression (Clear Text)</option>
+          </select>
+        </label>
+        <label>
+          Output File Name
+          <input type="text" id="outName" value="compressed-document" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="compressBtn">
+          <i class="fa-solid fa-compress"></i> Compress PDF
+        </button>
+        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+
+      <div class="summary-box" id="summaryBox">
+        <div id="summaryText" style="font-weight:600;"></div>
+        <a id="downloadLink" class="dl-btn" href="#" download="compressed-document.pdf">
+          <i class="fa-solid fa-download"></i> Download Compressed PDF
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const pdfInput = document.getElementById('pdfInput');
+    const origInfo = document.getElementById('origInfo');
+    const qualityPreset = document.getElementById('qualityPreset');
+    const outNameEl = document.getElementById('outName');
+    const compressBtn = document.getElementById('compressBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const progressFill = document.getElementById('progressFill');
+    const statusMsg = document.getElementById('statusMsg');
+    const summaryBox = document.getElementById('summaryBox');
+    const summaryText = document.getElementById('summaryText');
+    const downloadLink = document.getElementById('downloadLink');
+
+    let selectedFile = null;
+    let lastBlobUrl = null;
+
+    function formatSize(bytes) {
+      if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function sanitizeName(name) {
+      return (name || 'compressed-document')
+        .trim()
+        .replace(/[^a-zA-Z0-9-_]+/g, '-')
+        .replace(/\.pdf$/i, '') || 'compressed-document';
+    }
+
+    pdfInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      summaryBox.style.display = 'none';
+      progressFill.style.width = '0%';
+      statusMsg.textContent = '';
+
+      if (!file) {
+        selectedFile = null;
+        origInfo.textContent = '';
+        return;
+      }
+      selectedFile = file;
+      origInfo.textContent = `Original: ${file.name} (${formatSize(file.size)})`;
+    });
+
+    compressBtn.addEventListener('click', async () => {
+      if (!selectedFile) {
+        statusMsg.textContent = 'Pehle ek PDF file select karein.';
+        return;
+      }
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        statusMsg.textContent = 'jsPDF load nahi hui—internet check karke refresh karein.';
+        return;
+      }
+
+      const presets = {
+        low: { scale: 1.0, jpegQuality: 0.48 },
+        medium: { scale: 1.25, jpegQuality: 0.68 },
+        high: { scale: 1.5, jpegQuality: 0.85 }
+      };
+      const cfg = presets[qualityPreset.value] || presets.medium;
+
+      compressBtn.disabled = true;
+      summaryBox.style.display = 'none';
+      progressFill.style.width = '5%';
+      statusMsg.textContent = 'PDF compress ho rahi hai...';
+
+      try {
+        const buffer = await selectedFile.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+        const { jsPDF } = window.jspdf;
+
+        let outDoc = null;
+
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const viewport = page.getViewport({ scale: cfg.scale });
+
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(viewport.width);
+          canvas.height = Math.round(viewport.height);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          const imgData = canvas.toDataURL('image/jpeg', cfg.jpegQuality);
+
+          const baseViewport = page.getViewport({ scale: 1 });
+          const ptW = baseViewport.width;
+          const ptH = baseViewport.height;
+          const orient = ptW > ptH ? 'landscape' : 'portrait';
+
+          if (!outDoc) {
+            outDoc = new jsPDF({ orientation: orient, unit: 'pt', format: [ptW, ptH] });
+          } else {
+            outDoc.addPage([ptW, ptH], orient);
+          }
+
+          outDoc.addImage(imgData, 'JPEG', 0, 0, ptW, ptH, undefined, 'FAST');
+
+          const pct = Math.round((p / pdf.numPages) * 90);
+          progressFill.style.width = `${pct}%`;
+          statusMsg.textContent = `Page ${p} / ${pdf.numPages} compress ho gaya...`;
+        }
+
+        const outBlob = outDoc.output('blob');
+        if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+        lastBlobUrl = URL.createObjectURL(outBlob);
+
+        const cleanName = sanitizeName(outNameEl.value);
+        downloadLink.href = lastBlobUrl;
+        downloadLink.download = `${cleanName}.pdf`;
+
+        const savedPct = Math.round(((selectedFile.size - outBlob.size) / selectedFile.size) * 100);
+        summaryText.textContent =
+          `Original: ${formatSize(selectedFile.size)} → Compressed: ${formatSize(outBlob.size)} ` +
+          (savedPct >= 0 ? `(${savedPct}% saved)` : '(size thoda badha—High Compression try karein)');
+        summaryBox.style.display = 'flex';
+        progressFill.style.width = '100%';
+        statusMsg.textContent = 'Compression complete!';
+      } catch (err) {
+        statusMsg.textContent = 'Compress fail hua—shayad PDF password-protected ya corrupted hai.';
+      } finally {
+        compressBtn.disabled = false;
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      selectedFile = null;
+      pdfInput.value = '';
+      origInfo.textContent = '';
+      summaryBox.style.display = 'none';
+      progressFill.style.width = '0%';
+      statusMsg.textContent = '';
+      if (lastBlobUrl) {
+        URL.revokeObjectURL(lastBlobUrl);
+        lastBlobUrl = null;
+      }
+    });
+  </script>
+</body>
+</html>

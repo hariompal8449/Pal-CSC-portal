@@ -1,0 +1,387 @@
+<style>
+  .back-home-wrap {
+    max-width: 920px;
+    margin: 14px auto 6px;
+    padding: 0 12px;
+  }
+  .back-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #ea580c;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  .back-home-link:hover,
+  .back-home-link:focus-visible {
+    color: #15803d;
+    transform: translateX(-2px);
+    text-decoration: underline;
+  }
+  body.dark-theme .back-home-link,
+  html.dark-theme .back-home-link {
+    color: #fb923c;
+  }
+  body.dark-theme .back-home-link:hover,
+  html.dark-theme .back-home-link:hover,
+  body.dark-theme .back-home-link:focus-visible,
+  html.dark-theme .back-home-link:focus-visible {
+    color: #4ade80;
+  }
+</style>
+
+<div class="back-home-wrap">
+  <a href="../index.html" class="back-home-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5"></path>
+      <path d="M12 19l-7-7 7-7"></path>
+    </svg>
+    <span>Back to Home Page</span>
+  </a>
+</div>
+
+<section class="useful-links-section" id="csc-tools-section" aria-label="Online Utility Tools">
+  <style>
+    #csc-tools-section {
+      max-width: 920px;
+      margin: 12px auto 24px;
+      padding: 0 12px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    #csc-tools-section .useful-links-heading {
+      color: #ea580c;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #csc-tools-section .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+    #csc-tools-section .sarkari-links-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      table-layout: fixed;
+    }
+    #csc-tools-section .sarkari-links-table thead th {
+      background: #15803d;
+      color: #ffffff;
+      padding: 12px 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid #15803d;
+    }
+    #csc-tools-section .sarkari-links-table tbody td {
+      padding: 12px 16px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.96rem;
+      vertical-align: middle;
+      word-break: break-word;
+    }
+    #csc-tools-section .sarkari-links-table tbody td:first-child {
+      color: #d97706;
+      font-weight: 700;
+      width: 68%;
+    }
+    #csc-tools-section .sarkari-links-table tbody td:last-child {
+      text-align: center;
+      width: 32%;
+    }
+    #csc-tools-section .sarkari-links-table tbody td a {
+      color: #1d4ed8;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    #csc-tools-section .sarkari-links-table tbody td a:hover {
+      text-decoration: underline;
+    }
+    body.dark-theme #csc-tools-section .sarkari-links-table,
+    html.dark-theme #csc-tools-section .sarkari-links-table {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    body.dark-theme #csc-tools-section .sarkari-links-table tbody td,
+    html.dark-theme #csc-tools-section .sarkari-links-table tbody td {
+      border-color: #334155;
+    }
+    body.dark-theme #csc-tools-section .sarkari-links-table tbody td:first-child,
+    html.dark-theme #csc-tools-section .sarkari-links-table tbody td:first-child {
+      color: #fbbf24;
+    }
+    body.dark-theme #csc-tools-section .sarkari-links-table tbody td a,
+    html.dark-theme #csc-tools-section .sarkari-links-table tbody td a {
+      color: #60a5fa;
+    }
+
+    /* Quick Tool Modal */
+    #csc-tool-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 9999;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    #csc-tool-modal.open {
+      display: flex;
+    }
+    #csc-tool-modal .modal-box {
+      width: 100%;
+      max-width: 640px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    body.dark-theme #csc-tool-modal .modal-box,
+    html.dark-theme #csc-tool-modal .modal-box {
+      background: #1e293b;
+      color: #f8fafc;
+    }
+    #csc-tool-modal .modal-head {
+      background: #15803d;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+    #csc-tool-modal .modal-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    #csc-tool-modal .modal-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #csc-tool-modal .modal-body input,
+    #csc-tool-modal .modal-body select,
+    #csc-tool-modal .modal-body button.run-btn {
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+    #csc-tool-modal .modal-body button.run-btn {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+
+  <h3 class="useful-links-heading">
+    <i class="fa-solid fa-link"></i> Useful Online Tools
+  </h3>
+
+  <div class="table-responsive">
+    <table class="sarkari-links-table">
+      <thead>
+        <tr>
+          <th colspan="2">All Important CSC &amp; Document Tools</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PDF to JPG</td>
+          <td><a href="tools/pdf-to-jpg.html" data-tool="pdf-to-jpg">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>JPG to PDF</td>
+          <td><a href="tools/jpg-to-pdf.html" data-tool="jpg-to-pdf">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>PDF Compressor</td>
+          <td><a href="tools/pdf-compressor.html" data-tool="pdf-compressor">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>PDF Merger</td>
+          <td><a href="tools/pdf-merger.html" data-tool="pdf-merger">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>PDF Splitter</td>
+          <td><a href="tools/pdf-splitter.html" data-tool="pdf-splitter">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>Passport Photo Maker</td>
+          <td><a href="tools/passport-photo.html" data-tool="passport-photo">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>Photo Resizer</td>
+          <td><a href="#image-compressor" data-tool="photo-resizer">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>Photo Compressor</td>
+          <td><a href="#image-compressor" data-tool="photo-compressor">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>Signature Maker</td>
+          <td><a href="tools/signature-maker.html" data-tool="signature-maker">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>Background Remover</td>
+          <td><a href="tools/bg-remover.html" data-tool="bg-remover">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>Age Calculator</td>
+          <td><a href="tools/age-calculator.html" data-tool="age-calculator">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>OCR Text Extractor</td>
+          <td><a href="tools/ocr-extractor.html" data-tool="ocr-extractor">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>PDF Form Filler</td>
+          <td><a href="tools/pdf-filler.html" data-tool="pdf-filler">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>AI Form Assistant</td>
+          <td><a href="tools/ai-assistant.html" data-tool="ai-assistant">Click Here</a></td>
+        </tr>
+        <tr>
+          <td>Document Checklist Generator</td>
+          <td><a href="tools/checklist.html" data-tool="checklist">Click Here</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal for instant tool preview / Age Calculator / Checklist -->
+  <div id="csc-tool-modal" role="dialog" aria-modal="true" aria-labelledby="cscModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="cscModalTitle">Tool</span>
+        <button type="button" class="modal-close" id="cscModalClose">Close</button>
+      </div>
+      <div class="modal-body" id="cscModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const section = document.getElementById('csc-tools-section');
+      const modal = document.getElementById('csc-tool-modal');
+      const titleEl = document.getElementById('cscModalTitle');
+      const bodyEl = document.getElementById('cscModalBody');
+      const closeBtn = document.getElementById('cscModalClose');
+
+      function closeModal() {
+        modal.classList.remove('open');
+        bodyEl.innerHTML = '';
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      function openTool(tool, label, href) {
+        if (href && href.startsWith('#')) {
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+        }
+
+        if (tool === 'age-calculator') {
+          titleEl.textContent = 'Age Calculator';
+          bodyEl.innerHTML = `
+            <label>Date of Birth: <input type="date" id="mDob" style="width:100%"></label>
+            <button type="button" class="run-btn" id="mCalcAge">Calculate Age</button>
+            <div id="mAgeOut" style="font-weight:700;"></div>
+          `;
+          modal.classList.add('open');
+          document.getElementById('mCalcAge').onclick = () => {
+            const val = document.getElementById('mDob').value;
+            if (!val) return;
+            const dob = new Date(val);
+            const now = new Date();
+            let y = now.getFullYear() - dob.getFullYear();
+            let m = now.getMonth() - dob.getMonth();
+            let d = now.getDate() - dob.getDate();
+            if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+            if (m < 0) { y--; m += 12; }
+            document.getElementById('mAgeOut').textContent = `${y} Years, ${m} Months, ${d} Days`;
+          };
+          return;
+        }
+
+        if (tool === 'checklist') {
+          titleEl.textContent = 'Document Checklist Generator';
+          bodyEl.innerHTML = `
+            <select id="mService">
+              <option value="aadhaar">Aadhaar Update</option>
+              <option value="pan">PAN Card</option>
+              <option value="domicile">Domicile / Caste / Income</option>
+            </select>
+            <ul id="mList" style="margin:0;padding-left:18px;"></ul>
+          `;
+          const docs = {
+            aadhaar: ['Proof of Identity', 'Proof of Address', 'Registered Mobile Number'],
+            pan: ['2 Passport Photos', 'Aadhaar Copy', 'DOB Proof'],
+            domicile: ['Aadhaar Card', 'Ration Card / Electricity Bill', 'Self Declaration Form']
+          };
+          const render = () => {
+            const key = document.getElementById('mService').value;
+            document.getElementById('mList').innerHTML = docs[key].map((x) => `<li>${x}</li>`).join('');
+          };
+          modal.classList.add('open');
+          document.getElementById('mService').onchange = render;
+          render();
+          return;
+        }
+
+        // Baaki tools ke liye: agar dedicated page exist karta hai toh wahan bhejein, warna clean guide modal kholein
+        fetch(href, { method: 'HEAD' })
+          .then((res) => {
+            if (res.ok) {
+              window.location.href = href;
+            } else {
+              throw new Error('Not found');
+            }
+          })
+          .catch(() => {
+            titleEl.textContent = label;
+            bodyEl.innerHTML = `
+              <p style="margin:0;">Is tool ki file (<code>${href}</code>) abhi banani baaki hai.</p>
+              <a href="${href}" style="color:#1d4ed8;font-weight:700;">Open path directly</a>
+            `;
+            modal.classList.add('open');
+          });
+      }
+
+      section.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-tool]');
+        if (!link) return;
+        e.preventDefault();
+        openTool(
+          link.dataset.tool,
+          link.closest('tr')?.cells[0]?.textContent?.trim() || 'Tool',
+          link.getAttribute('href')
+        );
+      });
+    })();
+  </script>
+</section>

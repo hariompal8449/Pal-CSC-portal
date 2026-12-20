@@ -792,3 +792,88 @@ footer {
 .footer-links a:hover {
     text-decoration: underline;
 }
+
+.useful-links-section {
+  max-width: 920px;
+  margin: 24px auto;
+  padding: 0 12px;
+}
+
+.useful-links-heading {
+  color: #ea580c;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sarkari-links-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+.sarkari-links-table thead th {
+  background: #15803d;
+  color: #ffffff;
+  padding: 12px 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sarkari-links-table tbody td {
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  font-size: 0.96rem;
+}
+
+.sarkari-links-table tbody td:first-child {
+  color: #d97706;
+  font-weight: 700;
+  width: 68%;
+}
+
+.sarkari-links-table tbody td:last-child {
+  text-align: center;
+  width: 32%;
+}
+
+.sarkari-links-table tbody td a {
+  color: #1d4ed8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sarkari-links-table tbody td a:hover {
+  text-decoration: underline;
+}
+
+body.dark-theme .sarkari-links-table,
+html.dark-theme .sarkari-links-table {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-theme .sarkari-links-table tbody td,
+html.dark-theme .sarkari-links-table tbody td {
+  border-color: #334155;
+}
+
+body.dark-theme .sarkari-links-table tbody td:first-child,
+html.dark-theme .sarkari-links-table tbody td:first-child {
+  color: #fbbf24;
+}
+
+body.dark-theme .sarkari-links-table tbody td a,
+html.dark-theme .sarkari-links-table tbody td a {
+  color: #60a5fa;
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Compressor | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 900px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .controls label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; }
+    .controls input, .controls select {
+      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls input, html.dark-theme .controls input,
+    body.dark-theme .controls select, html.dark-theme .controls select {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .stats-bar {
+      display: flex; gap: 14px; flex-wrap: wrap; padding: 12px; border-radius: 8px;
+      border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 600; margin-bottom: 14px;
+    }
+    body.dark-theme .stats-bar, html.dark-theme .stats-bar { background: #0f172a; border-color: #334155; }
+    .preview-box { border: 2px dashed #15803d; border-radius: 8px; padding: 14px; text-align: center; background: #f8fafc; }
+    body.dark-theme .preview-box, html.dark-theme .preview-box { background: #0f172a; border-color: #22c55e; }
+    .preview-box img { max-width: 100%; max-height: 360px; border-radius: 4px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">Photo Compressor</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="controls">
+        <label>
+          Select Image (JPG / PNG / WEBP)
+          <input type="file" id="imgInput" accept="image/jpeg,image/jpg,image/png,image/webp" />
+        </label>
+        <label>
+          Output Format
+          <select id="formatSelect">
+            <option value="image/jpeg" selected>JPG (Best for Forms)</option>
+            <option value="image/webp">WEBP (Smallest)</option>
+          </select>
+        </label>
+        <label>
+          Max Width (px)
+          <input type="number" id="maxWidthInput" min="150" max="4000" value="1200" />
+        </label>
+        <label>
+          Quality: <span id="qualityLabel">75%</span>
+          <input type="range" id="qualityRange" min="10" max="98" value="75" />
+        </label>
+        <label>
+          Target Size (KB, optional)
+          <input type="number" id="targetKbInput" min="10" max="2000" placeholder="e.g. 50" />
+        </label>
+      </div>
+
+      <div class="stats-bar">
+        <span id="origSize">Original: -</span>
+        <span id="compSize">Compressed: -</span>
+        <span id="savedPct">Saved: -</span>
+      </div>
+
+      <div class="preview-box">
+        <img id="compPreview" alt="Compressed photo preview" style="display:none;" />
+        <div id="emptyHint" style="color:#64748b;font-weight:600;">Upload photo to compress</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-blue" id="fitTargetBtn">
+          <i class="fa-solid fa-bullseye"></i> Auto-Fit Target KB
+        </button>
+        <button type="button" class="btn-primary" id="downloadBtn">
+          <i class="fa-solid fa-download"></i> Download Compressed Photo
+        </button>
+        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    const imgInput = document.getElementById('imgInput');
+    const formatSelect = document.getElementById('formatSelect');
+    const maxWidthInput = document.getElementById('maxWidthInput');
+    const qualityRange = document.getElementById('qualityRange');
+    const qualityLabel = document.getElementById('qualityLabel');
+    const targetKbInput = document.getElementById('targetKbInput');
+    const origSizeEl = document.getElementById('origSize');
+    const compSizeEl = document.getElementById('compSize');
+    const savedPctEl = document.getElementById('savedPct');
+    const compPreview = document.getElementById('compPreview');
+    const emptyHint = document.getElementById('emptyHint');
+    const statusMsg = document.getElementById('statusMsg');
+
+    let origFile = null;
+    let origImg = null;
+    let lastBlob = null;
+    let lastUrl = null;
+
+    function fmtKB(bytes) {
+      return bytes < 1024 * 1024
+        ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+        : `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function renderCanvasBlob(quality, maxW, mime) {
+      return new Promise((resolve) => {
+        const scale = Math.min(1, maxW / origImg.width);
+        const w = Math.max(1, Math.round(origImg.width * scale));
+        const h = Math.max(1, Math.round(origImg.height * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(origImg, 0, 0, w, h);
+
+        canvas.toBlob((blob) => resolve(blob), mime, quality);
+      });
+    }
+
+    async function compressNow(overrideQuality = null) {
+      if (!origImg || !origFile) return;
+      const mime = formatSelect.value;
+      const maxW = Math.max(150, Math.min(4000, Number(maxWidthInput.value) || 1200));
+      const qPct = overrideQuality !== null ? overrideQuality : Number(qualityRange.value);
+      qualityRange.value = qPct;
+      qualityLabel.textContent = `${qPct}%`;
+
+      const blob = await renderCanvasBlob(qPct / 100, maxW, mime);
+      if (!blob) return;
+
+      lastBlob = blob;
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = URL.createObjectURL(blob);
+
+      compPreview.src = lastUrl;
+      compPreview.style.display = 'inline-block';
+      emptyHint.style.display = 'none';
+
+      origSizeEl.textContent = `Original: ${fmtKB(origFile.size)}`;
+      compSizeEl.textContent = `Compressed: ${fmtKB(blob.size)}`;
+      const pct = Math.round(((origFile.size - blob.size) / origFile.size) * 100);
+      savedPctEl.textContent = `Saved: ${pct}%`;
+    }
+
+    imgInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      origFile = file;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          origImg = img;
+          statusMsg.textContent = `Loaded ${file.name} (${img.width}×${img.height}).`;
+          compressNow();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    qualityRange.addEventListener('input', () => compressNow());
+    formatSelect.addEventListener('change', () => compressNow());
+    maxWidthInput.addEventListener('change', () => compressNow());
+
+    document.getElementById('fitTargetBtn').addEventListener('click', async () => {
+      if (!origImg) {
+        statusMsg.textContent = 'Pehle image select karein.';
+        return;
+      }
+      const targetBytes = (Number(targetKbInput.value) || 0) * 1024;
+      if (!targetBytes) {
+        statusMsg.textContent = 'Target KB likhein (jaise 50).';
+        return;
+      }
+
+      const mime = formatSelect.value;
+      const maxW = Math.max(150, Math.min(4000, Number(maxWidthInput.value) || 1200));
+
+      let low = 10, high = 95, bestQ = 10;
+      for (let i = 0; i < 7; i++) {
+        const mid = Math.round((low + high) / 2);
+        const blob = await renderCanvasBlob(mid / 100, maxW, mime);
+        if (blob && blob.size <= targetBytes) {
+          bestQ = mid;
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+
+      await compressNow(bestQ);
+      statusMsg.textContent = `Target ${Math.round(targetBytes / 1024)} KB ke kareeb quality ${bestQ}% set hui.`;
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      if (!lastBlob || !lastUrl) {
+        statusMsg.textContent = 'Pehle image upload karein.';
+        return;
+      }
+      const ext = formatSelect.value === 'image/webp' ? 'webp' : 'jpg';
+      const a = document.createElement('a');
+      a.href = lastUrl;
+      a.download = `compressed-photo.${ext}`;
+      a.click();
+      statusMsg.textContent = `compressed-photo.${ext} download ho gayi.`;
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      origFile = null;
+      origImg = null;
+      lastBlob = null;
+      imgInput.value = '';
+      compPreview.style.display = 'none';
+      emptyHint.style.display = 'block';
+      origSizeEl.textContent = 'Original: -';
+      compSizeEl.textContent = 'Compressed: -';
+      savedPctEl.textContent = 'Saved: -';
+      statusMsg.textContent = '';
+      if (lastUrl) {
+        URL.revokeObjectURL(lastUrl);
+        lastUrl = null;
+      }
+    });
+  </script>
+</body>
+</html>

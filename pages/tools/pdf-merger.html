@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Merger | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 860px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .upload-box { border: 2px dashed #15803d; border-radius: 8px; padding: 16px; background: #f8fafc; }
+    body.dark-theme .upload-box, html.dark-theme .upload-box { background: #0f172a; border-color: #22c55e; }
+    .file-list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .file-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;
+    }
+    body.dark-theme .file-item, html.dark-theme .file-item { background: #0f172a; border-color: #334155; }
+    .file-meta { display: flex; flex-direction: column; gap: 3px; min-width: 200px; flex: 1; }
+    .file-meta strong { word-break: break-word; }
+    .file-meta small { color: #64748b; }
+    body.dark-theme .file-meta small, html.dark-theme .file-meta small { color: #94a3b8; }
+    .item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-btn { border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.85rem; }
+    body.dark-theme .mini-btn, html.dark-theme .mini-btn { background: #1e293b; border-color: #475569; color: #f8fafc; }
+    .mini-btn.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .controls-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+    .controls-row input[type="text"] {
+      flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px;
+      background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls-row input[type="text"], html.dark-theme .controls-row input[type="text"] {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 12px; font-weight: 600; color: #ea580c; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">PDF Merger (Combine PDFs)</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="upload-box">
+        <label style="display:flex; flex-direction:column; gap:8px; font-weight:700;">
+          <span>Select PDF Files (2 ya usse zyada PDFs chunein — aap baad mein bhi add kar sakte hain)</span>
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple />
+        </label>
+      </div>
+
+      <div class="file-list" id="fileList"></div>
+
+      <div class="controls-row">
+        <input type="text" id="outName" value="merged-documents" placeholder="Output file name" />
+        <button type="button" class="btn-primary" id="mergeBtn">
+          <i class="fa-solid fa-object-group"></i> Merge &amp; Download PDF
+        </button>
+        <button type="button" class="btn-secondary" id="clearBtn">Clear All</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    const pdfInput = document.getElementById('pdfInput');
+    const fileListEl = document.getElementById('fileList');
+    const outNameEl = document.getElementById('outName');
+    const mergeBtn = document.getElementById('mergeBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    let items = []; // { id, file, pages, sizeKB }
+
+    function formatKB(bytes) {
+      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    async function inspectPdf(file) {
+      if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+        return { pages: '?' };
+      }
+      try {
+        const buf = await file.arrayBuffer();
+        const doc = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+        return { pages: doc.getPageCount() };
+      } catch (err) {
+        return { pages: 'Error' };
+      }
+    }
+
+    function renderList() {
+      fileListEl.innerHTML = '';
+      if (!items.length) {
+        fileListEl.innerHTML = '<small style="color:#64748b;">Abhi koi PDF select nahi hui.</small>';
+        return;
+      }
+
+      let totalPages = 0;
+      items.forEach((item, idx) => {
+        if (typeof item.pages === 'number') totalPages += item.pages;
+
+        const row = document.createElement('div');
+        row.className = 'file-item';
+        row.innerHTML = `
+          <div class="file-meta">
+            <strong>${idx + 1}. ${item.file.name}</strong>
+            <small>Pages: ${item.pages} • Size: ${formatKB(item.file.size)}</small>
+          </div>
+          <div class="item-actions">
+            <button type="button" class="mini-btn" data-act="up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}>↑ Up</button>
+            <button type="button" class="mini-btn" data-act="down" data-idx="${idx}" ${idx === items.length - 1 ? 'disabled' : ''}>↓ Down</button>
+            <button type="button" class="mini-btn danger" data-act="del" data-idx="${idx}">Remove</button>
+          </div>
+        `;
+        fileListEl.appendChild(row);
+      });
+
+      statusMsg.textContent = `Total ${items.length} PDF(s) • Approx ${totalPages} page(s).`;
+    }
+
+    pdfInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []).filter(
+        (f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
+      );
+      if (!files.length) return;
+
+      statusMsg.textContent = 'PDF pages check ho rahe hain...';
+      for (const file of files) {
+        const info = await inspectPdf(file);
+        items.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          file,
+          pages: info.pages
+        });
+      }
+      pdfInput.value = '';
+      renderList();
+    });
+
+    fileListEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.idx);
+      const act = btn.dataset.act;
+
+      if (act === 'up' && idx > 0) {
+        [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
+      } else if (act === 'down' && idx < items.length - 1) {
+        [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]];
+      } else if (act === 'del') {
+        items.splice(idx, 1);
+      }
+      renderList();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      items = [];
+      pdfInput.value = '';
+      renderList();
+      statusMsg.textContent = '';
+    });
+
+    mergeBtn.addEventListener('click', async () => {
+      if (items.length < 2) {
+        statusMsg.textContent = 'Merge karne ke liye kam se kam 2 PDF files select karein.';
+        return;
+      }
+
+      if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+        statusMsg.textContent = 'pdf-lib load nahi hui—internet check karke refresh karein.';
+        return;
+      }
+
+      mergeBtn.disabled = true;
+      statusMsg.textContent = 'PDFs merge ho rahi hain...';
+
+      try {
+        const { PDFDocument } = window.PDFLib;
+        const mergedPdf = await PDFDocument.create();
+
+        for (const item of items) {
+          const buf = await item.file.arrayBuffer();
+          const srcPdf = await PDFDocument.load(buf);
+          const copiedPages = await mergedPdf.copyPages(srcPdf, srcPdf.getPageIndices());
+          copiedPages.forEach((page) => mergedPdf.addPage(page));
+        }
+
+        const bytes = await mergedPdf.save();
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+
+        const cleanName = (outNameEl.value || 'merged-documents')
+          .trim()
+          .replace(/[^a-zA-Z0-9-_]+/g, '-')
+          .replace(/\.pdf$/i, '') || 'merged-documents';
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${cleanName}.pdf`;
+        a.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        statusMsg.textContent = `Done! "${cleanName}.pdf" download ho gayi.`;
+      } catch (err) {
+        statusMsg.textContent = 'Merge fail hua—shayd koi PDF password-protected ya corrupted hai.';
+      } finally {
+        mergeBtn.disabled = false;
+      }
+    });
+
+    renderList();
+  </script>
+</body>
+</html>

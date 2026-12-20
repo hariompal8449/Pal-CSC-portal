@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF to JPG Converter | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 780px; margin: 24px auto; padding: 0 14px; }
+    .tool-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .back-link { background: #15803d; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .pages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; }
+    .page-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; text-align: center; }
+    .page-box img { max-width: 100%; height: auto; border-radius: 4px; }
+    .dl-btn { display: inline-block; margin-top: 8px; background: #2563eb; color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">PDF to JPG Converter</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <input type="file" id="pdfInput" accept="application/pdf" />
+      <div id="statusMsg" style="margin-top:10px; font-weight:600;"></div>
+      <div class="pages-grid" id="pagesGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const input = document.getElementById('pdfInput');
+    const statusMsg = document.getElementById('statusMsg');
+    const grid = document.getElementById('pagesGrid');
+
+    input.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      grid.innerHTML = '';
+      statusMsg.textContent = 'PDF convert ho rahi hai...';
+
+      const buffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 1.5 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext('2d');
+
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        const jpgUrl = canvas.toDataURL('image/jpeg', 0.92);
+
+        const box = document.createElement('div');
+        box.className = 'page-box';
+        box.innerHTML = `
+          <img src="${jpgUrl}" alt="Page ${pageNum}" />
+          <a class="dl-btn" href="${jpgUrl}" download="page-${pageNum}.jpg">Download JPG ${pageNum}</a>
+        `;
+        grid.appendChild(box);
+      }
+
+      statusMsg.textContent = `Done! Total ${pdf.numPages} pages JPG mein convert ho gaye.`;
+    });
+  </script>
+</body>
+</html>

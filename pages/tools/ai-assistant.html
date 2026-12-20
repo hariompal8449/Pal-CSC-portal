@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Form Assistant | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 940px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+    .panel { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; background: #f8fafc; }
+    body.dark-theme .panel, html.dark-theme .panel { background: #0f172a; border-color: #334155; }
+    .panel label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; }
+    .panel input, .panel select, .panel textarea {
+      width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #cbd5e1;
+      border-radius: 6px; background: #fff; color: #0f172a; font-size: 0.92rem;
+    }
+    body.dark-theme .panel input, html.dark-theme .panel input,
+    body.dark-theme .panel select, html.dark-theme .panel select,
+    body.dark-theme .panel textarea, html.dark-theme .panel textarea {
+      background: #1e293b; border-color: #475569; color: #f8fafc;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+    .guide-list { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">AI Form Assistant</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="grid-2">
+        <div class="panel">
+          <h3 style="margin:0 0 10px; color:#ea580c;">Applicant Details &amp; Formatter</h3>
+
+          <label>
+            Service / Form Type
+            <select id="serviceType">
+              <option value="pan">PAN Card (New / Correction)</option>
+              <option value="aadhaar">Aadhaar Update / Address Change</option>
+              <option value="domicile">Domicile / Caste / Income Certificate</option>
+              <option value="voter">Voter ID Registration / Correction</option>
+              <option value="pmkisan">PM-KISAN / Farmer Portal</option>
+            </select>
+          </label>
+
+          <label>
+            Applicant Full Name (as on ID)
+            <input type="text" id="appName" placeholder="e.g. hariom pal" />
+          </label>
+
+          <label>
+            Father / Husband Name
+            <input type="text" id="parentName" placeholder="Optional" />
+          </label>
+
+          <label>
+            Mobile Number (10 digits)
+            <input type="text" id="appMobile" placeholder="e.g. 9876543210" maxlength="15" />
+          </label>
+
+          <label>
+            Address / Query Note
+            <textarea id="appNote" rows="3" placeholder="Address ya koi specific doubt likhein..."></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="button" class="btn-primary" id="generateBtn">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Prepare Form Guide
+            </button>
+            <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin:0 0 10px; color:#15803d;">Checklist &amp; Formatted Output</h3>
+          <ul class="guide-list" id="checklistView"></ul>
+
+          <label style="margin-top:12px;">
+            Ready-to-Paste Summary
+            <textarea id="summaryOut" rows="9" readonly placeholder="Yahan formatted details aur warnings aayengi..."></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="button" class="btn-blue" id="copyBtn">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+            <button type="button" class="btn-secondary" id="speakBtn">
+              <i class="fa-solid fa-volume-high"></i> Read Aloud
+            </button>
+            <button type="button" class="btn-secondary" id="downloadBtn">
+              <i class="fa-solid fa-download"></i> Download .txt
+            </button>
+          </div>
+          <div class="status-msg" id="statusMsg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SERVICE_GUIDES = {
+      pan: {
+        title: 'PAN Card',
+        docs: ['Aadhaar Card (linked mobile preferred)', '2 Passport Photos (white/light BG)', 'Signature on white paper', 'DOB proof if mismatch'],
+        tip: 'Name aur DOB Aadhaar se match karein; signature blur na ho.'
+      },
+      aadhaar: {
+        title: 'Aadhaar Update',
+        docs: ['Proof of Identity (PoI)', 'Proof of Address (PoA)', 'Active Mobile Number for OTP'],
+        tip: 'Address proof mein applicant ka naam clearly visible hona chahiye.'
+      },
+      domicile: {
+        title: 'Domicile / Caste / Income',
+        docs: ['Aadhaar Card', 'Ration Card / Electricity Bill', 'Self Declaration Form', 'Tehsil / Patwari / Income proof (as applicable)'],
+        tip: 'Application submit karne se pehle spelling aur ward/village check karein.'
+      },
+      voter: {
+        title: 'Voter ID',
+        docs: ['Age Proof (Birth Certificate / Marksheet / Aadhaar)', 'Address Proof', 'Passport Photo'],
+        tip: 'Duplicate EPIC number ya constituency mismatch se bachein.'
+      },
+      pmkisan: {
+        title: 'PM-KISAN',
+        docs: ['Land Records (Khatauni / Jamabandi)', 'Aadhaar Card', 'NPCI / Bank seeding active'],
+        tip: 'e-KYC aur Aadhaar-bank seeding status zaroor verify karein.'
+      }
+    };
+
+    const serviceType = document.getElementById('serviceType');
+    const appName = document.getElementById('appName');
+    const parentName = document.getElementById('parentName');
+    const appMobile = document.getElementById('appMobile');
+    const appNote = document.getElementById('appNote');
+    const checklistView = document.getElementById('checklistView');
+    const summaryOut = document.getElementById('summaryOut');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function cleanUpper(v) {
+      return (v || '').trim().replace(/\s+/g, ' ').toUpperCase();
+    }
+
+    function renderChecklist() {
+      const g = SERVICE_GUIDES[serviceType.value] || SERVICE_GUIDES.pan;
+      checklistView.innerHTML = g.docs.map((d) => `<li>${d}</li>`).join('');
+    }
+
+    function generateSummary() {
+      const g = SERVICE_GUIDES[serviceType.value] || SERVICE_GUIDES.pan;
+      const nameFmt = cleanUpper(appName.value);
+      const parentFmt = cleanUpper(parentName.value);
+      const digitsOnly = (appMobile.value || '').replace(/\D/g, '');
+      const noteClean = (appNote.value || '').trim().replace(/\s+/g, ' ');
+
+      const warnings = [];
+      if (!nameFmt) warnings.push('Applicant Name missing hai.');
+      if (digitsOnly && digitsOnly.length !== 10) {
+        warnings.push(`Mobile number ${digitsOnly.length} digits ka hai (10 digits chahiye).`);
+      }
+
+      const lines = [
+        `Service: ${g.title}`,
+        `Name (UPPERCASE): ${nameFmt || 'NOT PROVIDED'}`,
+        `Father/Husband Name: ${parentFmt || 'NOT PROVIDED'}`,
+        `Mobile: ${digitsOnly || 'NOT PROVIDED'}`,
+        `Note/Address: ${noteClean || 'NONE'}`,
+        '',
+        'Required Documents:',
+        ...g.docs.map((d) => `- ${d}`),
+        '',
+        `Tip: ${g.tip}`
+      ];
+
+      if (warnings.length) {
+        lines.push('', 'Warnings:', ...warnings.map((w) => `! ${w}`));
+      }
+
+      summaryOut.value = lines.join('\n');
+      statusMsg.textContent = warnings.length ? warnings[0] : 'Summary ready hai.';
+    }
+
+    serviceType.addEventListener('change', () => {
+      renderChecklist();
+      generateSummary();
+    });
+
+    document.getElementById('generateBtn').addEventListener('click', generateSummary);
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      appName.value = '';
+      parentName.value = '';
+      appMobile.value = '';
+      appNote.value = '';
+      summaryOut.value = '';
+      statusMsg.textContent = '';
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!summaryOut.value.trim()) generateSummary();
+      try {
+        await navigator.clipboard.writeText(summaryOut.value);
+        statusMsg.textContent = 'Summary clipboard mein copy ho gayi.';
+      } catch (e) {
+        summaryOut.select();
+        document.execCommand('copy');
+        statusMsg.textContent = 'Summary copy ho gayi.';
+      }
+    });
+
+    document.getElementById('speakBtn').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        statusMsg.textContent = 'Is browser mein voice readout supported nahi hai.';
+        return;
+      }
+      const g = SERVICE_GUIDES[serviceType.value] || SERVICE_GUIDES.pan;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(`${g.title}. Required documents: ${g.docs.join(', ')}. ${g.tip}`);
+      window.speechSynthesis.speak(utter);
+      statusMsg.textContent = 'Checklist read ho rahi hai...';
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      if (!summaryOut.value.trim()) generateSummary();
+      const blob = new Blob([summaryOut.value], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `csc-${serviceType.value}-notes.txt`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      statusMsg.textContent = 'Notes .txt file download ho gayi.';
+    });
+
+    renderChecklist();
+  </script>
+</body>
+</html>

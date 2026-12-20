@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Remover | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 960px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .controls label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; }
+    .controls select, .controls input[type="file"], .controls input[type="color"] {
+      padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls select, html.dark-theme .controls select,
+    body.dark-theme .controls input[type="file"], html.dark-theme .controls input[type="file"],
+    body.dark-theme .controls input[type="color"], html.dark-theme .controls input[type="color"] {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .canvas-stage {
+      border: 2px solid #15803d;
+      border-radius: 8px;
+      overflow: auto;
+      max-height: 520px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    canvas#bgCanvas { max-width: 100%; height: auto; cursor: crosshair; touch-action: none; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-orange { background: #ea580c; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">Background Remover</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="controls">
+        <label>
+          Upload Photo (JPG / PNG / WEBP)
+          <input type="file" id="imgInput" accept="image/jpeg,image/jpg,image/png,image/webp" />
+        </label>
+
+        <label>
+          Click / Brush Mode
+          <select id="toolMode">
+            <option value="magic" selected>Magic Remove (Click BG)</option>
+            <option value="erase">Eraser Brush</option>
+            <option value="restore">Restore Original Brush</option>
+          </select>
+        </label>
+
+        <label>
+          Tolerance: <span id="tolVal">35</span>
+          <input type="range" id="tolerance" min="5" max="120" value="35" />
+        </label>
+
+        <label>
+          Brush Size: <span id="brushVal">20</span>px
+          <input type="range" id="brushSize" min="5" max="80" value="20" />
+        </label>
+
+        <label>
+          Replace BG With
+          <select id="bgReplaceMode">
+            <option value="transparent" selected>Transparent (PNG)</option>
+            <option value="color">Solid Color</option>
+          </select>
+        </label>
+
+        <label>
+          Solid BG Color
+          <input type="color" id="bgColor" value="#ffffff" />
+        </label>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="bgCanvas" width="600" height="400"></canvas>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-orange" id="autoCornerBtn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Auto Remove Corners
+        </button>
+        <button type="button" class="btn-primary" id="downloadPngBtn">
+          <i class="fa-solid fa-download"></i> Download PNG
+        </button>
+        <button type="button" class="btn-blue" id="downloadJpgBtn">
+          <i class="fa-solid fa-file-image"></i> Download JPG
+        </button>
+        <button type="button" class="btn-secondary" id="undoBtn">Reset Original</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    const imgInput = document.getElementById('imgInput');
+    const toolMode = document.getElementById('toolMode');
+    const toleranceEl = document.getElementById('tolerance');
+    const brushSizeEl = document.getElementById('brushSize');
+    const tolVal = document.getElementById('tolVal');
+    const brushVal = document.getElementById('brushVal');
+    const bgReplaceMode = document.getElementById('bgReplaceMode');
+    const bgColorEl = document.getElementById('bgColor');
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const statusMsg = document.getElementById('statusMsg');
+
+    const origCanvas = document.createElement('canvas');
+    const origCtx = origCanvas.getContext('2d', { willReadFrequently: true });
+
+    let hasImage = false;
+    let isBrushing = false;
+
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.floor(((e.clientX - rect.left) / rect.width) * canvas.width);
+      const y = Math.floor(((e.clientY - rect.top) / rect.height) * canvas.height);
+      return {
+        x: Math.max(0, Math.min(canvas.width - 1, x)),
+        y: Math.max(0, Math.min(canvas.height - 1, y))
+      };
+    }
+
+    function floodRemove(startX, startY, tol) {
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const startIdx = (startY * w + startX) * 4;
+      const sr = data[startIdx];
+      const sg = data[startIdx + 1];
+      const sb = data[startIdx + 2];
+      const sa = data[startIdx + 3];
+      if (sa === 0) return;
+
+      const visited = new Uint8Array(w * h);
+      const stack = [startX, startY];
+
+      const matches = (idx) => {
+        if (data[idx + 3] === 0) return false;
+        const dr = Math.abs(data[idx] - sr);
+        const dg = Math.abs(data[idx + 1] - sg);
+        const db = Math.abs(data[idx + 2] - sb);
+        return (dr + dg + db) / 3 <= tol;
+      };
+
+      while (stack.length > 0) {
+        const y = stack.pop();
+        const x = stack.pop();
+        const pos = y * w + x;
+        if (visited[pos]) continue;
+        visited[pos] = 1;
+
+        const idx = pos * 4;
+        if (!matches(idx)) continue;
+
+        data[idx + 3] = 0;
+
+        if (x > 0) { stack.push(x - 1, y); }
+        if (x < w - 1) { stack.push(x + 1, y); }
+        if (y > 0) { stack.push(x, y - 1); }
+        if (y < h - 1) { stack.push(x, y + 1); }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function applyBrush(x, y, mode) {
+      const r = Number(brushSizeEl.value) / 2;
+      if (mode === 'erase') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (mode === 'restore') {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(origCanvas, 0, 0);
+        ctx.restore();
+      }
+    }
+
+    imgInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+
+          canvas.width = origCanvas.width = w;
+          canvas.height = origCanvas.height = h;
+
+          origCtx.clearRect(0, 0, w, h);
+          origCtx.drawImage(img, 0, 0, w, h);
+
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          hasImage = true;
+          statusMsg.textContent = 'Photo loaded. Background par click karein ya "Auto Remove Corners" dabayein.';
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!hasImage) return;
+      const { x, y } = getCanvasCoords(e);
+      const mode = toolMode.value;
+
+      if (mode === 'magic') {
+        floodRemove(x, y, Number(toleranceEl.value));
+        statusMsg.textContent = 'Clicked background area removed.';
+      } else {
+        isBrushing = true;
+        canvas.setPointerCapture(e.pointerId);
+        applyBrush(x, y, mode);
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isBrushing || !hasImage) return;
+      const { x, y } = getCanvasCoords(e);
+      applyBrush(x, y, toolMode.value);
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      isBrushing = false;
+    });
+
+    document.getElementById('autoCornerBtn').addEventListener('click', () => {
+      if (!hasImage) {
+        statusMsg.textContent = 'Pehle photo upload karein.';
+        return;
+      }
+      const tol = Number(toleranceEl.value);
+      const w = canvas.width - 1;
+      const h = canvas.height - 1;
+      [[0, 0], [w, 0], [0, h], [w, h]].forEach(([x, y]) => floodRemove(x, y, tol));
+      statusMsg.textContent = 'Corners se matching background remove ho gaya.';
+    });
+
+    document.getElementById('undoBtn').addEventListener('click', () => {
+      if (!hasImage) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(origCanvas, 0, 0);
+      statusMsg.textContent = 'Original image restore ho gayi.';
+    });
+
+    function exportImage(mime) {
+      if (!hasImage) {
+        statusMsg.textContent = 'Pehle photo upload karein.';
+        return;
+      }
+      const out = document.createElement('canvas');
+      out.width = canvas.width;
+      out.height = canvas.height;
+      const octx = out.getContext('2d');
+
+      if (mime === 'image/jpeg' || bgReplaceMode.value === 'color') {
+        octx.fillStyle = bgColorEl.value || '#ffffff';
+        octx.fillRect(0, 0, out.width, out.height);
+      }
+      octx.drawImage(canvas, 0, 0);
+
+      const ext = mime === 'image/jpeg' ? 'jpg' : 'png';
+      const link = document.createElement('a');
+      link.download = `bg-removed.${ext}`;
+      link.href = out.toDataURL(mime, 0.95);
+      link.click();
+      statusMsg.textContent = `bg-removed.${ext} download ho gayi.`;
+    }
+
+    document.getElementById('downloadPngBtn').addEventListener('click', () => exportImage('image/png'));
+    document.getElementById('downloadJpgBtn').addEventListener('click', () => exportImage('image/jpeg'));
+
+    toleranceEl.addEventListener('input', () => { tolVal.textContent = toleranceEl.value; });
+    brushSizeEl.addEventListener('input', () => { brushVal.textContent = brushSizeEl.value; });
+  </script>
+</body>
+</html>

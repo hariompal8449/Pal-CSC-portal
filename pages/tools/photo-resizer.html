@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Resizer | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 900px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .controls label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; }
+    .controls input, .controls select {
+      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls input, html.dark-theme .controls input,
+    body.dark-theme .controls select, html.dark-theme .controls select {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .check-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 8px 0 14px; font-weight: 600; font-size: 0.92rem; }
+    .preview-box { border: 2px dashed #15803d; border-radius: 8px; padding: 14px; text-align: center; background: #f8fafc; overflow: auto; }
+    body.dark-theme .preview-box, html.dark-theme .preview-box { background: #0f172a; border-color: #22c55e; }
+    canvas#resizeCanvas { max-width: 100%; height: auto; border-radius: 4px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">Photo Resizer</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="controls">
+        <label>
+          Select Image (JPG / PNG / WEBP)
+          <input type="file" id="imgInput" accept="image/jpeg,image/jpg,image/png,image/webp" />
+        </label>
+        <label>
+          Quick Preset
+          <select id="presetSelect">
+            <option value="custom" selected>Custom Dimensions</option>
+            <option value="200x230">Passport (200 × 230 px)</option>
+            <option value="140x60">Signature (140 × 60 px)</option>
+            <option value="240x240">Thumb / Square (240 × 240 px)</option>
+            <option value="800x600">Document (800 × 600 px)</option>
+          </select>
+        </label>
+        <label>
+          Width (px)
+          <input type="number" id="widthInput" min="16" max="4000" value="600" />
+        </label>
+        <label>
+          Height (px)
+          <input type="number" id="heightInput" min="16" max="4000" value="400" />
+        </label>
+        <label>
+          Format
+          <select id="formatSelect">
+            <option value="image/jpeg" selected>JPG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WEBP</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="check-row">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="lockRatio" checked /> Lock Aspect Ratio
+        </label>
+        <button type="button" class="btn-secondary" id="rotateBtn" style="padding:6px 12px;">
+          <i class="fa-solid fa-rotate-right"></i> Rotate 90°
+        </button>
+      </div>
+
+      <div class="preview-box">
+        <canvas id="resizeCanvas" width="600" height="400"></canvas>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="downloadBtn">
+          <i class="fa-solid fa-download"></i> Download Resized Photo
+        </button>
+        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    const imgInput = document.getElementById('imgInput');
+    const presetSelect = document.getElementById('presetSelect');
+    const widthInput = document.getElementById('widthInput');
+    const heightInput = document.getElementById('heightInput');
+    const formatSelect = document.getElementById('formatSelect');
+    const lockRatio = document.getElementById('lockRatio');
+    const rotateBtn = document.getElementById('rotateBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const canvas = document.getElementById('resizeCanvas');
+    const ctx = canvas.getContext('2d');
+    const statusMsg = document.getElementById('statusMsg');
+
+    let sourceImg = null;
+    let aspect = 1.5;
+    let rotation = 0;
+
+    function drawResized() {
+      const w = Math.max(16, Math.min(4000, Number(widthInput.value) || 600));
+      const h = Math.max(16, Math.min(4000, Number(heightInput.value) || 400));
+      canvas.width = w;
+      canvas.height = h;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      if (!sourceImg) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Upload photo to preview resize', w / 2, h / 2);
+        return;
+      }
+
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate((rotation * Math.PI) / 180);
+      const swap = rotation % 180 !== 0;
+      const drawW = swap ? h : w;
+      const drawH = swap ? w : h;
+      ctx.drawImage(sourceImg, -drawW / 2, -drawH / 2, drawW, drawH);
+      ctx.restore();
+    }
+
+    imgInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          sourceImg = img;
+          rotation = 0;
+          aspect = img.width / img.height || 1;
+          widthInput.value = img.width;
+          heightInput.value = img.height;
+          presetSelect.value = 'custom';
+          drawResized();
+          statusMsg.textContent = `Original: ${img.width} × ${img.height} px`;
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    presetSelect.addEventListener('change', () => {
+      if (presetSelect.value === 'custom') return;
+      const [w, h] = presetSelect.value.split('x').map(Number);
+      widthInput.value = w;
+      heightInput.value = h;
+      if (sourceImg) aspect = w / h;
+      drawResized();
+    });
+
+    widthInput.addEventListener('input', () => {
+      presetSelect.value = 'custom';
+      if (lockRatio.checked && sourceImg) {
+        const w = Number(widthInput.value) || 1;
+        heightInput.value = Math.max(16, Math.round(w / aspect));
+      }
+      drawResized();
+    });
+
+    heightInput.addEventListener('input', () => {
+      presetSelect.value = 'custom';
+      if (lockRatio.checked && sourceImg) {
+        const h = Number(heightInput.value) || 1;
+        widthInput.value = Math.max(16, Math.round(h * aspect));
+      }
+      drawResized();
+    });
+
+    rotateBtn.addEventListener('click', () => {
+      rotation = (rotation + 90) % 360;
+      aspect = 1 / aspect;
+      const oldW = widthInput.value;
+      widthInput.value = heightInput.value;
+      heightInput.value = oldW;
+      drawResized();
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      if (!sourceImg) {
+        statusMsg.textContent = 'Pehle image select karein.';
+        return;
+      }
+      const mime = formatSelect.value;
+      const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+      const link = document.createElement('a');
+      link.download = `resized-${canvas.width}x${canvas.height}.${ext}`;
+      link.href = canvas.toDataURL(mime, 0.92);
+      link.click();
+      statusMsg.textContent = `Resized photo (${canvas.width}×${canvas.height} ${ext.toUpperCase()}) download ho gayi.`;
+    });
+
+    clearBtn.addEventListener('click', () => {
+      sourceImg = null;
+      imgInput.value = '';
+      rotation = 0;
+      drawResized();
+      statusMsg.textContent = '';
+    });
+
+    drawResized();
+  </script>
+</body>
+</html>

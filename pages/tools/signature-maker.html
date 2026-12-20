@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signature Maker &amp; Resize | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    .tool-wrap { max-width: 900px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .controls label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; }
+    .controls select, .controls input[type="file"], .controls input[type="number"] {
+      padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls select, html.dark-theme .controls select,
+    body.dark-theme .controls input[type="file"], html.dark-theme .controls input[type="file"],
+    body.dark-theme .controls input[type="number"], html.dark-theme .controls input[type="number"] {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .canvas-wrap {
+      border: 2px dashed #15803d;
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+      touch-action: none;
+    }
+    canvas#sigCanvas { display: block; width: 100%; height: 240px; cursor: crosshair; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">Signature Maker &amp; Resize</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="controls">
+        <label>
+          Pen Color
+          <select id="penColor">
+            <option value="#0f172a" selected>Black (Default)</option>
+            <option value="#1d4ed8">Blue Ink</option>
+            <option value="#334155">Dark Grey</option>
+          </select>
+        </label>
+
+        <label>
+          Pen Thickness: <span id="widthVal">3</span>px
+          <input type="range" id="penWidth" min="1" max="10" value="3" />
+        </label>
+
+        <label>
+          Background
+          <select id="bgMode">
+            <option value="white" selected>White (Forms / JPG)</option>
+            <option value="transparent">Transparent (PNG)</option>
+          </select>
+        </label>
+
+        <label>
+          Upload Existing Signature
+          <input type="file" id="sigUpload" accept="image/jpeg,image/jpg,image/png,image/webp" />
+        </label>
+
+        <label>
+          Export Width (px)
+          <input type="number" id="exportW" min="100" max="1200" value="600" />
+        </label>
+
+        <label>
+          Export Height (px)
+          <input type="number" id="exportH" min="50" max="600" value="240" />
+        </label>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="sigCanvas" width="840" height="240"></canvas>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="downloadPngBtn">
+          <i class="fa-solid fa-download"></i> Download PNG
+        </button>
+        <button type="button" class="btn-blue" id="downloadJpgBtn">
+          <i class="fa-solid fa-file-image"></i> Download JPG
+        </button>
+        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('sigCanvas');
+    const ctx = canvas.getContext('2d');
+    const penColor = document.getElementById('penColor');
+    const penWidth = document.getElementById('penWidth');
+    const widthVal = document.getElementById('widthVal');
+    const bgMode = document.getElementById('bgMode');
+    const sigUpload = document.getElementById('sigUpload');
+    const statusMsg = document.getElementById('statusMsg');
+
+    let drawing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function initCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (bgMode.value === 'white') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      drawing = true;
+      const pos = getPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const pos = getPos(e);
+      ctx.strokeStyle = penColor.value;
+      ctx.lineWidth = Number(penWidth.value);
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      lastX = pos.x;
+      lastY = pos.y;
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      drawing = false;
+    });
+
+    penWidth.addEventListener('input', () => {
+      widthVal.textContent = penWidth.value;
+    });
+
+    bgMode.addEventListener('change', () => {
+      const snapshot = canvas.toDataURL('image/png');
+      const img = new Image();
+      img.onload = () => {
+        initCanvas();
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      };
+      img.src = snapshot;
+    });
+
+    sigUpload.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          initCanvas();
+          const scale = Math.min(canvas.width / img.width, canvas.height / img.height) * 0.85;
+          const w = img.width * scale;
+          const h = img.height * scale;
+          const x = (canvas.width - w) / 2;
+          const y = (canvas.height - h) / 2;
+          ctx.drawImage(img, x, y, w, h);
+          statusMsg.textContent = 'Signature loaded. Aap iske upar draw ya resize karke download kar sakte hain.';
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      sigUpload.value = '';
+      initCanvas();
+      statusMsg.textContent = 'Canvas clear ho gaya.';
+    });
+
+    function exportSignature(type) {
+      const outW = Math.max(50, Math.min(2000, Number(document.getElementById('exportW').value) || 600));
+      const outH = Math.max(30, Math.min(1200, Number(document.getElementById('exportH').value) || 240));
+
+      const out = document.createElement('canvas');
+      out.width = outW;
+      out.height = outH;
+      const octx = out.getContext('2d');
+
+      if (type === 'image/jpeg' || bgMode.value === 'white') {
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, outW, outH);
+      }
+      octx.drawImage(canvas, 0, 0, outW, outH);
+
+      const ext = type === 'image/jpeg' ? 'jpg' : 'png';
+      const link = document.createElement('a');
+      link.download = `signature-${outW}x${outH}.${ext}`;
+      link.href = out.toDataURL(type, 0.95);
+      link.click();
+      statusMsg.textContent = `Signature (${outW}×${outH} ${ext.toUpperCase()}) download ho gayi.`;
+    }
+
+    document.getElementById('downloadPngBtn').addEventListener('click', () => exportSignature('image/png'));
+    document.getElementById('downloadJpgBtn').addEventListener('click', () => exportSignature('image/jpeg'));
+
+    initCanvas();
+  </script>
+</body>
+</html>
