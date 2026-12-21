@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF to Word | H.P. CSC Portal</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Sync dark theme from localStorage before first paint -->
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('dark-theme');
+        });
+      }
+    } catch (e) {}
+  </script>
+
+  <style>
+    .tool-wrap { max-width: 920px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
+    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .controls label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+    .controls input, .controls select {
+      padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    }
+    body.dark-theme .controls input, html.dark-theme .controls input,
+    body.dark-theme .controls select, html.dark-theme .controls select {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .preview-area {
+      width: 100%; min-height: 260px; box-sizing: border-box; padding: 14px;
+      border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #0f172a;
+      font-size: 0.94rem; line-height: 1.55; resize: vertical;
+    }
+    body.dark-theme .preview-area, html.dark-theme .preview-area {
+      background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-head">
+      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">PDF to Word</h1>
+      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="controls">
+        <label>
+          Select PDF File
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
+        </label>
+        <label>
+          Page Breaks in Word
+          <select id="pageBreakMode">
+            <option value="yes" selected>Keep Page Separators</option>
+            <option value="no">Merge Continuous Text</option>
+          </select>
+        </label>
+      </div>
+
+      <label style="display:block; font-weight:600; margin-bottom:6px;">
+        Extracted Text Preview (Edit before download)
+      </label>
+      <textarea id="docPreview" class="preview-area" placeholder="Upload a PDF to extract text and export as Word (.doc)..."></textarea>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="convertBtn">
+          <i class="fa-solid fa-file-word"></i> Convert &amp; Download (.doc)
+        </button>
+        <button type="button" class="btn-blue" id="copyBtn">
+          <i class="fa-regular fa-copy"></i> Copy Text
+        </button>
+        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+  </div>
+
+  <!-- PDF.js for client-side text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    const pdfInput = document.getElementById('pdfInput');
+    const pageBreakMode = document.getElementById('pageBreakMode');
+    const docPreview = document.getElementById('docPreview');
+    const statusMsg = document.getElementById('statusMsg');
+
+    let sourceFileName = 'converted-document';
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    async function extractPdfText(file) {
+      if (!window.pdfjsLib) {
+        throw new Error('PDF.js library failed to load.');
+      }
+
+      const buffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+      const keepBreaks = pageBreakMode.value === 'yes';
+      const chunks = [];
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        statusMsg.textContent = `Reading page ${pageNum} of ${pdf.numPages}...`;
+        const page = await pdf.getPage(pageNum);
+        const content = await page.getTextContent();
+
+        // Group text items by vertical baseline to preserve lines
+        const linesMap = new Map();
+        for (const item of content.items) {
+          if (!item.str || !item.str.trim()) continue;
+          const y = Math.round(item.transform[5] / 4) * 4;
+          if (!linesMap.has(y)) linesMap.set(y, []);
+          linesMap.get(y).push({ x: item.transform[4], str: item.str });
+        }
+
+        const sortedLines = Array.from(linesMap.entries())
+          .sort((a, b) => b[0] - a[0])
+          .map(([, items]) =>
+            items
+              .sort((a, b) => a.x - b.x)
+              .map((i) => i.str)
+              .join(' ')
+              .replace(/\s+/g, ' ')
+              .trim()
+          )
+          .filter(Boolean);
+
+        const pageText = sortedLines.join('\n');
+        if (keepBreaks) {
+          chunks.push(`--- Page ${pageNum} ---\n${pageText}`);
+        } else {
+          chunks.push(pageText);
+        }
+      }
+
+      return chunks.join('\n\n');
+    }
+
+    function downloadWordDoc(textContent, baseName) {
+      const paragraphs = textContent
+        .split(/\n{2,}/)
+        .map((block) => `<p>${escapeHtml(block).replace(/\n/g, '<br>')}</p>`)
+        .join('\n');
+
+      const wordHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtml(baseName)}</title>
+  <style>
+    body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #111827; }
+    p { margin: 0 0 10pt; }
+  </style>
+</head>
+<body>${paragraphs}</body>
+</html>`;
+
+      const blob = new Blob(['\ufeff', wordHtml], {
+        type: 'application/msword;charset=utf-8'
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseName}.doc`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    }
+
+    pdfInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      sourceFileName = file.name.replace(/\.pdf$/i, '') || 'converted-document';
+      try {
+        const text = await extractPdfText(file);
+        docPreview.value = text;
+        statusMsg.textContent = text.trim()
+          ? `Extracted text from ${file.name}. Ready to download .doc.`
+          : 'No selectable text found (this PDF may be scanned; use OCR Extractor first).';
+      } catch (err) {
+        statusMsg.textContent = `Error: ${err.message || 'Could not read PDF.'}`;
+      }
+    });
+
+    document.getElementById('convertBtn').addEventListener('click', () => {
+      const text = docPreview.value.trim();
+      if (!text) {
+        statusMsg.textContent = 'Pehle PDF upload karein ya preview box mein text dalein.';
+        return;
+      }
+      downloadWordDoc(text, sourceFileName);
+      statusMsg.textContent = `${sourceFileName}.doc download ho gayi.`;
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!docPreview.value.trim()) {
+        statusMsg.textContent = 'Copy karne ke liye text nahi hai.';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(docPreview.value);
+        statusMsg.textContent = 'Extracted text clipboard mein copy ho gaya.';
+      } catch (e) {
+        docPreview.select();
+        document.execCommand('copy');
+        statusMsg.textContent = 'Text copy ho gaya.';
+      }
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      pdfInput.value = '';
+      docPreview.value = '';
+      sourceFileName = 'converted-document';
+      statusMsg.textContent = '';
+    });
+  </script>
+</body>
+</html>
