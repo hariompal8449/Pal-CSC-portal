@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hariompal8449.github.io/Pal-CSC-portal/sitemap.xml
