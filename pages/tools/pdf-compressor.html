@@ -26,14 +26,19 @@
     .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
     .upload-box { border: 2px dashed #15803d; border-radius: 8px; padding: 16px; background: #f8fafc; }
     body.dark-theme .upload-box, html.dark-theme .upload-box { background: #0f172a; border-color: #22c55e; }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
     .controls label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.92rem; }
-    .controls select, .controls input[type="text"] {
+    .controls select, .controls input[type="text"], .controls input[type="number"] {
       padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
     }
     body.dark-theme .controls select, html.dark-theme .controls select,
-    body.dark-theme .controls input[type="text"], html.dark-theme .controls input[type="text"] {
+    body.dark-theme .controls input[type="text"], html.dark-theme .controls input[type="text"],
+    body.dark-theme .controls input[type="number"], html.dark-theme .controls input[type="number"] {
       background: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    .check-row {
+      display: flex; flex-direction: row !important; align-items: center; gap: 8px !important;
+      margin-top: 12px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
     }
     .progress-bar { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 14px; }
     .progress-fill { height: 100%; width: 0%; background: #15803d; transition: width 0.2s ease; }
@@ -50,6 +55,7 @@
       display: inline-block; background: #2563eb; color: #fff; text-decoration: none;
       padding: 9px 16px; border-radius: 6px; font-weight: 700;
     }
+    .hint { font-size: 0.85rem; opacity: 0.85; margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -70,6 +76,19 @@
 
       <div class="controls">
         <label>
+          Mode
+          <select id="compressMode">
+            <option value="target" selected>Target Size (KB) - Auto Fit</option>
+            <option value="preset">Quality Preset</option>
+          </select>
+        </label>
+
+        <label id="targetWrap">
+          Target Size (KB)
+          <input type="number" id="targetKb" min="20" max="50000" placeholder="e.g. 200" />
+        </label>
+
+        <label id="presetWrap" style="display:none;">
           Compression Level
           <select id="qualityPreset">
             <option value="low">High Compression (Smallest Size - CSC Forms)</option>
@@ -77,10 +96,28 @@
             <option value="high">Light Compression (Clear Text)</option>
           </select>
         </label>
+
+        <label>
+          Color Mode
+          <select id="colorMode">
+            <option value="color" selected>Color</option>
+            <option value="grayscale">Grayscale (Sharp CSC Forms)</option>
+          </select>
+        </label>
+
         <label>
           Output File Name
           <input type="text" id="outName" value="compressed-document" />
         </label>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="keepReadable" checked />
+        <span>Keep text readable (avoid heavy blur)</span>
+      </label>
+
+      <div class="hint">
+        Note: CSC forms/documents ke liye <strong>Grayscale</strong> on rakhne par kam blur mein zyada KB kam hota hai. Bahut chhota target rakhne par uncheck karke try karein.
       </div>
 
       <div class="actions">
@@ -110,7 +147,13 @@
 
     const pdfInput = document.getElementById('pdfInput');
     const origInfo = document.getElementById('origInfo');
+    const compressMode = document.getElementById('compressMode');
+    const targetWrap = document.getElementById('targetWrap');
+    const presetWrap = document.getElementById('presetWrap');
+    const targetKbEl = document.getElementById('targetKb');
     const qualityPreset = document.getElementById('qualityPreset');
+    const colorModeEl = document.getElementById('colorMode');
+    const keepReadableEl = document.getElementById('keepReadable');
     const outNameEl = document.getElementById('outName');
     const compressBtn = document.getElementById('compressBtn');
     const clearBtn = document.getElementById('clearBtn');
@@ -122,6 +165,7 @@
 
     let selectedFile = null;
     let lastBlobUrl = null;
+    let loadedPdfBuffer = null;
 
     function formatSize(bytes) {
       if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -135,7 +179,23 @@
         .replace(/\.pdf$/i, '') || 'compressed-document';
     }
 
-    pdfInput.addEventListener('change', (e) => {
+    function toGrayscale(ctx, width, height) {
+      const img = ctx.getImageData(0, 0, width, height);
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        d[i] = d[i + 1] = d[i + 2] = gray;
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+
+    compressMode.addEventListener('change', () => {
+      const isTarget = compressMode.value === 'target';
+      targetWrap.style.display = isTarget ? 'flex' : 'none';
+      presetWrap.style.display = isTarget ? 'none' : 'flex';
+    });
+
+    pdfInput.addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       summaryBox.style.display = 'none';
       progressFill.style.width = '0%';
@@ -143,15 +203,71 @@
 
       if (!file) {
         selectedFile = null;
+        loadedPdfBuffer = null;
         origInfo.textContent = '';
         return;
       }
+
       selectedFile = file;
+      loadedPdfBuffer = await file.arrayBuffer();
+      const origKb = Math.max(1, Math.round(file.size / 1024));
       origInfo.textContent = `Original: ${file.name} (${formatSize(file.size)})`;
+
+      if (!targetKbEl.value) {
+        targetKbEl.value = Math.max(50, Math.round(origKb * 0.5));
+      }
     });
 
+    async function renderPdfWithConfig(pdf, cfg, onProgress) {
+      const { jsPDF } = window.jspdf;
+      let outDoc = null;
+
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const ptW = baseViewport.width;
+        const ptH = baseViewport.height;
+
+        const maxSide = cfg.maxSide || 1600;
+        const fitScale = Math.min(cfg.scale, maxSide / Math.max(ptW, ptH));
+        const finalScale = Math.max(0.6, fitScale);
+
+        const viewport = page.getViewport({ scale: finalScale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(viewport.width));
+        canvas.height = Math.max(1, Math.round(viewport.height));
+
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        await page.render({ canvasContext: ctx, viewport }).promise;
+
+        if (cfg.grayscale) {
+          toGrayscale(ctx, canvas.width, canvas.height);
+        }
+
+        const imgData = canvas.toDataURL('image/jpeg', cfg.jpegQuality);
+        const orient = ptW > ptH ? 'landscape' : 'portrait';
+
+        if (!outDoc) {
+          outDoc = new jsPDF({ orientation: orient, unit: 'pt', format: [ptW, ptH] });
+        } else {
+          outDoc.addPage([ptW, ptH], orient);
+        }
+
+        outDoc.addImage(imgData, 'JPEG', 0, 0, ptW, ptH, undefined, 'MEDIUM');
+
+        if (onProgress) onProgress(p, pdf.numPages);
+      }
+
+      return outDoc.output('blob');
+    }
+
     compressBtn.addEventListener('click', async () => {
-      if (!selectedFile) {
+      if (!selectedFile || !loadedPdfBuffer) {
         statusMsg.textContent = 'Pehle ek PDF file select karein.';
         return;
       }
@@ -160,72 +276,97 @@
         return;
       }
 
-      const presets = {
-        low: { scale: 1.0, jpegQuality: 0.48 },
-        medium: { scale: 1.25, jpegQuality: 0.68 },
-        high: { scale: 1.5, jpegQuality: 0.85 }
-      };
-      const cfg = presets[qualityPreset.value] || presets.medium;
-
       compressBtn.disabled = true;
       summaryBox.style.display = 'none';
-      progressFill.style.width = '5%';
-      statusMsg.textContent = 'PDF compress ho rahi hai...';
+      progressFill.style.width = '8%';
+      statusMsg.textContent = 'PDF analyze ho rahi hai...';
 
       try {
-        const buffer = await selectedFile.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
-        const { jsPDF } = window.jspdf;
+        const copyBuffer = loadedPdfBuffer.slice(0);
+        const pdf = await pdfjsLib.getDocument({ data: copyBuffer }).promise;
 
-        let outDoc = null;
+        let bestBlob = null;
+        const mode = compressMode.value;
+        const gray = colorModeEl?.value === 'grayscale';
+        const keepReadable = keepReadableEl ? keepReadableEl.checked : true;
 
-        for (let p = 1; p <= pdf.numPages; p++) {
-          const page = await pdf.getPage(p);
-          const viewport = page.getViewport({ scale: cfg.scale });
-
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(viewport.width);
-          canvas.height = Math.round(viewport.height);
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          await page.render({ canvasContext: ctx, viewport }).promise;
-          const imgData = canvas.toDataURL('image/jpeg', cfg.jpegQuality);
-
-          const baseViewport = page.getViewport({ scale: 1 });
-          const ptW = baseViewport.width;
-          const ptH = baseViewport.height;
-          const orient = ptW > ptH ? 'landscape' : 'portrait';
-
-          if (!outDoc) {
-            outDoc = new jsPDF({ orientation: orient, unit: 'pt', format: [ptW, ptH] });
-          } else {
-            outDoc.addPage([ptW, ptH], orient);
+        if (mode === 'target') {
+          const targetKb = Number(targetKbEl.value);
+          if (!targetKb || targetKb < 20) {
+            statusMsg.textContent = 'Valid Target Size (kam se kam 20 KB) daalein.';
+            return;
           }
+          const targetBytes = targetKb * 1024;
 
-          outDoc.addImage(imgData, 'JPEG', 0, 0, ptW, ptH, undefined, 'FAST');
+          const readableCandidates = [
+            { scale: 1.5,  jpegQuality: 0.78, maxSide: 1800, grayscale: gray },
+            { scale: 1.35, jpegQuality: 0.64, maxSide: 1600, grayscale: gray },
+            { scale: 1.2,  jpegQuality: 0.52, maxSide: 1450, grayscale: gray },
+            { scale: 1.1,  jpegQuality: 0.42, maxSide: 1300, grayscale: gray }
+          ];
 
-          const pct = Math.round((p / pdf.numPages) * 90);
-          progressFill.style.width = `${pct}%`;
-          statusMsg.textContent = `Page ${p} / ${pdf.numPages} compress ho gaya...`;
+          const extremeCandidates = [
+            { scale: 0.95, jpegQuality: 0.35, maxSide: 1100, grayscale: true },
+            { scale: 0.8,  jpegQuality: 0.28, maxSide: 950,  grayscale: true }
+          ];
+
+          const candidates = keepReadable
+            ? readableCandidates
+            : [...readableCandidates, ...extremeCandidates];
+
+          for (let i = 0; i < candidates.length; i++) {
+            const cfg = candidates[i];
+            statusMsg.textContent = `Target ${targetKb} KB ke liye try ${i + 1}/${candidates.length}...`;
+            const blob = await renderPdfWithConfig(pdf, cfg, (p, total) => {
+              const base = (i / candidates.length) * 85;
+              const step = (p / total) * (85 / candidates.length);
+              progressFill.style.width = `${Math.min(92, Math.round(10 + base + step))}%`;
+            });
+
+            if (!bestBlob || blob.size < bestBlob.size) {
+              bestBlob = blob;
+            }
+            if (blob.size <= targetBytes) {
+              bestBlob = blob;
+              break;
+            }
+          }
+        } else {
+          const presets = {
+            low:    { scale: 1.1,  jpegQuality: 0.45, maxSide: 1300, grayscale: gray },
+            medium: { scale: 1.3,  jpegQuality: 0.64, maxSide: 1550, grayscale: gray },
+            high:   { scale: 1.5,  jpegQuality: 0.80, maxSide: 1800, grayscale: gray }
+          };
+          const cfg = presets[qualityPreset.value] || presets.medium;
+
+          bestBlob = await renderPdfWithConfig(pdf, cfg, (p, total) => {
+            progressFill.style.width = `${Math.round((p / total) * 90)}%`;
+            statusMsg.textContent = `Page ${p} / ${total} compress ho gaya...`;
+          });
         }
 
-        const outBlob = outDoc.output('blob');
+        const useOriginal = bestBlob.size >= selectedFile.size;
+        const finalBlob = useOriginal ? selectedFile : bestBlob;
+
         if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
-        lastBlobUrl = URL.createObjectURL(outBlob);
+        lastBlobUrl = URL.createObjectURL(finalBlob);
 
         const cleanName = sanitizeName(outNameEl.value);
         downloadLink.href = lastBlobUrl;
         downloadLink.download = `${cleanName}.pdf`;
 
-        const savedPct = Math.round(((selectedFile.size - outBlob.size) / selectedFile.size) * 100);
-        summaryText.textContent =
-          `Original: ${formatSize(selectedFile.size)} → Compressed: ${formatSize(outBlob.size)} ` +
-          (savedPct >= 0 ? `(${savedPct}% saved)` : '(size thoda badha—High Compression try karein)');
+        const diffPct = Math.round(((selectedFile.size - finalBlob.size) / selectedFile.size) * 100);
+        if (useOriginal) {
+          summaryText.textContent =
+            `Original (${formatSize(selectedFile.size)}) already smallest hai—is target par aur chhota nahi ho paaya (original file attached).`;
+        } else {
+          summaryText.textContent =
+            `Original: ${formatSize(selectedFile.size)} → Compressed: ${formatSize(finalBlob.size)} (${diffPct}% saved)`;
+        }
+
         summaryBox.style.display = 'flex';
         progressFill.style.width = '100%';
-        statusMsg.textContent = 'Compression complete!';
+        statusMsg.textContent = 'Done!';
       } catch (err) {
         statusMsg.textContent = 'Compress fail hua—shayad PDF password-protected ya corrupted hai.';
       } finally {
@@ -235,7 +376,9 @@
 
     clearBtn.addEventListener('click', () => {
       selectedFile = null;
+      loadedPdfBuffer = null;
       pdfInput.value = '';
+      targetKbEl.value = '';
       origInfo.textContent = '';
       summaryBox.style.display = 'none';
       progressFill.style.width = '0%';
