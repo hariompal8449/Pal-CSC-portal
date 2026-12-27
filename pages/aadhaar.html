@@ -1,12 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-key="aadhaar_page_title">Aadhaar Services - CSC Digital Portal</title>
+    <title>UP Tablet Yojana Portal - H.P. CSC Portal</title>
+    <meta name="description" content="UP Free Tablet / Smartphone Yojana ki jaankari, eligibility, required documents, DigiShakti portal links, status check aur FAQs.">
+    <link rel="canonical" href="https://hariompal8449.github.io/Pal-CSC-portal/pages/up-tablet-yojna.html" />
     <!-- Root style link -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark-theme');
+                document.addEventListener('DOMContentLoaded', () => {
+                    document.body.classList.add('dark-theme');
+                });
+            }
+        } catch (e) {}
+    </script>
     <style>
         .service-detail-container {
             max-width: 900px;
@@ -15,6 +27,11 @@
             background: var(--card-bg, #ffffff);
             border-radius: 12px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        body.dark-theme .service-detail-container,
+        html.dark-theme .service-detail-container {
+            background: #1e293b;
+            color: #f8fafc;
         }
         .back-btn {
             display: inline-block;
@@ -29,10 +46,18 @@
             padding-bottom: 15px;
             border-bottom: 1px solid #e2e8f0;
         }
+        body.dark-theme .section-box,
+        html.dark-theme .section-box {
+            border-bottom-color: #334155;
+        }
         .section-box h3 {
             color: var(--primary-color, #1e293b);
             margin-bottom: 10px;
             font-size: 18px;
+        }
+        body.dark-theme .section-box h3,
+        html.dark-theme .section-box h3 {
+            color: #f8fafc;
         }
         .info-grid {
             display: grid;
@@ -41,6 +66,21 @@
             background: rgba(13, 110, 253, 0.05);
             padding: 15px;
             border-radius: 8px;
+        }
+        .disclaimer-box {
+            background: #fef3c7;
+            color: #78350f;
+            border: 1px solid #f59e0b;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        body.dark-theme .disclaimer-box,
+        html.dark-theme .disclaimer-box {
+            background: #451a03;
+            color: #fde68a;
+            border-color: #b45309;
         }
 
         /* Useful Links Table Style (Sarkari Result Style) */
@@ -62,6 +102,10 @@
             padding: 12px;
             text-align: center;
         }
+        body.dark-theme .links-table td,
+        html.dark-theme .links-table td {
+            border-color: #475569;
+        }
         .links-table td:first-child {
             font-weight: bold;
             color: #d97706;
@@ -76,6 +120,10 @@
             text-decoration: underline;
             color: #1d4ed8;
         }
+        body.dark-theme .links-table a,
+        html.dark-theme .links-table a {
+            color: #60a5fa;
+        }
         .faq-item {
             margin-bottom: 15px;
         }
@@ -83,85 +131,91 @@
             margin-top: 5px;
             color: #475569;
         }
+        body.dark-theme .faq-item p,
+        html.dark-theme .faq-item p {
+            color: #cbd5e1;
+        }
     </style>
 </head>
 <body>
 
     <!-- Service Detail Content -->
     <div class="service-detail-container">
-        <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> <span data-key="back_to_home">Back to Home Page</span></a>
+        <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home Page</a>
 
-        <h1><i class="fa-solid fa-id-card"></i> <span data-key="aadhaar_main_heading">Aadhaar Card Services</span></h1>
+        <h1><i class="fa-solid fa-tablet-screen-button"></i> UP Free Tablet / Smartphone Yojana Portal</h1>
         <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ccc;">
+
+        <div class="disclaimer-box">
+            <strong>Disclaimer:</strong> Yeh H.P. CSC Portal ka informational guide page hai. Final registration, student data verification aur device distribution college/university aur official UP government (DigiShakti) portals ke through hi hota hai.
+        </div>
 
         <!-- 📌 Service Introduction -->
         <div class="section-box">
-            <h3 data-key="intro_heading">📌 Service Introduction</h3>
-            <p data-key="aadhaar_intro_desc">Aadhaar is a 12-digit identification number issued by the Unique Identification Authority of India (UIDAI). Through this portal, you can find information regarding new Aadhaar enrollment, name/address/mobile updates, e-Aadhaar download, Aadhaar PVC card ordering, and tracking status.</p>
+            <h3>📌 Yojana Introduction</h3>
+            <p>Uttar Pradesh ke students ko digital education aur online exam/study se jodne ke liye UP Free Tablet / Smartphone Yojana (DigiShakti) chalayi jaati hai. Is page par aapko eligibility, required documents, CSC operator tips aur official portal links ki complete jaankari milegi.</p>
         </div>
 
         <!-- 📋 Required Documents -->
         <div class="section-box">
-            <h3 data-key="docs_heading">📋 Required Documents</h3>
+            <h3>📋 Required Documents (Checklist)</h3>
             <ul>
-                <li><strong data-key="doc_poi_title">Proof of Identity (PoI):</strong> <span data-key="doc_poi_desc">Voter ID, PAN Card, Passport, or Driving License.</span></li>
-                <li><strong data-key="doc_poa_title">Proof of Address (PoA):</strong> <span data-key="doc_poa_desc">Ration Card, Electricity Bill, Water Bill, or Bank Passbook.</span></li>
-                <li><strong data-key="doc_dob_title">Proof of Date of Birth (DoB):</strong> <span data-key="doc_dob_desc">Birth Certificate or 10th Class Marksheet.</span></li>
+                <li><strong>Aadhaar Card:</strong> Mobile number linked ho to behtar.</li>
+                <li><strong>Educational Marksheets:</strong> 10th / 12th ya last qualifying marksheet.</li>
+                <li><strong>College / University Proof:</strong> Valid College ID Card aur latest fee receipt.</li>
+                <li><strong>Domicile / Income Proof:</strong> UP resident proof (agar college maange).</li>
+                <li><strong>Passport Size Photo:</strong> Latest clear color photo.</li>
             </ul>
         </div>
 
-        <!-- ⏱️ Time & Fee -->
+        <!-- ⏱️ Process & Eligibility -->
         <div class="section-box">
-            <h3 data-key="time_fee_heading">⏱️ Time & Fees</h3>
+            <h3>⏱️ Eligibility &amp; Fee</h3>
             <div class="info-grid">
                 <div>
-                    <strong data-key="est_time_title">⏱️ Estimated Time:</strong>
-                    <p data-key="est_time_desc">7 to 15 Working Days</p>
+                    <strong>🎓 Eligible Students:</strong>
+                    <p>UP ke registered college / university / ITI / polytechnic ke eligible students.</p>
                 </div>
                 <div>
-                    <strong data-key="gov_fee_title">💰 Government/CSC Fee:</strong>
-                    <p data-key="gov_fee_desc">Demographic Update: ₹50 | Biometric/PVC: ₹50 - ₹100</p>
+                    <strong>💰 Application Fee:</strong>
+                    <p>₹0 (Government scheme — koi online fee nahi hai).</p>
                 </div>
             </div>
         </div>
 
         <!-- 🔗 Useful Important Links Section -->
         <div class="section-box">
-            <h3 data-key="useful_links_heading">🔗 Useful Important Links</h3>
+            <h3>🔗 Useful Important Links</h3>
             <table class="links-table">
                 <thead>
                     <tr>
-                        <th colspan="2" data-key="links_table_header">Some Useful Important Links</th>
+                        <th colspan="2">Some Useful Important Links</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td data-key="aadhaar_link_1">Book Aadhaar Appointment</td>
-                        <td><a href="https://myaadhaar.uidai.gov.in" target="_blank" data-key="click_here">Click Here</a></td>
+                        <td>DigiShakti UP Official Portal</td>
+                        <td><a href="https://digishakti.up.gov.in/" target="_blank" rel="noopener noreferrer">Click Here</a></td>
                     </tr>
                     <tr>
-                        <td data-key="aadhaar_link_2">Download e-Aadhaar</td>
-                        <td><a href="https://myaadhaar.uidai.gov.in" target="_blank" data-key="click_here">Click Here</a></td>
+                        <td>UP CMO Official Updates</td>
+                        <td><a href="https://upcmo.up.nic.in/" target="_blank" rel="noopener noreferrer">Click Here</a></td>
                     </tr>
                     <tr>
-                        <td data-key="aadhaar_link_3">Check Update / Enrolment Status</td>
-                        <td><a href="https://myaadhaar.uidai.gov.in" target="_blank" data-key="click_here">Click Here</a></td>
+                        <td>PDF Compressor (Document Size Set Karein)</td>
+                        <td><a href="tools/pdf-compressor.html">Click Here</a></td>
                     </tr>
                     <tr>
-                        <td data-key="aadhaar_link_4">Order Aadhaar PVC Card</td>
-                        <td><a href="https://myaadhaar.uidai.gov.in" target="_blank" data-key="click_here">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td data-key="aadhaar_link_5">Check Bank Aadhaar Seeding Status</td>
-                        <td><a href="https://resident.uidai.gov.in/bank-mapping" target="_blank" data-key="click_here">Click Here</a></td>
+                        <td>All CSC Utility Tools</td>
+                        <td><a href="tools.html">Click Here</a></td>
                     </tr>
                     <tr>
                         <td>Join WhatsApp Channel (Latest Updates)</td>
-                        <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank">Click Here</a></td>
+                        <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer">Click Here</a></td>
                     </tr>
                     <tr>
-                        <td data-key="aadhaar_link_6">Official UIDAI Portal</td>
-                        <td><a href="https://uidai.gov.in" target="_blank">uidai.gov.in</a></td>
+                        <td>Official DigiShakti Website</td>
+                        <td><a href="https://digishakti.up.gov.in/" target="_blank" rel="noopener noreferrer">digishakti.up.gov.in</a></td>
                     </tr>
                 </tbody>
             </table>
@@ -169,21 +223,21 @@
 
         <!-- ❓ FAQ -->
         <div class="section-box" style="border-bottom: none;">
-            <h3 data-key="faq_heading">❓ Frequently Asked Questions (FAQ)</h3>
+            <h3>❓ Frequently Asked Questions (FAQ)</h3>
             <div class="faq-item">
-                <strong data-key="faq_q1">Q1. Can mobile number be updated in Aadhaar online?</strong>
-                <p data-key="faq_a1">Ans: To update your mobile number, you must visit a nearby CSC Center or Aadhaar Seva Kendra for biometric verification.</p>
+                <strong>Q1. UP Tablet Yojana ka online form kahan se bhara jaata hai?</strong>
+                <p>Ans: Is yojana ke liye students ka data seedhe unke college/university dwara DigiShakti portal par upload kiya jaata hai. Alag se kisi paid website par form bharne ki zaroorat nahi hoti.</p>
             </div>
             <div class="faq-item">
-                <strong data-key="faq_q2">Q2. How to download e-Aadhaar?</strong>
-                <p data-key="faq_a2">Ans: Go to the myAadhaar portal, select the 'Download Aadhaar' option, enter your details, and download using the OTP received on your registered mobile number.</p>
+                <strong>Q2. CSC Operator / Student ko kin baaton ka dhyan rakhna chahiye?</strong>
+                <p>Ans: Student ka naam aur DOB DigiShakti / college record se exact match hona chahiye. Documents upload karte waqt size kam karne ke liye portal ke PDF Compressor tool ka use kar sakte hain.</p>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
     <footer style="text-align: center; padding: 15px; margin-top: 30px;">
-        <p data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+        <p>&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
     </footer>
 
 </body>
