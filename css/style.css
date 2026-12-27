@@ -973,103 +973,10 @@ html.dark-theme .service-btn:hover {
 }
 
 
-/* Responsive Footer (Laptop + Mobile) */
-.site-footer {
-  background: #1e293b;
-  color: #f8fafc;
-  border-top: 4px solid #1d4ed8;
-  margin-top: auto;
-}
-
-.footer-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 28px 20px 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 22px;
-}
-
-.footer-links a {
-  color: #cbd5e1;
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-.footer-links a:hover {
-  color: #f59e0b;
-}
-
-.social-icons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  font-size: 1.15rem;
-}
-
-.social-icons a {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
-  text-decoration: none;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.social-icons a:hover {
-  transform: translateY(-2px);
-}
-
-.social-wa { background: #16a34a !important; }
-.social-yt { background: #dc2626 !important; }
-
-.footer-copy {
-  margin: 0;
-  font-size: 0.95rem;
-  color: #f8fafc;
-}
-
-.footer-sub {
-  margin: 0;
-  font-size: 0.82rem;
-  color: #94a3b8;
-}
-
-/* Mobile adjustments + floating button safety space */
-@media (max-width: 768px) {
-  .footer-container {
-    padding: 24px 16px 84px;
-  }
-
-  .footer-links {
-    gap: 10px 16px;
-  }
-
-  .social-icons a {
-    width: 42px;
-    height: 42px;
-  }
-}
 footer .footer-container {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 26px 20px 30px;
+  padding: 16px 16px 18px;
   text-align: center;
 }
 
@@ -1077,20 +984,70 @@ footer .footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px 22px;
-  margin-bottom: 14px;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
 }
 
 footer .social-icons {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+footer .social-icons a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff !important;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+footer .social-icons a:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+/* Brand Colors */
+footer .social-icons a[href*="youtube.com"],
+footer .social-icons a.social-yt {
+  background: #ff0000;
+}
+
+footer .social-icons a[href*="linkedin.com"],
+footer .social-icons a.social-li {
+  background: #0a66c2;
+}
+
+footer .social-icons a[href*="instagram.com"],
+footer .social-icons a.social-ig {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+footer .social-icons a[href*="whatsapp.com"],
+footer .social-icons a.social-wa {
+  background: #25d366;
+}
+
+footer .footer-copy {
+  margin: 2px 0;
+  font-size: 0.85rem;
+}
+
+footer .footer-sub {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
 }
 
 @media (max-width: 768px) {
   footer .footer-container {
-    padding: 22px 16px 84px; /* Floating buttons ke liye space */
+    padding: 14px 12px 68px; /* Mobile par floating buttons ke liye halka space */
   }
 }
