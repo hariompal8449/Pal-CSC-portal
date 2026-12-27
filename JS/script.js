@@ -2,7 +2,7 @@
 function toggleSidebar() {
     const sideMenu = document.getElementById('sideMenu');
     const menuOverlay = document.getElementById('menuOverlay');
-    
+
     if (sideMenu) {
         sideMenu.classList.toggle('open');
     }
@@ -14,11 +14,11 @@ function toggleSidebar() {
 function toggleSubMenu() {
     const subMenu = document.getElementById('subMenuList');
     const icon = document.getElementById('dropdownIcon');
-    
+
     if (subMenu) {
         subMenu.classList.toggle('open');
         subMenu.classList.toggle('show'); // Dono classes support karega
-        
+
         if (icon) {
             if (subMenu.classList.contains('open') || subMenu.classList.contains('show')) {
                 icon.classList.remove('fa-chevron-down');
@@ -41,12 +41,12 @@ function scrollToTop() {
 
 // 🔝 Show / Hide Back to Top Button on Scroll
 window.onscroll = function () {
-    const topBtn = document.getElementById("backToTopBtn");
+    const topBtn = document.getElementById('backToTopBtn');
     if (topBtn) {
         if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-            topBtn.style.display = "block";
+            topBtn.style.display = 'block';
         } else {
-            topBtn.style.display = "none";
+            topBtn.style.display = 'none';
         }
     }
 };
@@ -75,6 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Page load hote hi check karein ki pehle se dark mode on tha ya nahi
     if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark-theme');
         document.body.classList.add('dark-theme');
         if (themeMenuText) {
             themeMenuText.innerHTML = '<i class="fa-solid fa-sun"></i> Light Mode';
@@ -84,8 +85,9 @@ document.addEventListener('DOMContentLoaded', function () {
     // Dark mode button click event
     if (themeToggleMenu) {
         themeToggleMenu.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark-theme');
             document.body.classList.toggle('dark-theme');
-            
+
             if (document.body.classList.contains('dark-theme')) {
                 localStorage.setItem('theme', 'dark'); // Save state
                 if (themeMenuText) {
@@ -104,18 +106,26 @@ document.addEventListener('DOMContentLoaded', function () {
     const mainSearchInput = document.getElementById('searchInput') || document.getElementById('service-search');
     if (mainSearchInput) {
         mainSearchInput.addEventListener('keyup', function () {
-            let value = this.value.toLowerCase();
-            let cards = document.querySelectorAll('.card');
+            const value = this.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.card');
 
             cards.forEach(card => {
-                let cardTitle = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
-                if (cardTitle.includes(value)) {
-                    card.style.display = 'flex';
+                const cardTitle = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
+                const dataTitle = (card.getAttribute('data-title') || '').toLowerCase();
+                if (cardTitle.includes(value) || dataTitle.includes(value)) {
+                    card.style.display = '';
                 } else {
                     card.style.display = 'none';
                 }
             });
         });
+    }
+
+    // 4. Footer Copyright Year Only (main content layout bilkul safe)
+    const copyEl = document.querySelector('.footer-copy');
+    if (copyEl) {
+        const year = new Date().getFullYear();
+        copyEl.innerHTML = `&copy; ${year} CSC Digital Seva Portal | All Rights Reserved`;
     }
 
 });
