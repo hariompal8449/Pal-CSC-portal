@@ -3,106 +3,284 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDF to Word | H.P. CSC Portal</title>
+  <title data-key="pdf_to_word_page_title">PDF to Word | H.P. CSC Portal</title>
 
   <link rel="canonical" href="https://hariompal8449.github.io/Pal-CSC-portal/pages/tools/pdf-to-word.html" />
 
   <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
+  <!-- Dark Mode State Check Script -->
   <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', function () {
-          document.body.classList.add('dark-theme');
-        });
-      }
-    } catch (e) {}
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.addEventListener('DOMContentLoaded', function () {
+            document.body.classList.add('dark-theme');
+          });
+        }
+      } catch (e) {}
+    })();
   </script>
 
   <style>
-    .tool-wrap { max-width: 960px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
-    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
-    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .controls label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.92rem; }
-    .controls input, .controls select {
-      padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-color, #f1f5f9);
+      color: var(--text-color, #0f172a);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
-    body.dark-theme .controls input, html.dark-theme .controls input,
-    body.dark-theme .controls select, html.dark-theme .controls select {
-      background: #0f172a; border-color: #475569; color: #f8fafc;
+    html.dark-theme body,
+    body.dark-theme {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .tool-wrap {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    body.dark-theme .tool-card,
+    html.dark-theme .tool-card {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    .tool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tool-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #15803d;
+    }
+    body.dark-theme .tool-title,
+    html.dark-theme .tool-title {
+      color: #4ade80;
+    }
+    .back-link {
+      background: #15803d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-link:hover {
+      background: #166534;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .controls input,
+    .controls select {
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    body.dark-theme .controls input,
+    html.dark-theme .controls input,
+    body.dark-theme .controls select,
+    html.dark-theme .controls select {
+      background: #0f172a;
+      border-color: #475569;
+      color: #f8fafc;
     }
     .preview-area {
-      width: 100%; min-height: 220px; box-sizing: border-box; padding: 14px;
-      border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #0f172a;
-      font-size: 0.94rem; line-height: 1.55; resize: vertical;
+      width: 100%;
+      min-height: 220px;
+      box-sizing: border-box;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      resize: vertical;
     }
-    body.dark-theme .preview-area, html.dark-theme .preview-area {
-      background: #0f172a; border-color: #475569; color: #f8fafc;
+    body.dark-theme .preview-area,
+    html.dark-theme .preview-area {
+      background: #0f172a;
+      border-color: #475569;
+      color: #f8fafc;
     }
     .doc-preview-box {
-      margin-top: 16px; padding: 24px; border: 1px solid #cbd5e1; border-radius: 8px;
-      background: #ffffff; color: #111827; font-family: Calibri, Arial, sans-serif;
-      font-size: 11pt; line-height: 1.55; max-height: 420px; overflow-y: auto;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); display: none;
+      margin-top: 16px;
+      padding: 24px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111827;
+      font-family: Calibri, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.55;
+      max-height: 420px;
+      overflow-y: auto;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      display: none;
     }
-    .doc-preview-box.is-ready { display: block; }
-    .doc-preview-box p { margin: 0 0 10pt; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    #downloadDocBtn { display: none; }
-    #downloadDocBtn.is-ready { display: inline-flex; align-items: center; gap: 6px; }
-    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+    body.dark-theme .doc-preview-box,
+    html.dark-theme .doc-preview-box {
+      border-color: #475569;
+    }
+    .doc-preview-box.is-ready {
+      display: block;
+    }
+    .doc-preview-box p {
+      margin: 0 0 10pt;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn-primary {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #166534;
+    }
+    .btn-blue {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-blue:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+    .btn-secondary {
+      background: #475569;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #334155;
+    }
+    .btn-primary:disabled,
+    .btn-blue:disabled,
+    .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    #downloadDocBtn {
+      display: none;
+    }
+    #downloadDocBtn.is-ready {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #ea580c;
+      min-height: 20px;
+    }
+    body.dark-theme .status-msg,
+    html.dark-theme .status-msg {
+      color: #fb923c;
+    }
+    .site-footer {
+      text-align: center;
+      padding: 16px;
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--text-muted, #475569);
+    }
+    body.dark-theme .site-footer,
+    html.dark-theme .site-footer {
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
   <div class="tool-wrap">
     <div class="tool-head">
-      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">PDF to Word</h1>
-      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+      <h1 class="tool-title" data-key="pdf_to_word_heading">PDF to Word</h1>
+      <a href="../tools.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> <span data-key="all_tools_btn">All Tools</span>
+      </a>
     </div>
 
     <div class="tool-card">
       <div class="controls">
         <label>
-          Select PDF File
+          <span data-key="ptw_select_label">Select PDF File</span>
           <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
         </label>
         <label>
-          Page Breaks in Word
+          <span data-key="ptw_pagebreak_label">Page Breaks in Word</span>
           <select id="pageBreakMode">
             <option value="yes" selected>Keep Page Separators</option>
             <option value="no">Merge Continuous Text</option>
           </select>
         </label>
         <label>
-          Max Pages (0 = All)
+          <span data-key="ptw_maxpages_label">Max Pages (0 = All)</span>
           <input type="number" id="maxPagesInput" min="0" value="0" />
         </label>
       </div>
 
-      <label style="display:block; font-weight:600; margin-bottom:6px;">
+      <label style="display:block; font-weight:600; margin-bottom:6px;" data-key="ptw_editor_label">
         Extracted Text Editor
       </label>
       <textarea id="docPreview" class="preview-area" placeholder="Upload a PDF to extract text, preview Word layout, then download..."></textarea>
 
       <div class="actions">
         <button type="button" class="btn-blue" id="previewBtn">
-          <i class="fa-solid fa-eye"></i> Preview Word Document
+          <i class="fa-solid fa-eye"></i> <span data-key="ptw_preview_btn">Preview Word Document</span>
         </button>
         <button type="button" class="btn-primary" id="downloadDocBtn">
-          <i class="fa-solid fa-file-word"></i> Download Word (.doc)
+          <i class="fa-solid fa-file-word"></i> <span data-key="ptw_download_btn">Download Word (.doc)</span>
         </button>
         <button type="button" class="btn-secondary" id="copyBtn">
-          <i class="fa-regular fa-copy"></i> Copy Text
+          <i class="fa-regular fa-copy"></i> <span data-key="copy_text_btn">Copy Text</span>
         </button>
-        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+        <button type="button" class="btn-secondary" id="clearBtn" data-key="clear_btn">Clear</button>
       </div>
 
       <div class="status-msg" id="statusMsg"></div>
@@ -110,7 +288,15 @@
     </div>
   </div>
 
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p style="margin:0;" data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+  </footer>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="./pdf-to-word.js"></script>
+
+  <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+  <script src="../../JS/translations.js"></script>
 </body>
 </html>

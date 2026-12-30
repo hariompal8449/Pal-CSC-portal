@@ -7,14 +7,27 @@
     <!-- Root style link -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Dark Mode State Check Script -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <style>
         .service-detail-container {
             max-width: 900px;
             margin: 30px auto;
             padding: 20px;
             background: var(--card-bg, #ffffff);
+            color: var(--text-color, #1e293b);
             border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
         .back-btn {
             display: inline-block;
@@ -24,10 +37,15 @@
             font-weight: bold;
             font-size: 16px;
         }
+        .divider {
+            margin: 15px 0;
+            border: 0;
+            border-top: 1px solid var(--border-color, #cbd5e1);
+        }
         .section-box {
             margin-bottom: 25px;
             padding-bottom: 15px;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid var(--border-color, #e2e8f0);
         }
         .section-box h3 {
             color: var(--primary-color, #1e293b);
@@ -43,22 +61,29 @@
             border-radius: 8px;
         }
 
+        /* Responsive Table Wrapper for Mobile */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
         /* Useful Links Table Style (Sarkari Result Style) */
         .links-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
             font-size: 15px;
+            min-width: 450px;
         }
         .links-table th {
             background-color: #16a34a;
-            color: white;
+            color: #ffffff;
             padding: 12px;
             text-align: center;
             font-size: 18px;
         }
         .links-table td {
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--border-color, #cbd5e1);
             padding: 12px;
             text-align: center;
         }
@@ -81,7 +106,7 @@
         }
         .faq-item p {
             margin-top: 5px;
-            color: #475569;
+            color: var(--text-muted, #475569);
         }
     </style>
 </head>
@@ -89,20 +114,24 @@
 
     <!-- Service Detail Content -->
     <div class="service-detail-container">
-        <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home Page</a>
+        <a href="../index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> <span data-key="back_to_home">Back to Home Page</span>
+        </a>
 
-        <h1><i class="fa-solid fa-heart-pulse"></i> Ayushman Bharat Yojana</h1>
-        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ccc;">
+        <h1>
+            <i class="fa-solid fa-heart-pulse"></i> <span data-key="ayushman_main_heading">Ayushman Bharat Yojana</span>
+        </h1>
+        <hr class="divider">
 
         <!-- 📌 Service Introduction -->
         <div class="section-box">
-            <h3>📌 Service Introduction</h3>
+            <h3 data-key="intro_heading">📌 Service Introduction</h3>
             <p data-key="ayushman_intro_desc">Under the Ayushman Bharat Yojana, eligible families across the country are provided free health insurance coverage of up to 5 lakh rupees per year at government and empaneled private hospitals.</p>
         </div>
 
         <!-- 📋 Required Documents -->
         <div class="section-box">
-            <h3>📋 Required Documents</h3>
+            <h3 data-key="docs_heading">📋 Required Documents</h3>
             <ul>
                 <li><strong data-key="ayushman_doc_1_title">Identity Proof:</strong> <span data-key="ayushman_doc_1_desc">Aadhaar Card / Ration Card</span></li>
                 <li><strong data-key="ayushman_doc_2_title">Mobile Number:</strong> <span data-key="ayushman_doc_2_desc">Mobile number linked with Aadhaar Card</span></li>
@@ -112,7 +141,7 @@
 
         <!-- ⏱️ Time & Fee -->
         <div class="section-box">
-            <h3>⏱️ Time & Fee</h3>
+            <h3 data-key="time_fee_heading">⏱️ Time &amp; Fee</h3>
             <div class="info-grid">
                 <div>
                     <strong data-key="est_time_title">⏱️ Estimated Time:</strong>
@@ -127,37 +156,39 @@
 
         <!-- 🔗 Useful Important Links Section -->
         <div class="section-box">
-            <h3>🔗 Useful Important Links</h3>
-            <table class="links-table">
-                <thead>
-                    <tr>
-                        <th colspan="2" data-key="ayushman_table_header">Some Useful Important Links</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td data-key="ayushman_link_1">Check Ayushman Eligibility</td>
-                        <td><a href="https://beneficiary.nha.gov.in/" target="_blank" data-key="click_here">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td data-key="ayushman_link_2">Download Ayushman e-Card</td>
-                        <td><a href="https://beneficiary.nha.gov.in/" target="_blank" data-key="click_here">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Join WhatsApp Channel (Latest Updates)</td>
-                        <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" data-key="click_here">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td data-key="ayushman_link_3">Official NHA Portal</td>
-                        <td><a href="https://beneficiary.nha.gov.in/" target="_blank">NHA Portal</a></td>
-                    </tr>
-                </tbody>
-            </table>
+            <h3 data-key="useful_links_heading">🔗 Useful Important Links</h3>
+            <div class="table-responsive">
+                <table class="links-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2" data-key="ayushman_table_header">Some Useful Important Links</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-key="ayushman_link_1">Check Ayushman Eligibility</td>
+                            <td><a href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="ayushman_link_2">Download Ayushman e-Card</td>
+                            <td><a href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="ayushman_link_whatsapp">Join WhatsApp Channel (Latest Updates)</td>
+                            <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="ayushman_link_3">Official NHA Portal</td>
+                            <td><a href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener noreferrer">NHA Portal</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <!-- ❓ FAQ -->
         <div class="section-box" style="border-bottom: none;">
-            <h3>❓ Frequently Asked Questions (FAQ)</h3>
+            <h3 data-key="faq_heading">❓ Frequently Asked Questions (FAQ)</h3>
             <div class="faq-item">
                 <strong data-key="ayushman_faq_q1">Q1. How much free treatment is provided under the Ayushman card?</strong>
                 <p data-key="ayushman_faq_a1">Ans: It provides cashless treatment of up to 5 lakh rupees per family per year.</p>
@@ -174,7 +205,7 @@
         <p data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
     </footer>
 
-    <!-- JS Translation Script -->
-    <script src="../Js/translations.js"></script>
+    <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+    <script src="../JS/translations.js"></script>
 </body>
 </html>

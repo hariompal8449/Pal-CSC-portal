@@ -3,61 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Form Assistant | H.P. CSC Portal</title>
+  <title data-key="ai_assistant_page_title">AI Form Assistant | H.P. CSC Portal</title>
   <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Dark Mode State Check Script -->
   <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', () => {
-          document.body.classList.add('dark-theme');
-        });
-      }
-    } catch (e) {}
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('dark-theme');
+          });
+        }
+      } catch (e) {}
+    })();
   </script>
+
   <style>
-    .tool-wrap { max-width: 940px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
-    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
-    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
-    .panel { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; background: #f8fafc; }
-    body.dark-theme .panel, html.dark-theme .panel { background: #0f172a; border-color: #334155; }
-    .panel label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; }
-    .panel input, .panel select, .panel textarea {
-      width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #cbd5e1;
-      border-radius: 6px; background: #fff; color: #0f172a; font-size: 0.92rem;
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-color, #f1f5f9);
+      color: var(--text-color, #0f172a);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
-    body.dark-theme .panel input, html.dark-theme .panel input,
-    body.dark-theme .panel select, html.dark-theme .panel select,
-    body.dark-theme .panel textarea, html.dark-theme .panel textarea {
-      background: #1e293b; border-color: #475569; color: #f8fafc;
+    html.dark-theme body,
+    body.dark-theme {
+      background: #0f172a;
+      color: #f8fafc;
     }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
-    .guide-list { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+    .tool-wrap {
+      max-width: 940px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    body.dark-theme .tool-card,
+    html.dark-theme .tool-card {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    .tool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tool-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #15803d;
+    }
+    body.dark-theme .tool-title,
+    html.dark-theme .tool-title {
+      color: #4ade80;
+    }
+    .back-link {
+      background: #15803d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-link:hover {
+      background: #166534;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    body.dark-theme .panel,
+    html.dark-theme .panel {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .panel-title-amber {
+      margin: 0 0 10px;
+      color: #ea580c;
+    }
+    body.dark-theme .panel-title-amber,
+    html.dark-theme .panel-title-amber {
+      color: #fb923c;
+    }
+    .panel-title-green {
+      margin: 0 0 10px;
+      color: #15803d;
+    }
+    body.dark-theme .panel-title-green,
+    html.dark-theme .panel-title-green {
+      color: #4ade80;
+    }
+    .panel label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .panel input,
+    .panel select,
+    .panel textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.92rem;
+    }
+    body.dark-theme .panel input,
+    html.dark-theme .panel input,
+    body.dark-theme .panel select,
+    html.dark-theme .panel select,
+    body.dark-theme .panel textarea,
+    html.dark-theme .panel textarea {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn-primary {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #166534;
+    }
+    .btn-blue {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-blue:hover {
+      background: #1d4ed8;
+    }
+    .btn-secondary {
+      background: #475569;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: #334155;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #ea580c;
+      min-height: 20px;
+    }
+    body.dark-theme .status-msg,
+    html.dark-theme .status-msg {
+      color: #fb923c;
+    }
+    .guide-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+    .site-footer {
+      text-align: center;
+      padding: 16px;
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--text-muted, #475569);
+    }
+    body.dark-theme .site-footer,
+    html.dark-theme .site-footer {
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
   <div class="tool-wrap">
     <div class="tool-head">
-      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">AI Form Assistant</h1>
-      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+      <h1 class="tool-title" data-key="ai_assistant_heading">AI Form Assistant</h1>
+      <a href="../tools.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> <span data-key="all_tools_btn">All Tools</span>
+      </a>
     </div>
 
     <div class="tool-card">
       <div class="grid-2">
         <div class="panel">
-          <h3 style="margin:0 0 10px; color:#ea580c;">Applicant Details &amp; Formatter</h3>
+          <h3 class="panel-title-amber" data-key="ai_applicant_heading">Applicant Details &amp; Formatter</h3>
 
           <label>
-            Service / Form Type
+            <span data-key="ai_service_label">Service / Form Type</span>
             <select id="serviceType">
               <option value="pan">PAN Card (New / Correction)</option>
               <option value="aadhaar">Aadhaar Update / Address Change</option>
@@ -68,51 +248,51 @@
           </label>
 
           <label>
-            Applicant Full Name (as on ID)
+            <span data-key="ai_name_label">Applicant Full Name (as on ID)</span>
             <input type="text" id="appName" placeholder="e.g. hariom pal" />
           </label>
 
           <label>
-            Father / Husband Name
+            <span data-key="ai_parent_label">Father / Husband Name</span>
             <input type="text" id="parentName" placeholder="Optional" />
           </label>
 
           <label>
-            Mobile Number (10 digits)
+            <span data-key="ai_mobile_label">Mobile Number (10 digits)</span>
             <input type="text" id="appMobile" placeholder="e.g. 9876543210" maxlength="15" />
           </label>
 
           <label>
-            Address / Query Note
+            <span data-key="ai_note_label">Address / Query Note</span>
             <textarea id="appNote" rows="3" placeholder="Address ya koi specific doubt likhein..."></textarea>
           </label>
 
           <div class="actions">
             <button type="button" class="btn-primary" id="generateBtn">
-              <i class="fa-solid fa-wand-magic-sparkles"></i> Prepare Form Guide
+              <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-key="ai_generate_btn">Prepare Form Guide</span>
             </button>
-            <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+            <button type="button" class="btn-secondary" id="clearBtn" data-key="clear_btn">Clear</button>
           </div>
         </div>
 
         <div class="panel">
-          <h3 style="margin:0 0 10px; color:#15803d;">Checklist &amp; Formatted Output</h3>
+          <h3 class="panel-title-green" data-key="ai_output_heading">Checklist &amp; Formatted Output</h3>
           <ul class="guide-list" id="checklistView"></ul>
 
           <label style="margin-top:12px;">
-            Ready-to-Paste Summary
+            <span data-key="ai_summary_label">Ready-to-Paste Summary</span>
             <textarea id="summaryOut" rows="9" readonly placeholder="Yahan formatted details aur warnings aayengi..."></textarea>
           </label>
 
           <div class="actions">
             <button type="button" class="btn-blue" id="copyBtn">
-              <i class="fa-regular fa-copy"></i> Copy
+              <i class="fa-regular fa-copy"></i> <span data-key="copy_btn">Copy</span>
             </button>
             <button type="button" class="btn-secondary" id="speakBtn">
-              <i class="fa-solid fa-volume-high"></i> Read Aloud
+              <i class="fa-solid fa-volume-high"></i> <span data-key="speak_btn">Read Aloud</span>
             </button>
             <button type="button" class="btn-secondary" id="downloadBtn">
-              <i class="fa-solid fa-download"></i> Download .txt
+              <i class="fa-solid fa-download"></i> <span data-key="download_txt_btn">Download .txt</span>
             </button>
           </div>
           <div class="status-msg" id="statusMsg"></div>
@@ -120,6 +300,11 @@
       </div>
     </div>
   </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p style="margin:0;" data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+  </footer>
 
   <script>
     const SERVICE_GUIDES = {
@@ -210,6 +395,9 @@
     document.getElementById('generateBtn').addEventListener('click', generateSummary);
 
     document.getElementById('clearBtn').addEventListener('click', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
       appName.value = '';
       parentName.value = '';
       appMobile.value = '';
@@ -256,5 +444,8 @@
 
     renderChecklist();
   </script>
+
+  <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+  <script src="../../JS/translations.js"></script>
 </body>
 </html>

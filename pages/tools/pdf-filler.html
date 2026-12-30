@@ -3,82 +3,263 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDF Form Filler | H.P. CSC Portal</title>
+  <title data-key="pdf_filler_page_title">PDF Form Filler | H.P. CSC Portal</title>
   <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Dark Mode State Check Script -->
   <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', () => {
-          document.body.classList.add('dark-theme');
-        });
-      }
-    } catch (e) {}
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('dark-theme');
+          });
+        }
+      } catch (e) {}
+    })();
   </script>
+
   <style>
-    .tool-wrap { max-width: 980px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
-    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
-    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .controls label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; }
-    .controls input, .controls select {
-      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-color, #f1f5f9);
+      color: var(--text-color, #0f172a);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
-    body.dark-theme .controls input, html.dark-theme .controls input,
-    body.dark-theme .controls select, html.dark-theme .controls select {
-      background: #0f172a; border-color: #475569; color: #f8fafc;
+    html.dark-theme body,
+    body.dark-theme {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .tool-wrap {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    body.dark-theme .tool-card,
+    html.dark-theme .tool-card {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    .tool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tool-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #15803d;
+    }
+    body.dark-theme .tool-title,
+    html.dark-theme .tool-title {
+      color: #4ade80;
+    }
+    .back-link {
+      background: #15803d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-link:hover {
+      background: #166534;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .controls input,
+    .controls select,
+    .fields-box input {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.92rem;
+    }
+    body.dark-theme .controls input,
+    html.dark-theme .controls input,
+    body.dark-theme .controls select,
+    html.dark-theme .controls select,
+    body.dark-theme .fields-box input,
+    html.dark-theme .fields-box input {
+      background: #0f172a;
+      border-color: #475569;
+      color: #f8fafc;
     }
     .fields-box {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
-      margin: 14px 0; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
     }
-    body.dark-theme .fields-box, html.dark-theme .fields-box { background: #0f172a; border-color: #334155; }
+    body.dark-theme .fields-box,
+    html.dark-theme .fields-box {
+      background: #0f172a;
+      border-color: #334155;
+    }
     .stage-wrap {
-      margin-top: 14px; border: 2px solid #15803d; border-radius: 8px;
-      overflow: auto; max-height: 620px; background: #e2e8f0; padding: 12px; text-align: center;
+      margin-top: 14px;
+      border: 2px solid #15803d;
+      border-radius: 8px;
+      overflow: auto;
+      max-height: 620px;
+      background: #e2e8f0;
+      padding: 12px;
+      text-align: center;
     }
-    .page-shell { position: relative; display: inline-block; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
-    .page-shell canvas { display: block; cursor: crosshair; }
+    body.dark-theme .stage-wrap,
+    html.dark-theme .stage-wrap {
+      background: #0f172a;
+      border-color: #22c55e;
+    }
+    .page-shell {
+      position: relative;
+      display: inline-block;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+    .page-shell canvas {
+      display: block;
+      cursor: crosshair;
+      max-width: 100%;
+      height: auto;
+    }
     .stamp-tag {
-      position: absolute; transform: translate(-2px, -85%); pointer-events: none;
-      background: rgba(254, 240, 138, 0.85); color: #0f172a; border: 1px dashed #d97706;
-      padding: 1px 5px; border-radius: 3px; font-weight: 700; white-space: nowrap;
+      position: absolute;
+      transform: translate(-2px, -85%);
+      pointer-events: none;
+      background: rgba(254, 240, 138, 0.9);
+      color: #0f172a;
+      border: 1px dashed #d97706;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 700;
+      white-space: nowrap;
     }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn-primary {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #166534;
+    }
+    .btn-blue {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-blue:hover {
+      background: #1d4ed8;
+    }
+    .btn-secondary {
+      background: #475569;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: #334155;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #ea580c;
+      min-height: 20px;
+    }
+    body.dark-theme .status-msg,
+    html.dark-theme .status-msg {
+      color: #fb923c;
+    }
+    .site-footer {
+      text-align: center;
+      padding: 16px;
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--text-muted, #475569);
+    }
+    body.dark-theme .site-footer,
+    html.dark-theme .site-footer {
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
   <div class="tool-wrap">
     <div class="tool-head">
-      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">PDF Form Filler</h1>
-      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+      <h1 class="tool-title" data-key="pdf_filler_heading">PDF Form Filler</h1>
+      <a href="../tools.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> <span data-key="all_tools_btn">All Tools</span>
+      </a>
     </div>
 
     <div class="tool-card">
       <div class="controls">
         <label>
-          Upload PDF Form
+          <span data-key="pf_upload_label">Upload PDF Form</span>
           <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
         </label>
         <label>
-          Page Number
+          <span data-key="pf_page_label">Page Number</span>
           <select id="pageSelect" disabled><option value="1">Page 1</option></select>
         </label>
         <label>
-          Stamp Text (Flat / Scanned PDF)
+          <span data-key="pf_stamp_label">Stamp Text (English / Numbers)</span>
           <input type="text" id="stampText" placeholder="e.g. Hariom Pal / 12-05-2002" />
         </label>
         <label>
-          Font Size (pt)
+          <span data-key="pf_fontsize_label">Font Size (pt)</span>
           <input type="number" id="fontSize" min="8" max="36" value="12" />
         </label>
       </div>
@@ -87,13 +268,13 @@
 
       <div class="actions">
         <button type="button" class="btn-blue" id="saveAcroBtn" style="display:none;">
-          <i class="fa-solid fa-file-pen"></i> Save Form Fields PDF
+          <i class="fa-solid fa-file-pen"></i> <span data-key="pf_save_acro_btn">Save Form Fields PDF</span>
         </button>
         <button type="button" class="btn-primary" id="exportStampedBtn">
-          <i class="fa-solid fa-download"></i> Download Stamped PDF
+          <i class="fa-solid fa-download"></i> <span data-key="pf_download_stamped_btn">Download Stamped PDF</span>
         </button>
-        <button type="button" class="btn-secondary" id="undoStampBtn">Undo Last Stamp</button>
-        <button type="button" class="btn-secondary" id="clearStampsBtn">Clear Stamps</button>
+        <button type="button" class="btn-secondary" id="undoStampBtn" data-key="pf_undo_btn">Undo Last Stamp</button>
+        <button type="button" class="btn-secondary" id="clearStampsBtn" data-key="pf_clear_btn">Clear Stamps</button>
       </div>
 
       <div class="status-msg" id="statusMsg"></div>
@@ -106,9 +287,16 @@
     </div>
   </div>
 
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p style="margin:0;" data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+  </footer>
+
   <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
 
     const pdfInput = document.getElementById('pdfInput');
     const pageSelect = document.getElementById('pageSelect');
@@ -138,8 +326,8 @@
         .forEach((s) => {
           const tag = document.createElement('div');
           tag.className = 'stamp-tag';
-          tag.style.left = `${s.xNorm * canvas.width}px`;
-          tag.style.top = `${s.yNorm * canvas.height}px`;
+          tag.style.left = `${s.xNorm * 100}%`;
+          tag.style.top = `${s.yNorm * 100}%`;
           tag.style.fontSize = `${s.size}px`;
           tag.textContent = s.text;
           pageShell.appendChild(tag);
@@ -201,28 +389,40 @@
       const file = e.target.files?.[0];
       if (!file) return;
 
+      if (typeof pdfjsLib === 'undefined') {
+        statusMsg.textContent = 'PDF.js library load nahi hui—internet check karke refresh karein.';
+        return;
+      }
+
       stamps = [];
       statusMsg.textContent = 'PDF load ho rahi hai...';
 
-      pdfBytes = await file.arrayBuffer();
-      pdfJsDoc = await pdfjsLib.getDocument({ data: pdfBytes.slice(0) }).promise;
+      try {
+        pdfBytes = await file.arrayBuffer();
+        pdfJsDoc = await pdfjsLib.getDocument({ data: pdfBytes.slice(0) }).promise;
 
-      pageSelect.innerHTML = '';
-      for (let i = 1; i <= pdfJsDoc.numPages; i++) {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        opt.textContent = `Page ${i} / ${pdfJsDoc.numPages}`;
-        pageSelect.appendChild(opt);
+        pageSelect.innerHTML = '';
+        for (let i = 1; i <= pdfJsDoc.numPages; i++) {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = `Page ${i} / ${pdfJsDoc.numPages}`;
+          pageSelect.appendChild(opt);
+        }
+        pageSelect.disabled = false;
+
+        await detectAcroFields(pdfBytes);
+        await renderPage(1);
+
+        statusMsg.textContent =
+          acroInputs.length
+            ? `${acroInputs.length} editable form fields mile. Ya page par click karke text stamp karein.`
+            : 'Flat/Scanned PDF: "Stamp Text" likhein aur page par click karke place karein.';
+      } catch (err) {
+        pdfBytes = null;
+        pdfJsDoc = null;
+        pageSelect.disabled = true;
+        statusMsg.textContent = 'PDF load nahi ho saki—shayad file password-protected ya corrupted hai.';
       }
-      pageSelect.disabled = false;
-
-      await detectAcroFields(pdfBytes);
-      await renderPage(1);
-
-      statusMsg.textContent =
-        acroInputs.length
-          ? `${acroInputs.length} editable form fields mile. Ya page par click karke text stamp karein.`
-          : 'Flat/Scanned PDF: "Stamp Text" likhein aur page par click karke place karein.';
     });
 
     pageSelect.addEventListener('change', () => {
@@ -247,6 +447,7 @@
     });
 
     undoStampBtn.addEventListener('click', () => {
+      if (!stamps.length) return;
       stamps.pop();
       renderOverlayTags();
       statusMsg.textContent = 'Last stamp undo ho gaya.';
@@ -319,9 +520,12 @@
         setTimeout(() => URL.revokeObjectURL(url), 3000);
         statusMsg.textContent = 'stamped-form.pdf download ho gayi!';
       } catch (e) {
-        statusMsg.textContent = 'Stamped PDF export fail hua (shayad PDF encrypted hai).';
+        statusMsg.textContent = 'Export fail hua—shayad PDF encrypted hai ya stamp text mein non-English characters hain.';
       }
     });
   </script>
+
+  <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+  <script src="../../JS/translations.js"></script>
 </body>
 </html>

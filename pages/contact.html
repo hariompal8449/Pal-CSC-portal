@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - CSC Digital Seva Portal</title>
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Dark Mode State Check Script -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <style>
         body {
             background: linear-gradient(135deg, #1e3a8a, #3b82f6, #06b6d4);
@@ -14,7 +25,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 40px 20px;
-            color: #333;
+            color: #333333;
         }
         .container {
             max-width: 900px;
@@ -31,7 +42,7 @@
         }
         .header-banner {
             background: linear-gradient(135deg, #059669, #047857);
-            color: white;
+            color: #ffffff;
             padding: 40px 30px;
             text-align: center;
         }
@@ -78,7 +89,7 @@
         }
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 20px;
             margin: 30px 0;
         }
@@ -88,14 +99,14 @@
             padding: 25px 20px;
             border-radius: 12px;
             text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
             transition: all 0.3s ease;
             text-decoration: none;
             display: block;
         }
         .contact-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
             background: #f1f5f9;
         }
         .contact-card i {
@@ -121,7 +132,7 @@
             align-items: center;
             gap: 10px;
             background: linear-gradient(135deg, #059669, #047857);
-            color: white;
+            color: #ffffff;
             padding: 14px 28px;
             text-decoration: none;
             border-radius: 30px;
@@ -134,6 +145,73 @@
             background: linear-gradient(135deg, #047857, #065f46);
             box-shadow: 0 6px 20px rgba(5, 150, 105, 0.6);
             transform: scale(1.05);
+            color: #ffffff;
+        }
+
+        /* Dark Mode Support */
+        html.dark-theme body,
+        body.dark-theme {
+            background: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark-theme .container,
+        body.dark-theme .container {
+            background: #1e293b;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+        }
+        html.dark-theme .header-banner,
+        body.dark-theme .header-banner {
+            background: linear-gradient(135deg, #064e3b, #065f46);
+        }
+        html.dark-theme .section-title,
+        body.dark-theme .section-title {
+            color: #38bdf8;
+            border-bottom-color: #334155;
+        }
+        html.dark-theme .section-title i,
+        body.dark-theme .section-title i {
+            color: #34d399;
+        }
+        html.dark-theme .content-body p,
+        body.dark-theme .content-body p {
+            color: #cbd5e1;
+        }
+        html.dark-theme .contact-card,
+        body.dark-theme .contact-card {
+            background: #0f172a;
+            border-left: 1px solid #334155;
+            border-right: 1px solid #334155;
+            border-bottom: 1px solid #334155;
+        }
+        html.dark-theme .contact-card:hover,
+        body.dark-theme .contact-card:hover {
+            background: #162032;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+        }
+        html.dark-theme .contact-card h4,
+        body.dark-theme .contact-card h4 {
+            color: #f8fafc;
+        }
+        html.dark-theme .contact-card span,
+        body.dark-theme .contact-card span {
+            color: #94a3b8;
+        }
+
+        /* Mobile Responsive Padding */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+            .header-banner {
+                padding: 30px 20px;
+            }
+            .header-banner h1 {
+                font-size: 26px;
+            }
+            .content-body {
+                padding: 22px 18px;
+            }
         }
     </style>
 </head>
@@ -155,19 +233,19 @@
             </p>
 
             <div class="contact-grid">
-                <a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" class="contact-card" style="border-top-color: #25d366;">
+                <a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer" class="contact-card" style="border-top-color: #25d366;">
                     <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
                     <h4>WhatsApp Channel</h4>
-                    <span>Join for instant updates & alerts</span>
+                    <span>Join for instant updates &amp; alerts</span>
                 </a>
 
-                <a href="https://youtube.com/@hariompaloffical?si=9wmts3mOF4OsRF2a" target="_blank" class="contact-card" style="border-top-color: #ff0000;">
+                <a href="https://youtube.com/@hariompaloffical?si=9wmts3mOF4OsRF2a" target="_blank" rel="noopener noreferrer" class="contact-card" style="border-top-color: #ff0000;">
                     <i class="fa-brands fa-youtube" style="color: #ff0000;"></i>
                     <h4>YouTube Channel</h4>
-                    <span>Watch video tutorials & guidelines</span>
+                    <span>Watch video tutorials &amp; guidelines</span>
                 </a>
 
-                <a href="https://www.linkedin.com/in/hariom-pal-3913b4384" target="_blank" class="contact-card" style="border-top-color: #0a66c2;">
+                <a href="https://www.linkedin.com/in/hariom-pal-3913b4384" target="_blank" rel="noopener noreferrer" class="contact-card" style="border-top-color: #0a66c2;">
                     <i class="fa-brands fa-linkedin" style="color: #0a66c2;"></i>
                     <h4>LinkedIn Profile</h4>
                     <span>Connect on professional network</span>

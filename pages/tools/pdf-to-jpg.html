@@ -3,51 +3,220 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDF to JPG Converter | H.P. CSC Portal</title>
+  <title data-key="pdf_to_jpg_page_title">PDF to JPG Converter | H.P. CSC Portal</title>
   <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Dark Mode State Check Script -->
   <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', () => {
-          document.body.classList.add('dark-theme');
-        });
-      }
-    } catch (e) {}
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('dark-theme');
+          });
+        }
+      } catch (e) {}
+    })();
   </script>
+
   <style>
-    .tool-wrap { max-width: 780px; margin: 24px auto; padding: 0 14px; }
-    .tool-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
-    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
-    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .back-link { background: #15803d; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
-    .pages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; }
-    .page-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; text-align: center; }
-    .page-box img { max-width: 100%; height: auto; border-radius: 4px; }
-    .dl-btn { display: inline-block; margin-top: 8px; background: #2563eb; color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-color, #f1f5f9);
+      color: var(--text-color, #0f172a);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    html.dark-theme body,
+    body.dark-theme {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .tool-wrap {
+      max-width: 820px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    body.dark-theme .tool-card,
+    html.dark-theme .tool-card {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    .tool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tool-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #15803d;
+    }
+    body.dark-theme .tool-title,
+    html.dark-theme .tool-title {
+      color: #4ade80;
+    }
+    .back-link {
+      background: #15803d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-link:hover {
+      background: #166534;
+    }
+    .upload-box {
+      border: 2px dashed #15803d;
+      border-radius: 8px;
+      padding: 16px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    body.dark-theme .upload-box,
+    html.dark-theme .upload-box {
+      background: #0f172a;
+      border-color: #22c55e;
+    }
+    .upload-box label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-weight: 700;
+      flex: 1;
+      min-width: 220px;
+    }
+    .btn-secondary {
+      background: #475569;
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: #334155;
+    }
+    .status-msg {
+      margin-top: 12px;
+      font-weight: 600;
+      color: #ea580c;
+      min-height: 20px;
+    }
+    body.dark-theme .status-msg,
+    html.dark-theme .status-msg {
+      color: #fb923c;
+    }
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .page-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    body.dark-theme .page-box,
+    html.dark-theme .page-box {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .page-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+    .dl-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .dl-btn:hover {
+      background: #1d4ed8;
+    }
+    .site-footer {
+      text-align: center;
+      padding: 16px;
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--text-muted, #475569);
+    }
+    body.dark-theme .site-footer,
+    html.dark-theme .site-footer {
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
   <div class="tool-wrap">
     <div class="tool-head">
-      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">PDF to JPG Converter</h1>
-      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+      <h1 class="tool-title" data-key="pdf_to_jpg_heading">PDF to JPG Converter</h1>
+      <a href="../tools.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> <span data-key="all_tools_btn">All Tools</span>
+      </a>
     </div>
 
     <div class="tool-card">
-      <input type="file" id="pdfInput" accept="application/pdf" />
-      <div id="statusMsg" style="margin-top:10px; font-weight:600;"></div>
+      <div class="upload-box">
+        <label>
+          <span data-key="ptj_select_label">Select PDF File</span>
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
+        </label>
+        <button type="button" class="btn-secondary" id="clearBtn" data-key="clear_btn">Clear</button>
+      </div>
+
+      <div id="statusMsg" class="status-msg"></div>
       <div class="pages-grid" id="pagesGrid"></div>
     </div>
   </div>
 
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p style="margin:0;" data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+  </footer>
+
   <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
 
     const input = document.getElementById('pdfInput');
+    const clearBtn = document.getElementById('clearBtn');
     const statusMsg = document.getElementById('statusMsg');
     const grid = document.getElementById('pagesGrid');
 
@@ -55,34 +224,57 @@
       const file = e.target.files?.[0];
       if (!file) return;
 
+      if (typeof pdfjsLib === 'undefined') {
+        statusMsg.textContent = 'PDF.js library load nahi hui—internet check karke refresh karein.';
+        return;
+      }
+
       grid.innerHTML = '';
       statusMsg.textContent = 'PDF convert ho rahi hai...';
 
-      const buffer = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+      try {
+        const buffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
 
-      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-        const page = await pdf.getPage(pageNum);
-        const viewport = page.getViewport({ scale: 1.5 });
-        const canvas = document.createElement('canvas');
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        const ctx = canvas.getContext('2d');
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          statusMsg.textContent = `Page ${pageNum} / ${pdf.numPages} convert ho raha hai...`;
+          const page = await pdf.getPage(pageNum);
+          const viewport = page.getViewport({ scale: 1.5 });
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(viewport.width);
+          canvas.height = Math.round(viewport.height);
+          const ctx = canvas.getContext('2d');
 
-        await page.render({ canvasContext: ctx, viewport }).promise;
-        const jpgUrl = canvas.toDataURL('image/jpeg', 0.92);
+          // Fill white background for transparent PDFs before JPEG export
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        const box = document.createElement('div');
-        box.className = 'page-box';
-        box.innerHTML = `
-          <img src="${jpgUrl}" alt="Page ${pageNum}" />
-          <a class="dl-btn" href="${jpgUrl}" download="page-${pageNum}.jpg">Download JPG ${pageNum}</a>
-        `;
-        grid.appendChild(box);
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          const jpgUrl = canvas.toDataURL('image/jpeg', 0.92);
+
+          const box = document.createElement('div');
+          box.className = 'page-box';
+          box.innerHTML = `
+            <img src="${jpgUrl}" alt="Page ${pageNum}" />
+            <a class="dl-btn" href="${jpgUrl}" download="page-${pageNum}.jpg">Download JPG ${pageNum}</a>
+          `;
+          grid.appendChild(box);
+        }
+
+        statusMsg.textContent = `Done! Total ${pdf.numPages} pages JPG mein convert ho gaye.`;
+      } catch (err) {
+        statusMsg.textContent = 'PDF convert nahi ho saki—shayad file password-protected ya corrupted hai.';
       }
+    });
 
-      statusMsg.textContent = `Done! Total ${pdf.numPages} pages JPG mein convert ho gaye.`;
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      grid.innerHTML = '';
+      statusMsg.textContent = '';
     });
   </script>
+
+  <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+  <script src="../../JS/translations.js"></script>
 </body>
 </html>

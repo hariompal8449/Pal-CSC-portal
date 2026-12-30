@@ -3,140 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Important PDF Forms - CSC Digital Portal</title>
+    <title data-key="forms_page_title">All Important PDF Forms - CSC Digital Portal</title>
     <!-- Root style link -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Dark Mode State Check Script -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <style>
         .service-detail-container {
             max-width: 950px;
             margin: 30px auto;
             padding: 20px;
-            background: var(--card-bg);
+            background: var(--card-bg, #ffffff);
+            color: var(--text-color, #1e293b);
             border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
         .back-btn {
             display: inline-block;
             margin-bottom: 20px;
-            color: var(--primary-color);
+            color: var(--primary-color, #2563eb);
             text-decoration: none;
             font-weight: bold;
+            font-size: 16px;
         }
-        
+        .divider {
+            margin: 20px 0;
+            border: 0;
+            border-top: 1px solid var(--border-color, #cbd5e1);
+        }
+
+        /* Responsive Table Wrapper for Mobile */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
         /* PDF Forms Table Styling */
         .forms-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
             font-size: 15px;
+            min-width: 550px;
         }
         .forms-table th {
-            background-color: var(--primary-color);
-            color: white;
+            background-color: var(--primary-color, #2563eb);
+            color: #ffffff;
             padding: 12px;
             text-align: center;
         }
         .forms-table td {
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border-color, #cbd5e1);
             padding: 12px;
             vertical-align: middle;
         }
         .forms-table td:nth-child(1) {
             font-weight: bold;
-            color: var(--primary-color);
-            width: 40%;
+            color: var(--primary-color, #2563eb);
+            width: 36%;
+        }
+        .forms-table td:nth-child(3) {
+            text-align: center;
+            width: 22%;
         }
         .download-btn {
             display: inline-block;
-            background-color: var(--accent-color);
-            color: white !important;
-            padding: 6px 14px;
+            background-color: var(--accent-color, #16a34a);
+            color: #ffffff !important;
+            padding: 7px 14px;
             border-radius: 5px;
             font-size: 14px;
             font-weight: bold;
             text-decoration: none;
             transition: background 0.2s ease;
             text-align: center;
+            white-space: nowrap;
         }
         .download-btn:hover {
-            background-color: var(--accent-hover);
+            background-color: var(--accent-hover, #15803d);
         }
     </style>
 </head>
 <body>
 
     <div class="service-detail-container">
-        <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home Page</a>
+        <a href="../index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> <span data-key="back_to_home">Back to Home Page</span>
+        </a>
 
-        <h1><i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i> Download PDF Forms</h1>
-        <p style="color: var(--text-muted); margin-top: 5px;">Download essential application forms and affidavit PDF files related to government citizen services here for free.</p>
+        <h1>
+            <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i> <span data-key="forms_main_heading">Download PDF Forms</span>
+        </h1>
+        <p style="color: var(--text-muted, #475569); margin-top: 5px;" data-key="forms_subheading">Download essential application forms and affidavit PDF files related to government citizen services here for free.</p>
         
-        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+        <hr class="divider">
 
         <!-- 📄 PDF Forms Table -->
-        <table class="forms-table">
-            <thead>
-                <tr>
-                    <th>Form Name</th>
-                    <th>Description / Purpose</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Voter ID New Registration (Form 6)</td>
-                    <td>Application form for making a new voter ID card</td>
-                    <td style="text-align: center;"><a href="pdf/form6.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Download PDF</a></td>
-                </tr>
-                <tr>
-                    <td>Voter ID Correction Form (Form 8)</td>
-                    <td>For correction of name, address, or photo in voter card</td>
-                    <td style="text-align: center;"><a href="pdf/form8.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Download PDF</a></td>
-                </tr>
-                <tr>
-                    <td>New PAN Card Application (Form 49A)</td>
-                    <td>New PAN card application form for Indian citizens</td>
-                    <td style="text-align: center;"><a href="pdf/Form49A.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Download PDF</a></td>
-                </tr>
-                <tr>
-                    <td>PAN Card Correction / Changes Form</td>
-                    <td>For correcting details or photo in existing PAN card</td>
-                    <td style="text-align: center;"><a href="pdf/pancorrection.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Download PDF</a></td>
-                </tr>
-                <tr>
-                    <td>Aadhaar Enrolment / Update Form</td>
-                    <td>Form for updating name, mobile number, or address in Aadhaar</td>
-                    <td style="text-align: center;"><a href="pdf/aadhaarform.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Download PDF</a></td>
-                </tr>
-                <tr>
-                    <td>Birth / Death Registration Form</td>
-                    <td>Application form for birth or death registration</td>
-                    <td style="text-align: center;"><a href="pdf/birthdeathform.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Download PDF</a></td>
-                </tr>
-                <tr>
-                    <td>New Ration Card Application Form</td>
-                    <td>Form for issuing a new ration card (APL/BPL)</td>
-                    <td style="text-align: center;"><a href="pdf/rationcard.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Download PDF</a></td>
-                </tr>
-                <tr>
-                    <td>Income Certificate Affidavit Form</td>
-                    <td>Self-certified declaration form (Affidavit) for income certificate</td>
-                    <td style="text-align: center;"><a href="pdf/incomeaffidavit.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Download PDF</a></td>
-                </tr>
-                <tr>
-                    <td>Self Declaration Form</td>
-                    <td>Self-declaration form for various government schemes and verification</td>
-                    <td style="text-align: center;"><a href="pdf/selfdeclaration.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Download PDF</a></td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="forms-table">
+                <thead>
+                    <tr>
+                        <th data-key="forms_col_name">Form Name</th>
+                        <th data-key="forms_col_desc">Description / Purpose</th>
+                        <th data-key="forms_col_action">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-key="form_1_name">Voter ID New Registration (Form 6)</td>
+                        <td data-key="form_1_desc">Application form for making a new voter ID card</td>
+                        <td><a href="pdf/form6.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> <span data-key="download_pdf">Download PDF</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-key="form_2_name">Voter ID Correction Form (Form 8)</td>
+                        <td data-key="form_2_desc">For correction of name, address, or photo in voter card</td>
+                        <td><a href="pdf/form8.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> <span data-key="download_pdf">Download PDF</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-key="form_3_name">New PAN Card Application (Form 49A)</td>
+                        <td data-key="form_3_desc">New PAN card application form for Indian citizens</td>
+                        <td><a href="pdf/Form49A.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> <span data-key="download_pdf">Download PDF</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-key="form_4_name">PAN Card Correction / Changes Form</td>
+                        <td data-key="form_4_desc">For correcting details or photo in existing PAN card</td>
+                        <td><a href="pdf/pancorrection.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> <span data-key="download_pdf">Download PDF</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-key="form_5_name">Aadhaar Enrolment / Update Form</td>
+                        <td data-key="form_5_desc">Form for updating name, mobile number, or address in Aadhaar</td>
+                        <td><a href="pdf/aadhaarform.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> <span data-key="download_pdf">Download PDF</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-key="form_6_name">Birth / Death Registration Form</td>
+                        <td data-key="form_6_desc">Application form for birth or death registration</td>
+                        <td><a href="pdf/birthdeathform.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> <span data-key="download_pdf">Download PDF</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-key="form_7_name">New Ration Card Application Form</td>
+                        <td data-key="form_7_desc">Form for issuing a new ration card (APL/BPL)</td>
+                        <td><a href="pdf/rationcard.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> <span data-key="download_pdf">Download PDF</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-key="form_8_name">Income Certificate Affidavit Form</td>
+                        <td data-key="form_8_desc">Self-certified declaration form (Affidavit) for income certificate</td>
+                        <td><a href="pdf/incomeaffidavit.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> <span data-key="download_pdf">Download PDF</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-key="form_9_name">Self Declaration Form</td>
+                        <td data-key="form_9_desc">Self-declaration form for various government schemes and verification</td>
+                        <td><a href="pdf/selfdeclaration.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> <span data-key="download_pdf">Download PDF</span></a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <!-- Footer -->
     <footer style="text-align: center; padding: 15px; margin-top: 30px;">
-        <p>&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+        <p data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
     </footer>
 
+    <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+    <script src="../JS/translations.js"></script>
 </body>
 </html>

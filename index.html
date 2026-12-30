@@ -4,18 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSC Digital Seva Portal - Portal Home</title>
-<meta name="google-site-verification" content="EfVf095QE5sYNvIMqQ_jLMKAmnca6sjpq1pZCezvUgY" />
+    <meta name="google-site-verification" content="EfVf095QE5sYNvIMqQ_jLMKAmnca6sjpq1pZCezvUgY" />
     <meta name="description" content="Official website for CSC Digital Seva Kendra services like Aadhaar, PAN Card, and more." />
     <link rel="icon" type="image/png" href="sitelogo.png">
-<link rel="canonical" href="https://hariompal8449.github.io/Pal-CSC-portal/" />
+    <link rel="canonical" href="https://hariompal8449.github.io/Pal-CSC-portal/" />
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- 🌙 Dark Mode State Check Script -->
+
+    <!-- Dark Mode State Check Script -->
     <script>
-        if (localStorage.getItem('theme') === 'dark') {
-            document.body.classList.add('dark-theme');
-        }
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                }
+            } catch (e) {}
+        })();
     </script>
 </head>
 <body>
@@ -24,7 +29,7 @@
     <header>
         <div class="header-container">
             <div class="header-top">
-                <!-- 🌟 Circular Animated Logo -->
+                <!-- Circular Animated Logo -->
                 <div class="circular-logo-wrapper">
                     <div class="rotating-text-box">
                         <svg viewBox="0 0 100 100" width="80" height="80">
@@ -33,7 +38,7 @@
                             </defs>
                             <text>
                                 <textPath href="#circlePath" startOffset="0%" class="rotating-text">
-                                    ★ CSC Jan Seva Kendra ★ CSC Jan Seva Kendra 
+                                    ★ CSC Jan Seva Kendra ★ CSC Jan Seva Kendra
                                 </textPath>
                             </text>
                         </svg>
@@ -41,14 +46,14 @@
                     <img src="images/logo.png" alt="CSC Logo" class="center-logo">
                 </div>
 
-                <!-- 🔍 Compact Search Input Box -->
+                <!-- Compact Search Input Box -->
                 <div class="header-search-box">
                     <input type="text" data-key="search_placeholder" placeholder="Search services..." id="service-search" onkeyup="filterServices()">
-                    <button type="button" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <button type="button" id="searchBtn" onclick="filterServices()"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </div>
 
-                <!-- ☰ 3-Line Menu Trigger Button -->
-                <button class="hamburger-btn" id="menuToggle" onclick="toggleSidebar()" aria-label="Toggle Navigation">
+                <!-- 3-Line Menu Trigger Button -->
+                <button class="hamburger-btn" id="menuToggle" aria-label="Toggle Navigation">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
@@ -57,15 +62,15 @@
         </div>
     </header>
 
-    <!-- 📱 Side Drawer Overlay Menu -->
-    <div class="side-menu-overlay" id="menuOverlay" onclick="toggleSidebar()"></div>
+    <!-- Side Drawer Overlay Menu -->
+    <div class="side-menu-overlay" id="menuOverlay"></div>
 
     <div class="side-menu" id="sideMenu">
         <div class="side-menu-header">
             <button class="close-menu-btn" onclick="toggleSidebar()">
                 <i class="fa-solid fa-xmark"></i> Menu
             </button>
-            <button class="search-menu-btn">
+            <button class="search-menu-btn" onclick="toggleSidebar(); document.getElementById('service-search').focus();">
                 <i class="fa-solid fa-magnifying-glass"></i>
             </button>
         </div>
@@ -91,7 +96,7 @@
                 <ul class="submenu-list" id="subMenuList">
                     <li><a href="pages/forms.html"><i class="fa-solid fa-file-pdf"></i> <span data-key="menu_forms">Download Forms</span></a></li>
                     <li><a href="pages/about.html"><i class="fa-solid fa-circle-info"></i> <span data-key="menu_about">About Us</span></a></li>
-                    <li><a href="pages/terms.html"><i class="fa-solid fa-shield-halved"></i> <span data-key="menu_terms">Terms & Conditions</span></a></li>
+                    <li><a href="pages/terms.html"><i class="fa-solid fa-shield-halved"></i> <span data-key="menu_terms">Terms &amp; Conditions</span></a></li>
                     <li><a href="pages/contact.html"><i class="fa-solid fa-envelope"></i> <span data-key="menu_contact">Contact Us</span></a></li>
                 </ul>
             </li>
@@ -110,26 +115,23 @@
             </li>
         </ul>
     </div>
-    <!-- 📢 Live Notice / Ticker Bar -->
+
+    <!-- Live Notice / Ticker Bar -->
     <div class="ticker-container">
         <div class="ticker-title">
             <i class="fa-solid fa-bell"></i> <span data-key="latest_update">Latest Updates:</span>
         </div>
         <div class="ticker-text">
             <marquee onmouseover="this.stop();" onmouseout="this.start();" scrollamount="6">
-                <a href="pages/pmkisan.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_1">PM Kisan Samman Nidhi: Check 17th installment status!</span></a> &nbsp;|&nbsp; 
-                <a href="pages/voter.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_2">New correction in voter card (Form 8) has started.</span></a> &nbsp;|&nbsp; 
-                <a href="pages/pan.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_3">Link PAN-Aadhaar immediately before the last date.</span></a> &nbsp;|&nbsp; 
-                <a href="pages/aadhaar.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_4">Order e-Aadhaar and PVC card online.</span></a> &nbsp;|&nbsp; 
-
-                <a href="pages/tools.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_5"> CSC &amp; Document Tools (PDF Merger, Splitter, Compressor, Passport Photo, OCR)</span><a> &nbsp;|&nbsp;
-                    <a href="pages/up-tablet-yojna.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_5">  up taablet up-tablet-yojna (eligibility, required documents, and official portal links.)</span><a> &nbsp;|&nbsp;
+                <a href="pages/pmkisan.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_1">PM Kisan Samman Nidhi: Check 17th installment status!</span></a> &nbsp;|&nbsp;
+                <a href="pages/voter.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_2">New correction in voter card (Form 8) has started.</span></a> &nbsp;|&nbsp;
+                <a href="pages/pan.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_3">Link PAN-Aadhaar immediately before the last date.</span></a> &nbsp;|&nbsp;
+                <a href="pages/aadhaar.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_4">Order e-Aadhaar and PVC card online.</span></a> &nbsp;|&nbsp;
+                <a href="pages/tools.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_5">CSC &amp; Document Tools (PDF Merger, Splitter, Compressor, Passport Photo, OCR)</span></a> &nbsp;|&nbsp;
+                <a href="pages/up-tablet-yojna.html"><i class="fa-solid fa-star"></i> <span data-key="ticker_6">UP Tablet / Smartphone Yojana (Eligibility, required documents, and official portal links)</span></a>
             </marquee>
         </div>
     </div>
-    
-
-    
 
     <!-- Main Content -->
     <div class="main-container">
@@ -203,7 +205,7 @@
                 <div>
                     <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
                     <h3 data-key="card7_title">Scholarship Services</h3>
-                    <p data-key="card7_desc">Fill pre-matric, post-matric fresh & renewal scholarship forms and check status.</p>
+                    <p data-key="card7_desc">Fill pre-matric, post-matric fresh &amp; renewal scholarship forms and check status.</p>
                 </div>
                 <a href="pages/scholarship.html" class="card-btn"><span data-key="view_service">View Service</span> <i class="fa-solid fa-arrow-right"></i></a>
             </div>
@@ -242,7 +244,7 @@
             <div class="card" data-title="certificates caste domicile income">
                 <div>
                     <div class="card-icon"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 data-key="card11_title">Caste, Domicile & Income Certificates</h3>
+                    <h3 data-key="card11_title">Caste, Domicile &amp; Income Certificates</h3>
                     <p data-key="card11_desc">Information on getting required certificates through state government portal.</p>
                 </div>
                 <a href="pages/certificates.html" class="card-btn"><span data-key="view_service">View Service</span> <i class="fa-solid fa-arrow-right"></i></a>
@@ -258,7 +260,7 @@
                 <a href="pages/forms.html" class="card-btn"><span data-key="card12_btn">Download Forms</span> <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
-                        <!-- 13. CSC & Document Tools -->
+            <!-- 13. CSC & Document Tools -->
             <div class="card" data-title="csc document tools pdf merger splitter compressor passport signature ocr">
                 <div>
                     <div class="card-icon"><i class="fa-solid fa-toolbox"></i></div>
@@ -268,40 +270,42 @@
                 <a href="pages/tools.html" class="card-btn"><span data-key="view_tools">Open Tools</span> <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
-            <!--14 CM Kamal Yojana Service Card (matched to existing .card and .card-btn styles) -->
-<div class="card" data-service="cm-kamal-yojana" data-title="cm kamal yojana up mahila sashaktikaran grant loan">
-  <div class="card-icon" aria-hidden="true">
-    <i class="fa-solid fa-landmark"></i>
-  </div>
-  <h3 class="card-title">CM Kamal Yojana</h3>
-  <p class="card-desc">
-    UP women empowerment scheme (grant &amp; loan support), eligibility check, documents, and official portal link.
-  </p>
-  <a href="pages/cm-kamal-yojana.html" class="card-btn">
-    <span>View Service</span> <i class="fa-solid fa-arrow-right"></i>
-  </a>
-</div>
-<!-- 15. UP Tablet / Smartphone Yojana Service Card -->
-<div class="card" data-service="up-tablet-yojna" data-title="up tablet smartphone yojana digishakti free tablet student">
-    <div class="card-icon" aria-hidden="true">
-        <i class="fa-solid fa-tablet-screen-button"></i>
+            <!-- 14. CM Kamal Yojana -->
+            <div class="card" data-service="cm-kamal-yojana" data-title="cm kamal yojana up mahila sashaktikaran grant loan">
+                <div>
+                    <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-landmark"></i></div>
+                    <h3 class="card-title" data-key="card14_title">CM Kamal Yojana</h3>
+                    <p class="card-desc" data-key="card14_desc">UP women empowerment scheme (grant &amp; loan support), eligibility check, documents, and official portal link.</p>
+                </div>
+                <a href="pages/cm-kamal-yojana.html" class="card-btn"><span data-key="view_service">View Service</span> <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+
+            <!-- Passport Seva -->
+<div class="card" data-service="passport-seva" data-title="passport seva apply online renewal status check">
+    <div>
+        <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-passport"></i></div>
+        <h3 class="card-title" data-key="passport_seva_title">Passport Seva</h3>
+        <p class="card-desc" data-key="passport_seva_desc">New Passport Apply, Renewal, Police Verification &amp; Status Check.</p>
     </div>
-    <h3 class="card-title">UP Tablet / Smartphone Yojana</h3>
-    <p class="card-desc">
-        UP Free Tablet &amp; Smartphone Yojana (DigiShakti) eligibility, required documents, and official portal links.
-    </p>
-    <a href="pages/up-tablet-yojna.html" class="card-btn">
-        <span>View Service</span> <i class="fa-solid fa-arrow-right"></i>
-    </a>
+    <a href="pages/passport.html" class="card-btn"><span data-key="view_service">View Service</span> <i class="fa-solid fa-arrow-right"></i></a>
 </div>
 
 
-
+            <!-- 15. UP Tablet / Smartphone Yojana -->
+            <div class="card" data-service="up-tablet-yojna" data-title="up tablet smartphone yojana digishakti free tablet student">
+                <div>
+                    <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-tablet-screen-button"></i></div>
+                    <h3 class="card-title" data-key="card15_title">UP Tablet / Smartphone Yojana</h3>
+                    <p class="card-desc" data-key="card15_desc">UP Free Tablet &amp; Smartphone Yojana (DigiShakti) eligibility, required documents, and official portal links.</p>
+                </div>
+                <a href="pages/up-tablet-yojna.html" class="card-btn"><span data-key="view_service">View Service</span> <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
 
         </div>
     </div>
 
-    <!-- 🔝 Back to Top Button & Chatbot UI -->
+    <!-- Back to Top Button & Chatbot UI -->
     <button id="backToTopBtn" onclick="scrollToTop()" title="Go to top">
         <i class="fa-solid fa-arrow-up"></i>
     </button>
@@ -310,15 +314,13 @@
         <i class="fa-solid fa-robot"></i>
     </div>
 
-   <div id="chatbot-window" style="display: none;">
+    <div id="chatbot-window" style="display: none;">
         <div class="chat-header" style="display: flex; justify-content: space-between; align-items: center; background: #0284c7; color: white; padding: 10px 15px; border-top-left-radius: 8px; border-top-right-radius: 8px;">
             <span><i class="fa-solid fa-robot"></i> CSC AI Digital Assistant</span>
             <div style="display: flex; align-items: center; gap: 10px;">
-                <!-- Sound On/Off Button -->
                 <button id="mute-btn" onclick="toggleMute()" title="Mute/Unmute Voice" style="background: none; border: none; color: white; cursor: pointer; font-size: 16px;">
                     <i id="mute-icon" class="fa-solid fa-volume-high"></i>
                 </button>
-                <!-- Close Button -->
                 <span class="close-btn" onclick="toggleChatbot()" title="Close" style="cursor: pointer; font-size: 20px; font-weight: bold;">&times;</span>
             </div>
         </div>
@@ -332,41 +334,49 @@
         </div>
     </div>
 
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="index.html" data-key="footer_home">Home</a>
+                <a href="pages/about.html" data-key="footer_about">About Us</a>
+                <a href="pages/terms.html" data-key="menu_terms">Terms &amp; Conditions</a>
+                <a href="pages/contact.html" data-key="footer_contact">Contact Us</a>
+            </div>
 
-    
+            <div class="social-icons" aria-label="Social Links">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-ig">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/hariom-pal-3913b4384?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-li">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-wa">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://youtube.com/@babumusicstudio-j?si=GuStxK0RwQyydhj_" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-yt">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+            </div>
+
+
+            <p class="footer-copy">&copy; 2026 CSC Digital Seva Portal | <span data-key="footer_rights">All Rights Reserved</span></p>
+            <p class="footer-sub" data-key="footer_desc">Dedicated to Digital Services and Citizen Welfare</p>
+        </div>
+    </footer>
+
     <!-- Website Core & Chatbot JavaScript Functions -->
     <script>
+        let isVoiceMuted = false;
+
         document.addEventListener('DOMContentLoaded', function () {
-            const menuToggleBtn = document.getElementById('menuToggle');
-            const sideMenu = document.getElementById('sideMenu');
-            const menuOverlay = document.getElementById('menuOverlay');
-
-            function toggleSidebar() {
-                if (sideMenu && menuOverlay) {
-                    sideMenu.classList.toggle('open');
-                    menuOverlay.classList.toggle('active');
-                }
-            }
-
-            if (menuToggleBtn) {
-                menuToggleBtn.addEventListener('click', toggleSidebar);
-            }
-            if (menuOverlay) {
-                menuOverlay.addEventListener('click', toggleSidebar);
-            }
-
-            const themeToggleMenu = document.getElementById('themeToggleMenu');
             const themeMenuText = document.getElementById('themeMenuText');
-
-            if (themeToggleMenu) {
-                themeToggleMenu.addEventListener('click', () => {
-                    document.body.classList.toggle('dark-theme');
-                    if (document.body.classList.contains('dark-theme')) {
-                        themeMenuText.innerHTML = '<i class="fa-solid fa-sun"></i> Light Mode';
-                    } else {
-                        themeMenuText.innerHTML = '<i class="fa-solid fa-moon"></i> Dark Mode';
-                    }
-                });
+            const isDarkInitial = document.documentElement.classList.contains('dark-theme');
+            if (isDarkInitial) {
+                document.body.classList.add('dark-theme');
+                if (themeMenuText) {
+                    themeMenuText.innerHTML = '<i class="fa-solid fa-sun"></i> Light Mode';
+                }
             }
         });
 
@@ -400,13 +410,8 @@
             if (subMenu) {
                 subMenu.classList.toggle('show');
                 if (icon) {
-                    if (subMenu.classList.contains('show')) {
-                        icon.classList.remove('fa-chevron-down');
-                        icon.classList.add('fa-chevron-up');
-                    } else {
-                        icon.classList.remove('fa-chevron-up');
-                        icon.classList.add('fa-chevron-down');
-                    }
+                    icon.classList.toggle('fa-chevron-down', !subMenu.classList.contains('show'));
+                    icon.classList.toggle('fa-chevron-up', subMenu.classList.contains('show'));
                 }
             }
         }
@@ -417,16 +422,23 @@
 
             cards.forEach(card => {
                 const title = card.getAttribute('data-title') ? card.getAttribute('data-title').toLowerCase() : '';
-                if (title.includes(input)) {
-                    card.style.display = "flex";
-                } else {
-                    card.style.display = "none";
-                }
+                card.style.display = title.includes(input) ? "flex" : "none";
             });
         }
 
+        function toggleMute() {
+            isVoiceMuted = !isVoiceMuted;
+            const muteIcon = document.getElementById('mute-icon');
+            if (muteIcon) {
+                muteIcon.className = isVoiceMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+            }
+            if (isVoiceMuted && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
         function speakText(textToSpeak) {
-            if ('speechSynthesis' in window) {
+            if (!isVoiceMuted && 'speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(textToSpeak);
                 utterance.lang = 'en-US';
@@ -437,11 +449,7 @@
         function toggleChatbot() {
             const chatbotWindow = document.getElementById('chatbot-window');
             if (chatbotWindow) {
-                if (chatbotWindow.style.display === 'flex') {
-                    chatbotWindow.style.display = 'none';
-                } else {
-                    chatbotWindow.style.display = 'flex';
-                }
+                chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
             }
         }
 
@@ -460,9 +468,7 @@
 
             const userMsgDiv = document.createElement('div');
             userMsgDiv.className = 'user-msg';
-            userMsgDiv.style.textAlign = 'right';
-            userMsgDiv.style.margin = '8px 0';
-            userMsgDiv.innerHTML = `<span style="background: #2563eb; color: #fff; padding: 8px 12px; border-radius: 8px; display: inline-block;">${userText}</span>`;
+            userMsgDiv.textContent = userText;
             chatBody.appendChild(userMsgDiv);
 
             inputField.value = '';
@@ -484,13 +490,12 @@
 
                 const botMsgDiv = document.createElement('div');
                 botMsgDiv.className = 'bot-msg';
-                botMsgDiv.style.margin = '8px 0';
-                botMsgDiv.innerHTML = `<span style="background: #e2e8f0; color: #1e293b; padding: 8px 12px; border-radius: 8px; display: inline-block;">${botReply}</span>`;
+                botMsgDiv.textContent = botReply;
                 chatBody.appendChild(botMsgDiv);
                 chatBody.scrollTop = chatBody.scrollHeight;
 
                 speakText(botReply);
-            }, 1000);
+            }, 600);
         }
 
         function startVoiceRecognition() {
@@ -513,308 +518,303 @@
             }
         }
     </script>
-    
-    <!-- Footer Section -->
-<footer class="site-footer">
-  <div class="footer-container">
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="pages/about.html">About Us</a>
-      <a href="pages/terms.html">Terms &amp; Conditions</a>
-      <a href="pages/contact.html">Contact Us</a>
-    </div>
-
-    <div class="social-icons" aria-label="Social Links">
-      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-ig">
-        <i class="fa-brands fa-instagram"></i>
-      </a>
-      <a href="https://www.linkedin.com/in/hariom-pal-3913b4384?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-li">
-        <i class="fa-brands fa-linkedin-in"></i>
-      </a>
-      <a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-wa">
-        <i class="fa-brands fa-whatsapp"></i>
-      </a>
-      <a href="https://youtube.com/@babumusicstudio-j?si=GuStxK0RwQyydhj_" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-yt">
-        <i class="fa-brands fa-youtube"></i>
-      </a>
-    </div>
-
-    <div id="google_translate_element" class="footer-translate"></div>
-
-    <p class="footer-copy">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
-    <p class="footer-sub">Dedicated to Digital Services and Citizen Welfare</p>
-  </div>
-</footer>
-
-
-    <!-- Google Translate Script -->
-    <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.Element({
-        pageLanguage: 'en',
-        includedLanguages: 'hi,en,gu,mr',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-      }, 'google_translate_element');
-    }
-    </script>
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     <!-- Multilingual Translation Script -->
     <script>
-    const translations = {
-        en: {
-            search_placeholder: "Search services...",
-            header_subtitle: "All major government and digital citizen services in one place",
-            menu_home: "Home",
-            menu_aadhaar: "Aadhaar Services",
-            menu_pan: "PAN Card",
-            menu_voter: "Voter ID Card",
-            menu_pmkisan: "PM Kisan",
-            menu_ration: "Ration Card",
-            menu_pension: "Pension Schemes",
-            menu_scholarship: "UP Scholarship",
-            menu_more: "More",
-            menu_forms: "Download Forms",
-            menu_about: "About Us",
-            menu_terms: "Terms & Conditions",
-            menu_contact: "Contact Us",
-            menu_language: "Change Language",
-            latest_update: "Latest Updates:",
-            ticker_1: "PM Kisan Samman Nidhi: Check 17th installment status!",
-            ticker_2: "New correction in voter card (Form 8) has started.",
-            ticker_3: "Link PAN-Aadhaar immediately before the last date.",
-            ticker_4: "Order e-Aadhaar and PVC card online.",
-            main_heading: "Our Major Online Services",
-            main_subheading: "Click on the services below to get necessary info, documents, and important links",
-            view_service: "View Service",
-            card1_title: "Aadhaar Card Services",
-            card1_desc: "New Aadhaar enrollment, name/address update, e-Aadhaar download, and PVC card order.",
-            card2_title: "PAN Card Services",
-            card2_desc: "New PAN Card (Form 49A), corrections, e-PAN download, and Aadhaar-PAN linking.",
-            card3_title: "Voter ID Card",
-            card3_desc: "New Voter Card (Form 6), corrections (Form 8), and digital e-EPIC card download.",
-            card4_title: "Birth Certificate",
-            card4_desc: "Birth registration (CRS Portal), check status, and download birth certificate online.",
-            card5_title: "Ration Card Services",
-            card5_desc: "New ration card application, add/remove names, and check name in ration card list.",
-            card6_title: "Pension Schemes",
-            card6_desc: "Online application and e-KYC for old age, widow, and disability pensions.",
-            card7_title: "Scholarship Services",
-            card7_desc: "Fill pre-matric, post-matric fresh & renewal scholarship forms and check status.",
-            card8_title: "PM Kisan Samman Nidhi",
-            card8_desc: "New farmer registration, OTP/Face e-KYC, and check beneficiary status.",
-            card9_title: "Ayushman Bharat Yojana",
-            card9_desc: "Information, eligibility check, and online application facility for Ayushman Card.",
-            card10_title: "Labor / e-Shram Card Services",
-            card10_desc: "e-Shram card registration and benefits for unorganized sector workers.",
-            card11_title: "Caste, Domicile & Income Certificates",
-            card11_desc: "Information on getting required certificates through state government portal.",
-            card12_title: "Important PDF Forms",
-            card12_desc: "Download voter form 6, PAN 49A, Aadhaar update, and all other application forms free.",
-            card12_btn: "Download Forms",
-            footer_home: "Home",
-            footer_about: "About Us",
-            footer_privacy: "Privacy Policy",
-            footer_contact: "Contact Us",
-            footer_rights: "All Rights Reserved",
-            footer_desc: "Dedicated to digital services and citizen facilities"
-        },
-        hi: {
-            search_placeholder: "सेवा खोजें...",
-            header_subtitle: "सभी प्रमुख सरकारी और डिजिटल नागरिक सेवाएं एक ही स्थान पर",
-            menu_home: "Home",
-            menu_aadhaar: "Aadhaar Services",
-            menu_pan: "PAN Card",
-            menu_voter: "Voter ID Card",
-            menu_pmkisan: "PM Kisan",
-            menu_ration: "Ration Card",
-            menu_pension: "Pension Schemes",
-            menu_scholarship: "UP Scholarship",
-            menu_more: "More",
-            menu_forms: "Download Forms",
-            menu_about: "About Us",
-            menu_terms: "Terms & Conditions",
-            menu_contact: "Contact Us",
-            menu_language: "भाषा बदलें (Language)",
-            latest_update: "नवीनतम अपडेट:",
-            ticker_1: "पीएम किसान सम्मान निधि: 17वीं किश्त की स्थिति जांचें!",
-            ticker_2: "वोटर कार्ड में नया सुधार (Form 8) शुरू हो गया है।",
-            ticker_3: "पैन-आधार लिंक करने की अंतिम तिथि से पहले तुरंत लिंक करें।",
-            ticker_4: "ई-आधार और पीवीसी कार्ड ऑनलाइन ऑर्डर करें।",
-            main_heading: "हमारी प्रमुख ऑनलाइन सेवाएं",
-            main_subheading: "नीचे दी गई सेवाओं पर क्लिक करके आवश्यक जानकारी, दस्तावेज़ और महत्वपूर्ण लिंक्स प्राप्त करें",
-            view_service: "सेवा देखें",
-            card1_title: "आधार कार्ड सेवाएं",
-            card1_desc: "नया आधार एनरोलमेंट, नाम/पता अपडेट, ई-आधार डाउनलोड और पीवीसी कार्ड ऑर्डर करें।",
-            card2_title: "पैन कार्ड सेवाएं",
-            card2_desc: "नया पैन कार्ड (Form 49A), संशोधन, ई-पैन डाउनलोड और आधार-पैन लिंक करें।",
-            card3_title: "मतदाता पहचान पत्र",
-            card3_desc: "नया वोटर कार्ड (Form 6), संशोधन (Form 8) और डिजिटल e-EPIC कार्ड डाउनलोड करें।",
-            card4_title: "जन्म प्रमाण पत्र",
-            card4_desc: "जन्म पंजीकरण (CRS Portal), स्थिति जांचें और जन्म प्रमाण पत्र ऑनलाइन डाउनलोड करें।",
-            card5_title: "राशन कार्ड सेवाएं",
-            card5_desc: "नया राशन कार्ड आवेदन, नाम जोड़ना/हटाना और राशन कार्ड सूची में नाम चेक करें।",
-            card6_title: "पेंशन योजनाएं",
-            card6_desc: "वृद्धावस्था, विधवा एवं दिव्यांग पेंशन हेतु ऑनलाइन आवेदन और ई-केवाईसी (e-KYC) करें।",
-            card7_title: "छात्रवृत्ति सेवाएं",
-            card7_desc: "प्री-मैट्रिक, पोस्ट-मैट्रिक फ्रेश एवं रिन्यूअल छात्रवृत्ति फॉर्म भरें और स्टेटस चेक करें।",
-            card8_title: "पीएम किसान सम्मान निधि",
-            card8_desc: "नया किसान पंजीकरण, OTP/Face e-KYC और किश्त की स्थिति (Beneficiary Status) चेक करें।",
-            card9_title: "आयुष्मान भारत योजना",
-            card9_desc: "आयुष्मान कार्ड से जुड़ी जानकारी, पात्रता जांच और ऑनलाइन आवेदन की सुविधा।",
-            card10_title: "लेबर / ई-श्रम कार्ड सेवाएं",
-            card10_desc: "असंगठित क्षेत्र के मजदूरों के लिए ई-श्रम कार्ड पंजीकरण और लाभ।",
-            card11_title: "जाति, निवास और आय प्रमाण पत्र",
-            card11_desc: "राज्य सरकार के पोर्टल के माध्यम से आवश्यक प्रमाण पत्र बनवाने की जानकारी।",
-            card12_title: "महत्वपूर्ण PDF फॉर्म्स",
-            card12_desc: "वोटर फॉर्म 6, पैन 49A, आधार अपडेट व अन्य सभी आवेदन फॉर्म मुफ़्त में डाउनलोड करें।",
-            card12_btn: "फॉर्म डाउनलोड करें",
-            footer_home: "होम",
-            footer_about: "हमारे बारे में",
-            footer_privacy: "गोपनीयता नीति",
-            footer_contact: "संपर्क करें",
-            footer_rights: "सर्वाधिकार सुरक्षित",
-            footer_desc: "डिजिटल सेवा और नागरिक सुविधाओं हेतु समर्पित"
-        },
-        gu: {
-            search_placeholder: "સેવા શોધો...",
-            header_subtitle: "તમામ મુખ્ય સરકારી અને ડિજિટલ નાગરિક સેવાઓ એક જ જગ્યાએ",
-            menu_home: "Home",
-            menu_aadhaar: "Aadhaar Services",
-            menu_pan: "PAN Card",
-            menu_voter: "Voter ID Card",
-            menu_pmkisan: "PM Kisan",
-            menu_ration: "Ration Card",
-            menu_pension: "Pension Schemes",
-            menu_scholarship: "UP Scholarship",
-            menu_more: "More",
-            menu_forms: "Download Forms",
-            menu_about: "About Us",
-            menu_terms: "Terms & Conditions",
-            menu_contact: "Contact Us",
-            menu_language: "ભાષા બદલો",
-            latest_update: "नवीनतम અપડેટ:",
-            ticker_1: "PM કિસાન સન્માન નિધિ: 17મા હપ્તાની સ્થિતિ તપાસો!",
-            ticker_2: "વૉટર કાર્ડમાં નવો સુધારો (Form 8) શરૂ થઈ ગયો છે.",
-            ticker_3: "છેલ્લી તારીખ પહેલાં PAN-Aadhaar લિંક કરો.",
-            ticker_4: "e-Aadhaar અને PVC કાર્ડ ઓનલાઈન ઓર્ડર કરો.",
-            main_heading: "અમારી મુખ્ય ઓનલાઈન સેવાઓ",
-            main_subheading: "જરૂરી માહિતી, દસ્તાવેજો અને મહત્વપૂર્ણ લિંક્સ મેળવવા માટે નીચેની સેવાઓ પર ક્લિક કરો",
-            view_service: "સેવા જુઓ",
-            card1_title: "આધાર કાર્ડ સેવાઓ",
-            card1_desc: "નવું આધાર નામ/સરનામું અપડેટ, e-Aadhaar ડાઉનલોડ અને PVC કાર્ડ ઓર્ડર કરો.",
-            card2_title: "પાન કાર્ડ સેવાઓ",
-            card2_desc: "નવું પાન કાર્ડ (Form 49A), સુધારા, e-PAN ડાઉનલોડ અને આધાર-પાન લિંક કરો.",
-            card3_title: "મતદાર ઓળખ કાર્ડ",
-            card3_desc: "નવું વોટર કાર્ડ (Form 6), સુધારા (Form 8) અને ડિજિટલ e-EPIC કાર્ડ ડાઉનલોડ કરો.",
-            card4_title: "જન્મ પ્રમાણપત્ર",
-            card4_desc: "જન્મ નોંધણી (CRS Portal), સ્થિતિ તપાસો અને ઓનલાઈન ડાઉનલોડ કરો.",
-            card5_title: "રાશન કાર્ડ સેવાઓ",
-            card5_desc: "નવું રાશન કાર્ડ અરજી, નામ ઉમેરવા/દૂર કરવા અને યાદીમાં નામ તપાસો.",
-            card6_title: "પેન્શન યોજનાઓ",
-            card6_desc: "વૃદ્ધાસ્વ, વિધવા અને વિકલાંગ પેન્શન માટે ઓનલાઈન અરજી અને e-KYC કરો.",
-            card7_title: "શિષ્યવૃત્તિ સેવાઓ",
-            card7_desc: "પ્રી-મેટ્રિક, પોસ્ટ-મેટ્રિક ફ્રેશ અને રિન્યુઅલ શિષ્યવૃત્તિ ફોર્મ ભરો.",
-            card8_title: "PM કિસાન સન્માન નિધિ",
-            card8_desc: "નવું ખેડૂત રજીસ્ટ્રેશન, OTP/Face e-KYC અને લાભાર્થીની સ્થિતિ તપાસો.",
-            card9_title: "આયુષ્માન ભારત યોજના",
-            card9_desc: "આયુષ્માન કાર્ડ સંબંધિત માહિતી, પાત્રતા તપાસ અને ઓનલાઈન અરજીની સુવિધા.",
-            card10_title: "લેબર / ઇ-શ્રમ કાર્ડ સેવાઓ",
-            card10_desc: "અસંગઠિત ક્ષેત્રના કામદારો માટે ઇ-શ્રમ કાર્ડ નોંધણી અને લાભો.",
-            card11_title: "જાતિ, નિવાસ અને આવક પ્રમાણપત્ર",
-            card11_desc: "રાજ્ય સરકારના પોર્ટલ દ્વારા જરૂરી પ્રમાણપત્ર મેળવવાની માહિતી.",
-            card12_title: "મહત્વપૂર્ણ PDF ફોર્મ્સ",
-            card12_desc: "વોટર ફોર્મ 6, પાન 49A, આધાર અપડેટ અને અન્ય તમામ અરજી ફોર્મ મફતમાં ડાઉનલોડ કરો.",
-            card12_btn: "ફોર્મ ડાઉનલોડ કરો",
-            footer_home: "હોમ",
-            footer_about: "અમારા વિશે",
-            footer_privacy: "પ્રાઈવસી પોલિસી",
-            footer_contact: "સંપર્ક કરો",
-            footer_rights: "સર્વાધિકાર સુરક્ષિત",
-            footer_desc: "ડિજિટલ સેવા અને નાગરિક સુવિધાઓ માટે સમર્પિત"
-        },
-        mr: {
-            search_placeholder: "सेवा शोधा...",
-            header_subtitle: "सर्व प्रमुख सरकारी आणि डिजिटल नागरिक सेवा एकाच ठिकाणी",
-            menu_home: "Home",
-            menu_aadhaar: "Aadhaar Services",
-            menu_pan: "PAN Card",
-            menu_voter: "Voter ID Card",
-            menu_pmkisan: "PM Kisan",
-            menu_ration: "Ration Card",
-            menu_pension: "Pension Schemes",
-            menu_scholarship: "UP Scholarship",
-            menu_more: "More",
-            menu_forms: "Download Forms",
-            menu_about: "About Us",
-            menu_terms: "Terms & Conditions",
-            menu_contact: "Contact Us",
-            menu_language: "भाषा बदल",
-            latest_update: "नवीनतम अपडेट:",
-            ticker_1: "पीएम किसान सन्मान निधी: 17व्या हप्त्याची स्थिती तपासा!",
-            ticker_2: "वोटर कार्डमध्ये नवीन सुधारणा (Form 8) सुरू झाली आहे.",
-            ticker_3: "शेवटच्या तारखेपूर्वी PAN-Aadhaar लिंक करा.",
-            ticker_4: "ई-आधार आणि पीव्हीसी कार्ड ऑनलाइन ऑर्डर करा.",
-            main_heading: "आमच्या प्रमुख ऑनलाइन सेवा",
-            main_subheading: "खालील सेवांवर क्लिक करून आवश्यक माहिती, कागदपत्रे आणि महत्त्वपूर्ण दुवे मिळवा",
-            view_service: "सेवा पहा",
-            card1_title: "आधार कार्ड सेवा",
-            card1_desc: "नवीन आधार नोंदणी, नाव/पत्ता बदल, ई-आधार डाउनलोड आणि पीव्हीसी कार्ड ऑर्डर करा.",
-            card2_title: "पॅन कार्ड सेवा",
-            card2_desc: "नवीन पॅन कार्ड (Form 49A), बदल, ई-पॅन डाउनलोड आणि आधार-पॅन लिंक करा.",
-            card3_title: "मतदार ओळखपत्र",
-            card3_desc: "नवीन वोटर कार्ड (Form 6), बदल (Form 8) आणि डिजिटल e-EPIC कार्ड डाउनलोड करा.",
-            card4_title: "जन्म प्रमाणपत्र",
-            card4_desc: "जन्म नोंदणी (CRS Portal), स्थिती तपासा आणि जन्म प्रमाणपत्र ऑनलाइन डाउनलोड करा.",
-            card5_title: "रेशन कार्ड सेवा",
-            card5_desc: "नवीन रेशन कार्ड अर्ज, नावे जोडणे/कमी करणे आणि यादीत नाव तपासा.",
-            card6_title: "पेन्शन योजना",
-            card6_desc: "वृद्धापकाळ, विधवा आणि अपंग पेन्शनसाठी ऑनलाइन अर्ज आणि e-KYC करा.",
-            card7_title: "शिष्यवृत्ती सेवा",
-            card7_desc: "प्री-मॅट्रिक, पोस्ट-मॅट्रिक फ्रेश व रिन्यूअल शिष्यवृत्ती अर्ज भरा आणि स्टेटस तपासा.",
-            card8_title: "पीएम किसान सन्मान निधी",
-            card8_desc: "नवीन शेतकरी नोंदणी, OTP/Face e-KYC आणि लाभार्थी स्थिती तपासा.",
-            card9_title: "आयुष्मान भारत योजना",
-            card9_desc: "आयुष्मान कार्डशी संबंधित माहिती, पात्रता तपासणी आणि ऑनलाइन अर्ज सुविधा.",
-            card10_title: "लेबर / ई-श्रम कार्ड सेवा",
-            card10_desc: "असंघटित क्षेत्रातील कामगारांसाठी ई-श्रम कार्ड नोंदणी आणि लाभ.",
-            card11_title: "जात, रहिवासी आणि उत्पन्न प्रमाणपत्र",
-            card11_desc: "राज्य सरकारच्या पोर्टलद्वारे आवश्यक प्रमाणपत्र मिळवण्याची माहिती.",
-            card12_title: "महत्वपूर्ण PDF फॉर्म्स",
-            card12_desc: "वोटर फॉर्म 6, पॅन 49A, आधार अपडेट आणि इतर सर्व अर्ज फॉर्म विनामूल्य डाउनलोड करा.",
-            card12_btn: "फॉर्म डाउनलोड करा",
-            footer_home: "होम",
-            footer_about: "आमच्याबद्दल",
-            footer_privacy: "गोपनीयता धोरण",
-            footer_contact: "संपर्क करा",
-            footer_rights: "सर्वाधिकार सुरक्षित",
-            footer_desc: "डिजिटल सेवा आणि नागरिक सुविधांसाठी समर्पित"
-        }
-    };
-
-    function changeLanguage(lang) {
-        localStorage.setItem('selectedLang', lang);
-        document.querySelectorAll('[data-key]').forEach(element => {
-            const key = element.getAttribute('data-key');
-            if (translations[lang] && translations[lang][key]) {
-                if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
-                    element.placeholder = translations[lang][key];
-                } else {
-                    element.innerText = translations[lang][key];
-                }
+        const translations = {
+            en: {
+                search_placeholder: "Search services...",
+                header_subtitle: "All major government and digital citizen services in one place",
+                menu_home: "Home",
+                menu_aadhaar: "Aadhaar Services",
+                menu_pan: "PAN Card",
+                menu_voter: "Voter ID Card",
+                menu_pmkisan: "PM Kisan",
+                menu_ration: "Ration Card",
+                menu_pension: "Pension Schemes",
+                menu_scholarship: "UP Scholarship",
+                menu_more: "More",
+                menu_forms: "Download Forms",
+                menu_about: "About Us",
+                menu_terms: "Terms & Conditions",
+                menu_contact: "Contact Us",
+                menu_language: "Change Language",
+                latest_update: "Latest Updates:",
+                ticker_1: "PM Kisan Samman Nidhi: Check 17th installment status!",
+                ticker_2: "New correction in voter card (Form 8) has started.",
+                ticker_3: "Link PAN-Aadhaar immediately before the last date.",
+                ticker_4: "Order e-Aadhaar and PVC card online.",
+                ticker_5: "CSC & Document Tools (PDF Merger, Splitter, Compressor, Passport Photo, OCR)",
+                ticker_6: "UP Tablet / Smartphone Yojana (Eligibility, required documents, and official portal links)",
+                main_heading: "Our Major Online Services",
+                main_subheading: "Click on the services below to get necessary info, documents, and important links",
+                view_service: "View Service",
+                view_tools: "Open Tools",
+                card1_title: "Aadhaar Card Services",
+                card1_desc: "New Aadhaar enrollment, name/address update, e-Aadhaar download, and PVC card order.",
+                card2_title: "PAN Card Services",
+                card2_desc: "New PAN Card (Form 49A), corrections, e-PAN download, and Aadhaar-PAN linking.",
+                card3_title: "Voter ID Card",
+                card3_desc: "New Voter Card (Form 6), corrections (Form 8), and digital e-EPIC card download.",
+                card4_title: "Birth Certificate",
+                card4_desc: "Birth registration (CRS Portal), check status, and download birth certificate online.",
+                card5_title: "Ration Card Services",
+                card5_desc: "New ration card application, add/remove names, and check name in ration card list.",
+                card6_title: "Pension Schemes",
+                card6_desc: "Online application and e-KYC for old age, widow, and disability pensions.",
+                card7_title: "Scholarship Services",
+                card7_desc: "Fill pre-matric, post-matric fresh & renewal scholarship forms and check status.",
+                card8_title: "PM Kisan Samman Nidhi",
+                card8_desc: "New farmer registration, OTP/Face e-KYC, and check beneficiary status.",
+                card9_title: "Ayushman Bharat Yojana",
+                card9_desc: "Information, eligibility check, and online application facility for Ayushman Card.",
+                card10_title: "Labor / e-Shram Card Services",
+                card10_desc: "e-Shram card registration and benefits for unorganized sector workers.",
+                card11_title: "Caste, Domicile & Income Certificates",
+                card11_desc: "Information on getting required certificates through state government portal.",
+                card12_title: "Important PDF Forms",
+                card12_desc: "Download voter form 6, PAN 49A, Aadhaar update, and all other application forms free.",
+                card12_btn: "Download Forms",
+                card13_title: "CSC & Document Tools",
+                card13_desc: "PDF to JPG, JPG to PDF, Merger, Splitter, Compressor, Passport Photo, Signature & OCR.",
+                card14_title: "CM Kamal Yojana",
+                card14_desc: "UP women empowerment scheme (grant & loan support), eligibility check, documents, and official portal link.",
+                card15_title: "UP Tablet / Smartphone Yojana",
+                card15_desc: "UP Free Tablet & Smartphone Yojana (DigiShakti) eligibility, required documents, and official portal links.",
+                footer_home: "Home",
+                footer_about: "About Us",
+                footer_privacy: "Privacy Policy",
+                footer_contact: "Contact Us",
+                footer_rights: "All Rights Reserved",
+                footer_desc: "Dedicated to Digital Services and Citizen Welfare"
+            },
+            hi: {
+                search_placeholder: "सेवा खोजें...",
+                header_subtitle: "सभी प्रमुख सरकारी और डिजिटल नागरिक सेवाएं एक ही स्थान पर",
+                menu_home: "होम",
+                menu_aadhaar: "आधार सेवाएं",
+                menu_pan: "पैन कार्ड",
+                menu_voter: "वोटर आईडी कार्ड",
+                menu_pmkisan: "पीएम किसान",
+                menu_ration: "राशन कार्ड",
+                menu_pension: "पेंशन योजनाएं",
+                menu_scholarship: "यूपी छात्रवृत्ति",
+                menu_more: "अधिक",
+                menu_forms: "फॉर्म डाउनलोड",
+                menu_about: "हमारे बारे में",
+                menu_terms: "नियम एवं शर्तें",
+                menu_contact: "संपर्क करें",
+                menu_language: "भाषा बदलें (Language)",
+                latest_update: "नवीनतम अपडेट:",
+                ticker_1: "पीएम किसान सम्मान निधि: 17वीं किश्त की स्थिति जांचें!",
+                ticker_2: "वोटर कार्ड में नया सुधार (Form 8) शुरू हो गया है।",
+                ticker_3: "पैन-आधार लिंक करने की अंतिम तिथि से पहले तुरंत लिंक करें।",
+                ticker_4: "ई-आधार और पीवीसी कार्ड ऑनलाइन ऑर्डर करें।",
+                ticker_5: "CSC और डॉक्यूमेंट टूल्स (PDF मर्जर, स्प्लिटर, कंप्रेसर, पासपोर्ट फोटो, OCR)",
+                ticker_6: "यूपी टैबलेट / स्मार्टफोन योजना (पात्रता, आवश्यक दस्तावेज और आधिकारिक पोर्टल लिंक)",
+                main_heading: "हमारी प्रमुख ऑनलाइन सेवाएं",
+                main_subheading: "नीचे दी गई सेवाओं पर क्लिक करके आवश्यक जानकारी, दस्तावेज़ और महत्वपूर्ण लिंक्स प्राप्त करें",
+                view_service: "सेवा देखें",
+                view_tools: "टूल्स खोलें",
+                card1_title: "आधार कार्ड सेवाएं",
+                card1_desc: "नया आधार एनरोलमेंट, नाम/पता अपडेट, ई-आधार डाउनलोड और पीवीसी कार्ड ऑर्डर करें।",
+                card2_title: "पैन कार्ड सेवाएं",
+                card2_desc: "नया पैन कार्ड (Form 49A), संशोधन, ई-पैन डाउनलोड और आधार-पैन लिंक करें।",
+                card3_title: "मतदाता पहचान पत्र",
+                card3_desc: "नया वोटर कार्ड (Form 6), संशोधन (Form 8) और डिजिटल e-EPIC कार्ड डाउनलोड करें।",
+                card4_title: "जन्म प्रमाण पत्र",
+                card4_desc: "जन्म पंजीकरण (CRS Portal), स्थिति जांचें और जन्म प्रमाण पत्र ऑनलाइन डाउनलोड करें।",
+                card5_title: "राशन कार्ड सेवाएं",
+                card5_desc: "नया राशन कार्ड आवेदन, नाम जोड़ना/हटाना और राशन कार्ड सूची में नाम चेक करें।",
+                card6_title: "पेंशन योजनाएं",
+                card6_desc: "वृद्धावस्था, विधवा एवं दिव्यांग पेंशन हेतु ऑनलाइन आवेदन और ई-केवाईसी (e-KYC) करें।",
+                card7_title: "छात्रवृत्ति सेवाएं",
+                card7_desc: "प्री-मैट्रिक, पोस्ट-मैट्रिक फ्रेश एवं रिन्यूअल छात्रवृत्ति फॉर्म भरें और स्टेटस चेक करें।",
+                card8_title: "पीएम किसान सम्मान निधि",
+                card8_desc: "नया किसान पंजीकरण, OTP/Face e-KYC और किश्त की स्थिति (Beneficiary Status) चेक करें।",
+                card9_title: "आयुष्मान भारत योजना",
+                card9_desc: "आयुष्मान कार्ड से जुड़ी जानकारी, पात्रता जांच और ऑनलाइन आवेदन की सुविधा।",
+                card10_title: "लेबर / ई-श्रम कार्ड सेवाएं",
+                card10_desc: "असंगठित क्षेत्र के मजदूरों के लिए ई-श्रम कार्ड पंजीकरण और लाभ।",
+                card11_title: "जाति, निवास और आय प्रमाण पत्र",
+                card11_desc: "राज्य सरकार के पोर्टल के माध्यम से आवश्यक प्रमाण पत्र बनवाने की जानकारी।",
+                card12_title: "महत्वपूर्ण PDF फॉर्म्स",
+                card12_desc: "वोटर फॉर्म 6, पैन 49A, आधार अपडेट व अन्य सभी आवेदन फॉर्म मुफ़्त में डाउनलोड करें।",
+                card12_btn: "फॉर्म डाउनलोड करें",
+                card13_title: "CSC और डॉक्यूमेंट टूल्स",
+                card13_desc: "PDF से JPG, JPG से PDF, मर्जर, स्प्लिटर, कंप्रेसर, पासपोर्ट फोटो, सिग्नेचर और OCR।",
+                card14_title: "सीएम कमल योजना",
+                card14_desc: "यूपी महिला सशक्तिकरण योजना (अनुदान एवं ऋण सहायता), पात्रता, दस्तावेज़ और आधिकारिक लिंक।",
+                card15_title: "यूपी टैबलेट / स्मार्टफोन योजना",
+                card15_desc: "यूपी फ्री टैबलेट और स्मार्टफोन योजना (DigiShakti) पात्रता, दस्तावेज़ और आधिकारिक पोर्टल लिंक।",
+                footer_home: "होम",
+                footer_about: "हमारे बारे में",
+                footer_privacy: "गोपनीयता नीति",
+                footer_contact: "संपर्क करें",
+                footer_rights: "सर्वाधिकार सुरक्षित",
+                footer_desc: "डिजिटल सेवा और नागरिक सुविधाओं हेतु समर्पित"
+            },
+            gu: {
+                search_placeholder: "સેવા શોધો...",
+                header_subtitle: "તમામ મુખ્ય સરકારી અને ડિજિટલ નાગરિક સેવાઓ એક જ જગ્યાએ",
+                menu_home: "Home",
+                menu_aadhaar: "Aadhaar Services",
+                menu_pan: "PAN Card",
+                menu_voter: "Voter ID Card",
+                menu_pmkisan: "PM Kisan",
+                menu_ration: "Ration Card",
+                menu_pension: "Pension Schemes",
+                menu_scholarship: "UP Scholarship",
+                menu_more: "More",
+                menu_forms: "Download Forms",
+                menu_about: "About Us",
+                menu_terms: "Terms & Conditions",
+                menu_contact: "Contact Us",
+                menu_language: "ભાષા બદલો",
+                latest_update: "નવીનતમ અપડેટ:",
+                ticker_1: "PM કિસાન સન્માન નિધિ: 17મા હપ્તાની સ્થિતિ તપાસો!",
+                ticker_2: "વૉટર કાર્ડમાં નવો સુધારો (Form 8) શરૂ થઈ ગયો છે.",
+                ticker_3: "છેલ્લી તારીખ પહેલાં PAN-Aadhaar લિંક કરો.",
+                ticker_4: "e-Aadhaar અને PVC કાર્ડ ઓનલાઈન ઓર્ડર કરો.",
+                ticker_5: "CSC અને ડોક્યુમેન્ટ ટૂલ્સ (PDF મર્જર, સ્પ્લિટર, કમ્પ્રેસર, પાસપોર્ટ ફોટો, OCR)",
+                ticker_6: "UP ટેબ્લેટ / સ્માર્ટફોન યોજના (પાત્રતા, દસ્તાવેજો અને સત્તાવાર પોર્ટલ લિંક્સ)",
+                main_heading: "અમારી મુખ્ય ઓનલાઈન સેવાઓ",
+                main_subheading: "જરૂરી માહિતી, દસ્તાવેજો અને મહત્વપૂર્ણ લિંક્સ મેળવવા માટે નીચેની સેવાઓ પર ક્લિક કરો",
+                view_service: "સેવા જુઓ",
+                view_tools: "ટૂલ્સ ખોલો",
+                card1_title: "આધાર કાર્ડ સેવાઓ",
+                card1_desc: "નવું આધાર નામ/સરનામું અપડેટ, e-Aadhaar ડાઉનલોડ અને PVC કાર્ડ ઓર્ડર કરો.",
+                card2_title: "પાન કાર્ડ સેવાઓ",
+                card2_desc: "નવું પાન કાર્ડ (Form 49A), સુધારા, e-PAN ડાઉનલોડ અને આધાર-પાન લિંક કરો.",
+                card3_title: "મતદાર ઓળખ કાર્ડ",
+                card3_desc: "નવું વોટર કાર્ડ (Form 6), સુધારા (Form 8) અને ડિજિટલ e-EPIC કાર્ડ ડાઉનલોડ કરો.",
+                card4_title: "જન્મ પ્રમાણપત્ર",
+                card4_desc: "જન્મ નોંધણી (CRS Portal), સ્થિતિ તપાસો અને ઓનલાઈન ડાઉનલોડ કરો.",
+                card5_title: "રાશન કાર્ડ સેવાઓ",
+                card5_desc: "નવું રાશન કાર્ડ અરજી, નામ ઉમેરવા/દૂર કરવા અને યાદીમાં નામ તપાસો.",
+                card6_title: "પેન્શન યોજનાઓ",
+                card6_desc: "વૃદ્ધાવસ્થા, વિધવા અને વિકલાંગ પેન્શન માટે ઓનલાઈન અરજી અને e-KYC કરો.",
+                card7_title: "શિષ્યવૃત્તિ સેવાઓ",
+                card7_desc: "પ્રી-મેટ્રિક, પોસ્ટ-મેટ્રિક ફ્રેશ અને રિન્યુઅલ શિષ્યવૃત્તિ ફોર્મ ભરો.",
+                card8_title: "PM કિસાન સન્માન નિધિ",
+                card8_desc: "નવું ખેડૂત રજીસ્ટ્રેશન, OTP/Face e-KYC અને લાભાર્થીની સ્થિતિ તપાસો.",
+                card9_title: "આયુષ્માન ભારત યોજના",
+                card9_desc: "આયુષ્માન કાર્ડ સંબંધિત માહિતી, પાત્રતા તપાસ અને ઓનલાઈન અરજીની સુવિધા.",
+                card10_title: "લેબર / ઇ-શ્રમ કાર્ડ સેવાઓ",
+                card10_desc: "અસંગઠિત ક્ષેત્રના કામદારો માટે ઇ-શ્રમ કાર્ડ નોંધણી અને લાભો.",
+                card11_title: "જાતિ, નિવાસ અને આવક પ્રમાણપત્ર",
+                card11_desc: "રાજ્ય સરકારના પોર્ટલ દ્વારા જરૂરી પ્રમાણપત્ર મેળવવાની માહિતી.",
+                card12_title: "મહત્વપૂર્ણ PDF ફોર્મ્સ",
+                card12_desc: "વોટર ફોર્મ 6, પાન 49A, આધાર અપડેટ અને અન્ય તમામ અરજી ફોર્મ મફતમાં ડાઉનલોડ કરો.",
+                card12_btn: "ફોર્મ ડાઉનલોડ કરો",
+                card13_title: "CSC અને ડોક્યુમેન્ટ ટૂલ્સ",
+                card13_desc: "PDF થી JPG, JPG થી PDF, મર્જર, સ્પ્લિટર, કમ્પ્રેસર, પાસપોર્ટ ફોટો, સિગ્નેચર અને OCR.",
+                card14_title: "CM કમલ યોજના",
+                card14_desc: "UP મહિલા સશક્તિકરણ યોજના (ગ્રાન્ટ અને લોન સહાય), પાત્રતા, દસ્તાવેજો અને સત્તાવાર લિંક.",
+                card15_title: "UP ટેબ્લેટ / સ્માર્ટફોન યોજના",
+                card15_desc: "UP ફ્રી ટેબ્લેટ અને સ્માર્ટફોન યોજના (DigiShakti) પાત્રતા, દસ્તાવેજો અને પોર્ટલ લિંક્સ.",
+                footer_home: "હોમ",
+                footer_about: "અમારા વિશે",
+                footer_privacy: "પ્રાઈવસી પોલિસી",
+                footer_contact: "સંપર્ક કરો",
+                footer_rights: "સર્વાધિકાર સુરક્ષિત",
+                footer_desc: "ડિજિટલ સેવા અને નાગરિક સુવિધાઓ માટે સમર્પિત"
+            },
+            mr: {
+                search_placeholder: "सेवा शोधा...",
+                header_subtitle: "सर्व प्रमुख सरकारी आणि डिजिटल नागरिक सेवा एकाच ठिकाणी",
+                menu_home: "Home",
+                menu_aadhaar: "Aadhaar Services",
+                menu_pan: "PAN Card",
+                menu_voter: "Voter ID Card",
+                menu_pmkisan: "PM Kisan",
+                menu_ration: "Ration Card",
+                menu_pension: "Pension Schemes",
+                menu_scholarship: "UP Scholarship",
+                menu_more: "More",
+                menu_forms: "Download Forms",
+                menu_about: "About Us",
+                menu_terms: "Terms & Conditions",
+                menu_contact: "Contact Us",
+                menu_language: "भाषा बदला",
+                latest_update: "नवीनतम अपडेट:",
+                ticker_1: "पीएम किसान सन्मान निधी: 17व्या हप्त्याची स्थिती तपासा!",
+                ticker_2: "वोटर कार्डमध्ये नवीन सुधारणा (Form 8) सुरू झाली आहे.",
+                ticker_3: "शेवटच्या तारखेपूर्वी PAN-Aadhaar लिंक करा.",
+                ticker_4: "ई-आधार आणि पीव्हीसी कार्ड ऑनलाइन ऑर्डर करा.",
+                ticker_5: "CSC आणि डॉक्युमेंट टूल्स (PDF मर्जर, स्प्लिटर, कंप्रेसर, पासपोर्ट फोटो, OCR)",
+                ticker_6: "UP टॅब्लेट / स्मार्टफोन योजना (पात्रता, आवश्यक कागदपत्रे आणि अधिकृत पोर्टल लिंक)",
+                main_heading: "आमच्या प्रमुख ऑनलाइन सेवा",
+                main_subheading: "खालील सेवांवर क्लिक करून आवश्यक माहिती, कागदपत्रे आणि महत्त्वपूर्ण दुवे मिळवा",
+                view_service: "सेवा पहा",
+                view_tools: "टूल्स उघडा",
+                card1_title: "आधार कार्ड सेवा",
+                card1_desc: "नवीन आधार नोंदणी, नाव/पत्ता बदल, ई-आधार डाउनलोड आणि पीव्हीसी कार्ड ऑर्डर करा.",
+                card2_title: "पॅन कार्ड सेवा",
+                card2_desc: "नवीन पॅन कार्ड (Form 49A), बदल, ई-पॅन डाउनलोड आणि आधार-पॅन लिंक करा.",
+                card3_title: "मतदार ओळखपत्र",
+                card3_desc: "नवीन वोटर कार्ड (Form 6), बदल (Form 8) आणि डिजिटल e-EPIC कार्ड डाउनलोड करा.",
+                card4_title: "जन्म प्रमाणपत्र",
+                card4_desc: "जन्म नोंदणी (CRS Portal), स्थिती तपासा आणि जन्म प्रमाणपत्र ऑनलाइन डाउनलोड करा.",
+                card5_title: "रेशन कार्ड सेवा",
+                card5_desc: "नवीन रेशन कार्ड अर्ज, नावे जोडणे/कमी करणे आणि यादीत नाव तपासा.",
+                card6_title: "पेन्शन योजना",
+                card6_desc: "वृद्धापकाळ, विधवा आणि अपंग पेन्शनसाठी ऑनलाइन अर्ज आणि e-KYC करा.",
+                card7_title: "शिष्यवृत्ती सेवा",
+                card7_desc: "प्री-मॅट्रिक, पोस्ट-मॅट्रिक फ्रेश व रिन्यूअल शिष्यवृत्ती अर्ज भरा आणि स्टेटस तपासा.",
+                card8_title: "पीएम किसान सन्मान निधी",
+                card8_desc: "नवीन शेतकरी नोंदणी, OTP/Face e-KYC आणि लाभार्थी स्थिती तपासा.",
+                card9_title: "आयुष्मान भारत योजना",
+                card9_desc: "आयुष्मान कार्डशी संबंधित माहिती, पात्रता तपासणी आणि ऑनलाइन अर्ज सुविधा.",
+                card10_title: "लेबर / ई-श्रम कार्ड सेवा",
+                card10_desc: "असंघटित क्षेत्रातील कामगारांसाठी ई-श्रम कार्ड नोंदणी आणि लाभ.",
+                card11_title: "जात, रहिवासी आणि उत्पन्न प्रमाणपत्र",
+                card11_desc: "राज्य सरकारच्या पोर्टलद्वारे आवश्यक प्रमाणपत्र मिळवण्याची माहिती.",
+                card12_title: "महत्वपूर्ण PDF फॉर्म्स",
+                card12_desc: "वोटर फॉर्म 6, पैन 49A, आधार अपडेट आणि इतर सर्व अर्ज फॉर्म विनामूल्य डाउनलोड करा.",
+                card12_btn: "फॉर्म डाउनलोड करा",
+                card13_title: "CSC आणि डॉक्युमेंट टूल्स",
+                card13_desc: "PDF ते JPG, JPG ते PDF, मर्जर, स्प्लिटर, कंप्रेसर, पासपोर्ट फोटो, सिग्नेचर आणि OCR.",
+                card14_title: "CM कमल योजना",
+                card14_desc: "UP महिला सक्षमीकरण योजना (अनुदान व कर्ज सहाय्य), पात्रता, कागदपत्रे आणि अधिकृत लिंक.",
+                card15_title: "UP टॅब्लेट / स्मार्टफोन योजना",
+                card15_desc: "UP मोफत टॅब्लेट आणि स्मार्टफोन योजना (DigiShakti) पात्रता, कागदपत्रे आणि पोर्टल लिंक.",
+                footer_home: "होम",
+                footer_about: "आमच्याबद्दल",
+                footer_privacy: "गोपनीयता धोरण",
+                footer_contact: "संपर्क करा",
+                footer_rights: "सर्वाधिकार सुरक्षित",
+                footer_desc: "डिजिटल सेवा आणि नागरिक सुविधांसाठी समर्पित"
             }
-        });
-    }
+        };
 
-    window.addEventListener('DOMContentLoaded', () => {
-        const savedLang = localStorage.getItem('selectedLang') || 'en';
-        const selectBox = document.getElementById('languageSelect');
-        if (selectBox) {
-            selectBox.value = savedLang;
+        function changeLanguage(lang) {
+            try {
+                localStorage.setItem('selectedLang', lang);
+            } catch (e) {}
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+                        element.placeholder = translations[lang][key];
+                    } else {
+                        element.innerText = translations[lang][key];
+                    }
+                }
+            });
         }
-        changeLanguage(savedLang);
-    });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('selectedLang') || 'en';
+            const selectBox = document.getElementById('languageSelect');
+            if (selectBox) {
+                selectBox.value = savedLang;
+            }
+            changeLanguage(savedLang);
+        });
     </script>
+
+    <!-- Note: Agar folder ka naam small 'js' hai toh 'JS/' ko 'js/' kar dein -->
     <script src="JS/script.js"></script>
     <script src="JS/chatbot.js"></script>
 </body>

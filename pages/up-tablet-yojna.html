@@ -4,7 +4,7 @@
     <!-- Character encoding and responsive viewport -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UP Tablet / Smartphone Yojana - CSC Digital Seva Portal</title>
+    <title data-key="tablet_page_title">UP Tablet / Smartphone Yojana - CSC Digital Seva Portal</title>
     <meta name="description" content="UP Free Tablet / Smartphone Yojana (DigiShakti) details, eligibility, required documents, important links, and FAQs.">
 
     <!-- Canonical tag for SEO -->
@@ -16,14 +16,16 @@
 
     <!-- Preserve saved dark theme preference without flash -->
     <script>
-        try {
-            if (localStorage.getItem('theme') === 'dark') {
-                document.documentElement.classList.add('dark-theme');
-                document.addEventListener('DOMContentLoaded', () => {
-                    document.body.classList.add('dark-theme');
-                });
-            }
-        } catch (e) {}
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                    document.addEventListener('DOMContentLoaded', () => {
+                        document.body.classList.add('dark-theme');
+                    });
+                }
+            } catch (e) {}
+        })();
     </script>
 
     <!-- Exact Aadhaar Services styling (colors, spacing, table, FAQ, footer) -->
@@ -160,9 +162,16 @@
             font-size: 15px;
         }
 
+        /* Responsive Table Wrapper for Mobile */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
         /* Useful Important Links table (Sarkari Result green header style) */
         .links-table {
             width: 100%;
+            min-width: 450px;
             border-collapse: collapse;
             margin-top: 12px;
             font-size: 15px;
@@ -223,6 +232,16 @@
             margin-top: 32px;
             font-size: 14.5px;
         }
+
+        @media (max-width: 600px) {
+            .service-detail-container {
+                margin: 16px 10px;
+                padding: 18px 16px;
+            }
+            .page-title {
+                font-size: 1.5rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -231,108 +250,112 @@
     <div class="service-detail-container">
         <!-- Back to Home Navigation -->
         <a href="../index.html" class="back-btn">
-            <i class="fa-solid fa-arrow-left"></i> Back to Home Page
+            <i class="fa-solid fa-arrow-left"></i> <span data-key="back_to_home">Back to Home Page</span>
         </a>
 
         <!-- Main Heading -->
         <h1 class="page-title">
-            <i class="fa-solid fa-tablet-screen-button"></i> UP Tablet / Smartphone Yojana
+            <i class="fa-solid fa-tablet-screen-button"></i> <span data-key="tablet_main_heading">UP Tablet / Smartphone Yojana</span>
         </h1>
         <hr class="divider">
 
         <!-- Scheme Introduction -->
         <div class="section-box">
-            <h3><i class="fa-solid fa-thumbtack"></i> Scheme Introduction</h3>
-            <p>
+            <h3><i class="fa-solid fa-thumbtack"></i> <span data-key="tablet_intro_heading">Scheme Introduction</span></h3>
+            <p data-key="tablet_intro_desc">
                 The Uttar Pradesh Free Tablet / Smartphone Yojana (DigiShakti) supports eligible students with digital devices for online study, exams, and skill development. Through this portal, you can review eligibility, required documents, official links, status check options, and common FAQs.
             </p>
         </div>
 
         <!-- Required Documents -->
         <div class="section-box">
-            <h3><i class="fa-solid fa-clipboard-list"></i> Required Documents</h3>
+            <h3><i class="fa-solid fa-clipboard-list"></i> <span data-key="docs_heading">Required Documents</span></h3>
             <ul>
-                <li><strong>Student Identity Proof:</strong> Valid College/University ID Card, admission slip, or fee receipt.</li>
-                <li><strong>Academic Documents:</strong> 10th, 12th, or latest qualifying semester/year marksheet.</li>
-                <li><strong>Residence Proof:</strong> Domicile / UP residency certificate (if requested by the college).</li>
+                <li><strong data-key="tablet_doc_1_title">Student Identity Proof:</strong> <span data-key="tablet_doc_1_desc">Valid College/University ID Card, admission slip, or fee receipt.</span></li>
+                <li><strong data-key="tablet_doc_2_title">Academic Documents:</strong> <span data-key="tablet_doc_2_desc">10th, 12th, or latest qualifying semester/year marksheet.</span></li>
+                <li><strong data-key="tablet_doc_3_title">Residence Proof:</strong> <span data-key="tablet_doc_3_desc">Domicile / UP residency certificate (if requested by the college).</span></li>
             </ul>
         </div>
 
-        <!-- Eligibility & Fee (Matches Time & Fees layout) -->
+        <!-- Eligibility & Fee -->
         <div class="section-box">
-            <h3><i class="fa-solid fa-clock"></i> Eligibility &amp; Fee</h3>
+            <h3><i class="fa-solid fa-clock"></i> <span data-key="tablet_elig_heading">Eligibility &amp; Fee</span></h3>
             <div class="info-grid">
                 <div>
-                    <strong><i class="fa-solid fa-hourglass-half"></i> Processing / Rollout:</strong>
-                    <p>As per College, University &amp; DigiShakti Schedule</p>
+                    <strong><i class="fa-solid fa-hourglass-half"></i> <span data-key="tablet_time_title">Processing / Rollout:</span></strong>
+                    <p data-key="tablet_time_desc">As per College, University &amp; DigiShakti Schedule</p>
                 </div>
                 <div>
-                    <strong><i class="fa-solid fa-indian-rupee-sign"></i> Government / CSC Fee:</strong>
-                    <p>Scheme Fee: ₹0 | Optional CSC Print/Scan Support: Nominal</p>
+                    <strong><i class="fa-solid fa-indian-rupee-sign"></i> <span data-key="gov_fee_title">Government / CSC Fee:</span></strong>
+                    <p data-key="tablet_fee_desc">Scheme Fee: ₹0 | Optional CSC Print/Scan Support: Nominal</p>
                 </div>
             </div>
         </div>
 
         <!-- Useful Important Links Table -->
         <div class="section-box">
-            <h3><i class="fa-solid fa-link"></i> Useful Important Links</h3>
-            <table class="links-table">
-                <thead>
-                    <tr>
-                        <th colspan="2">Some Useful Important Links</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>DigiShakti Portal ( KYC )</td>
-                        <td><a href="https://aadhaar.digishaktiup.in/EPramaan/SendServiceToEpramaan?token=rUkQMHTFLB%2FUxO%2Bh3aYAU3rs06FoVHVwCd%2FmU6Bswt1m%2B7YGYJ%2BEU%2FbsjyFp03tas4wSPg%3D%3D#/" target="_blank" rel="noopener noreferrer">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>UP Chief Minister Office (Updates)</td>
-                        <td><a href="https://upcmo.up.nic.in/" target="_blank" rel="noopener noreferrer">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Service center list (district wise)</center></td>
-                        <td><a href="https://digishakti.up.gov.in/lava-service-center.html">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>PDF to Word Converter</td>
-                        <td><a href="tools/pdf-to-word.html">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>All CSC Digital Tools</td>
-                        <td><a href="tools.html">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Join WhatsApp Channel (Latest Updates)</td>
-                        <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Official DigiShakti Website</td>
-                        <td><a href="https://digishakti.up.gov.in/" target="_blank" rel="noopener noreferrer">digishakti.up.gov.in</a></td>
-                    </tr>
-                </tbody>
-            </table>
+            <h3><i class="fa-solid fa-link"></i> <span data-key="useful_links_heading">Useful Important Links</span></h3>
+            <div class="table-responsive">
+                <table class="links-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2" data-key="links_table_header">Some Useful Important Links</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-key="tablet_link_1">DigiShakti Portal (e-KYC / Status)</td>
+                            <td><a href="https://digishakti.up.gov.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="tablet_link_2">UP Chief Minister Office (Updates)</td>
+                            <td><a href="https://upcmo.up.nic.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="tablet_link_3">Service Center List (District Wise)</td>
+                            <td><a href="https://digishakti.up.gov.in/lava-service-center.html" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="tablet_link_4">PDF to Word Converter</td>
+                            <td><a href="tools/pdf-to-word.html" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="tablet_link_5">All CSC Digital Tools</td>
+                            <td><a href="tools.html" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="tablet_link_whatsapp">Join WhatsApp Channel (Latest Updates)</td>
+                            <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="tablet_link_6">Official DigiShakti Website</td>
+                            <td><a href="https://digishakti.up.gov.in/" target="_blank" rel="noopener noreferrer">digishakti.up.gov.in</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <!-- Frequently Asked Questions -->
         <div class="section-box">
-            <h3><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions (FAQ)</h3>
+            <h3><i class="fa-solid fa-circle-question"></i> <span data-key="faq_heading">Frequently Asked Questions (FAQ)</span></h3>
             <div class="faq-item">
-                <strong>Q1. Can students apply individually on an open portal for UP Tablet / Smartphone Yojana?</strong>
-                <p>Ans: Student records are generally verified and uploaded by the respective college or university on the DigiShakti portal rather than through public paid registrations.</p>
+                <strong data-key="tablet_faq_q1">Q1. Can students apply individually on an open portal for UP Tablet / Smartphone Yojana?</strong>
+                <p data-key="tablet_faq_a1">Ans: Student records are generally verified and uploaded by the respective college or university on the DigiShakti portal rather than through public paid registrations.</p>
             </div>
             <div class="faq-item">
-                <strong>Q2. How should CSC operators prepare documents before uploading?</strong>
-                <p>Ans: Verify student details against institute records first, then use the portal's PDF Compressor tool to keep scans readable within required file-size limits.</p>
+                <strong data-key="tablet_faq_q2">Q2. How should CSC operators prepare documents before uploading?</strong>
+                <p data-key="tablet_faq_a2">Ans: Verify student details against institute records first, then use the portal's PDF Compressor tool to keep scans readable within required file-size limits.</p>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
     <footer class="site-footer">
-        <p style="margin:0;">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+        <p style="margin:0;" data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
     </footer>
 
+    <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+    <script src="../JS/translations.js"></script>
 </body>
 </html>

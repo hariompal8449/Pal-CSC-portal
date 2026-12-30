@@ -3,18 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certificate Services - CSC Digital Seva Portal</title>
+    <title data-key="cert_page_title">Certificate Services - CSC Digital Seva Portal</title>
     <!-- Root style link -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Dark Mode State Check Script -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <style>
         .service-detail-container {
             max-width: 900px;
             margin: 30px auto;
             padding: 20px;
             background: var(--card-bg, #ffffff);
+            color: var(--text-color, #1e293b);
             border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
         .back-btn {
             display: inline-block;
@@ -24,10 +37,15 @@
             font-weight: bold;
             font-size: 16px;
         }
+        .divider {
+            margin: 15px 0;
+            border: 0;
+            border-top: 1px solid var(--border-color, #cbd5e1);
+        }
         .section-box {
             margin-bottom: 25px;
             padding-bottom: 15px;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid var(--border-color, #e2e8f0);
         }
         .section-box h3 {
             color: var(--primary-color, #1e293b);
@@ -43,22 +61,29 @@
             border-radius: 8px;
         }
 
+        /* Responsive Table Wrapper for Mobile */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
         /* Useful Links Table Style (Sarkari Result Style) */
         .links-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
             font-size: 15px;
+            min-width: 450px;
         }
         .links-table th {
             background-color: #16a34a;
-            color: white;
+            color: #ffffff;
             padding: 12px;
             text-align: center;
             font-size: 18px;
         }
         .links-table td {
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--border-color, #cbd5e1);
             padding: 12px;
             text-align: center;
         }
@@ -81,7 +106,7 @@
         }
         .faq-item p {
             margin-top: 5px;
-            color: #475569;
+            color: var(--text-muted, #475569);
         }
     </style>
 </head>
@@ -89,94 +114,102 @@
 
     <!-- Service Detail Content -->
     <div class="service-detail-container">
-        <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home Page</a>
+        <a href="../index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> <span data-key="back_to_home">Back to Home Page</span>
+        </a>
 
-        <h1><i class="fa-solid fa-file-lines"></i> Income, Caste & Domicile Certificates</h1>
-        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ccc;">
+        <h1>
+            <i class="fa-solid fa-file-lines"></i> <span data-key="cert_main_heading">Income, Caste &amp; Domicile Certificates</span>
+        </h1>
+        <hr class="divider">
 
         <!-- 📌 Service Introduction -->
         <div class="section-box">
-            <h3>📌 Service Introduction</h3>
-            <p>Various essential state government certificate services (Income, Caste, and Domicile) are available through the e-Sathi portal. These documents are mandatory for scholarships, government job applications, reservations, and various welfare schemes.</p>
+            <h3 data-key="intro_heading">📌 Service Introduction</h3>
+            <p data-key="cert_intro_desc">Various essential state government certificate services (Income, Caste, and Domicile) are available through the e-Sathi portal. These documents are mandatory for scholarships, government job applications, reservations, and various welfare schemes.</p>
         </div>
 
         <!-- 📋 Required Documents -->
         <div class="section-box">
-            <h3>📋 Required Documents</h3>
+            <h3 data-key="docs_heading">📋 Required Documents</h3>
             <ul>
-                <li><strong>Identity Proof:</strong> [Aadhaar Redacted] / PAN Card / Voter ID</li>
-                <li><strong>Application Form:</strong> Self-Declaration Form (Signed or thumb impression)</li>
-                <li><strong>Supporting Proof:</strong> Ration Card or Electricity Bill (for Domicile), Income Details/Salary Slip (for Income)</li>
+                <li><strong data-key="cert_doc_1_title">Identity Proof:</strong> <span data-key="cert_doc_1_desc">Aadhaar Card / PAN Card / Voter ID</span></li>
+                <li><strong data-key="cert_doc_2_title">Application Form:</strong> <span data-key="cert_doc_2_desc">Self-Declaration Form (Signed or thumb impression)</span></li>
+                <li><strong data-key="cert_doc_3_title">Supporting Proof:</strong> <span data-key="cert_doc_3_desc">Ration Card or Electricity Bill (for Domicile), Income Details/Salary Slip (for Income)</span></li>
             </ul>
         </div>
 
         <!-- ⏱️ Time & Fee -->
         <div class="section-box">
-            <h3>⏱️ Time & Fee</h3>
+            <h3 data-key="time_fee_heading">⏱️ Time &amp; Fee</h3>
             <div class="info-grid">
                 <div>
-                    <strong>⏱️ Estimated Time:</strong>
-                    <p>7 to 10 Working Days</p>
+                    <strong data-key="est_time_title">⏱️ Estimated Time:</strong>
+                    <p data-key="cert_time_desc">7 to 10 Working Days</p>
                 </div>
                 <div>
-                    <strong>💰 Government/CSC Fee:</strong>
-                    <p>Government Fee: ₹20 - ₹30 per certificate</p>
+                    <strong data-key="gov_fee_title">💰 Government/CSC Fee:</strong>
+                    <p data-key="cert_fee_desc">Government Fee: ₹20 - ₹30 per certificate</p>
                 </div>
             </div>
         </div>
 
         <!-- 🔗 Useful Important Links Section -->
         <div class="section-box">
-            <h3>🔗 Useful Important Links</h3>
-            <table class="links-table">
-                <thead>
-                    <tr>
-                        <th colspan="2">Some Useful Important Links</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Apply Income Certificate</td>
-                        <td><a href="https://esathi.up.gov.in/" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Apply Caste Certificate</td>
-                        <td><a href="https://esathi.up.gov.in/" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Apply Domicile Certificate</td>
-                        <td><a href="https://esathi.up.gov.in/" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Certificate Verification / Download</td>
-                        <td><a href="https://esathi.up.gov.in/" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Join WhatsApp Channel (Latest Updates)</td>
-                        <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Official e-Sathi Portal</td>
-                        <td><a href="https://esathi.up.gov.in/" target="_blank">e-Sathi Portal</a></td>
-                    </tr>
-                </tbody>
-            </table>
+            <h3 data-key="useful_links_heading">🔗 Useful Important Links</h3>
+            <div class="table-responsive">
+                <table class="links-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2" data-key="links_table_header">Some Useful Important Links</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-key="cert_link_1">Apply Income Certificate</td>
+                            <td><a href="https://esathi.up.gov.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="cert_link_2">Apply Caste Certificate</td>
+                            <td><a href="https://esathi.up.gov.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="cert_link_3">Apply Domicile Certificate</td>
+                            <td><a href="https://esathi.up.gov.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="cert_link_4">Certificate Verification / Download</td>
+                            <td><a href="https://esathi.up.gov.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="cert_link_whatsapp">Join WhatsApp Channel (Latest Updates)</td>
+                            <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="cert_link_5">Official e-Sathi Portal</td>
+                            <td><a href="https://esathi.up.gov.in/" target="_blank" rel="noopener noreferrer">e-Sathi Portal</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <!-- ❓ FAQ -->
         <div class="section-box" style="border-bottom: none;">
-            <h3>❓ Frequently Asked Questions (FAQ)</h3>
+            <h3 data-key="faq_heading">❓ Frequently Asked Questions (FAQ)</h3>
             <div class="faq-item">
-                <strong>Q1. How long is an income certificate valid?</strong>
-                <p>Ans: An income certificate remains valid for 3 years from the date of issue, whereas caste and domicile certificates are generally valid for a lifetime.</p>
+                <strong data-key="cert_faq_q1">Q1. How long is an income certificate valid?</strong>
+                <p data-key="cert_faq_a1">Ans: An income certificate remains valid for 3 years from the date of issue, whereas caste and domicile certificates are generally valid for a lifetime.</p>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
     <footer style="text-align: center; padding: 15px; margin-top: 30px;">
-        <p>&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+        <p data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
     </footer>
 
+    <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+    <script src="../JS/translations.js"></script>
 </body>
 </html>

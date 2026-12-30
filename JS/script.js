@@ -1,4 +1,4 @@
-// 🌐 Global Functions (HTML ke onclick attributes ke liye zaroori hain)
+// 🌐 Global Functions (HTML ke onclick attributes ke liye)
 function toggleSidebar() {
     const sideMenu = document.getElementById('sideMenu');
     const menuOverlay = document.getElementById('menuOverlay');
@@ -20,13 +20,9 @@ function toggleSubMenu() {
         subMenu.classList.toggle('show'); // Dono classes support karega
 
         if (icon) {
-            if (subMenu.classList.contains('open') || subMenu.classList.contains('show')) {
-                icon.classList.remove('fa-chevron-down');
-                icon.classList.add('fa-chevron-up');
-            } else {
-                icon.classList.remove('fa-chevron-up');
-                icon.classList.add('fa-chevron-down');
-            }
+            const isOpen = subMenu.classList.contains('open') || subMenu.classList.contains('show');
+            icon.classList.toggle('fa-chevron-up', isOpen);
+            icon.classList.toggle('fa-chevron-down', !isOpen);
         }
     }
 }
@@ -39,42 +35,43 @@ function scrollToTop() {
     });
 }
 
-// 🔝 Show / Hide Back to Top Button on Scroll
-window.onscroll = function () {
-    const topBtn = document.getElementById('backToTopBtn');
-    if (topBtn) {
-        if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-            topBtn.style.display = 'block';
-        } else {
-            topBtn.style.display = 'none';
-        }
-    }
-};
-
 // ⚡ DOM Content Loaded - Saare Event Listeners ke liye
 document.addEventListener('DOMContentLoaded', function () {
 
-    // 1. Sidebar & Overlay Click Events
+    // 1. Sidebar & Overlay Click Events (Double-toggle safe)
     const menuToggleBtn = document.getElementById('menuToggle');
     const menuOverlay = document.getElementById('menuOverlay');
 
-    if (menuToggleBtn) {
+    if (menuToggleBtn && !menuToggleBtn.hasAttribute('onclick')) {
         menuToggleBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             toggleSidebar();
         });
     }
 
-    if (menuOverlay) {
+    if (menuOverlay && !menuOverlay.hasAttribute('onclick')) {
         menuOverlay.addEventListener('click', toggleSidebar);
     }
 
-    // 2. Dark Mode & State Persistence Logic
+    // 2. Show / Hide Back to Top Button on Scroll (Smooth & Passive)
+    const topBtn = document.getElementById('backToTopBtn');
+    if (topBtn) {
+        window.addEventListener('scroll', function () {
+            const scrollY = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop;
+            topBtn.style.display = scrollY > 200 ? 'block' : 'none';
+        }, { passive: true });
+    }
+
+    // 3. Dark Mode & State Persistence Logic (try...catch safe)
     const themeToggleMenu = document.getElementById('themeToggleMenu');
     const themeMenuText = document.getElementById('themeMenuText');
 
-    // Page load hote hi check karein ki pehle se dark mode on tha ya nahi
-    if (localStorage.getItem('theme') === 'dark') {
+    let savedTheme = null;
+    try {
+        savedTheme = localStorage.getItem('theme');
+    } catch (e) {}
+
+    if (savedTheme === 'dark') {
         document.documentElement.classList.add('dark-theme');
         document.body.classList.add('dark-theme');
         if (themeMenuText) {
@@ -82,46 +79,41 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Dark mode button click event
     if (themeToggleMenu) {
-        themeToggleMenu.addEventListener('click', () => {
+        themeToggleMenu.addEventListener('click', function () {
             document.documentElement.classList.toggle('dark-theme');
             document.body.classList.toggle('dark-theme');
 
-            if (document.body.classList.contains('dark-theme')) {
-                localStorage.setItem('theme', 'dark'); // Save state
-                if (themeMenuText) {
-                    themeMenuText.innerHTML = '<i class="fa-solid fa-sun"></i> Light Mode';
-                }
-            } else {
-                localStorage.setItem('theme', 'light'); // Save state
-                if (themeMenuText) {
-                    themeMenuText.innerHTML = '<i class="fa-solid fa-moon"></i> Dark Mode';
-                }
+            const isDark = document.body.classList.contains('dark-theme');
+            try {
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+
+            if (themeMenuText) {
+                themeMenuText.innerHTML = isDark
+                    ? '<i class="fa-solid fa-sun"></i> Light Mode'
+                    : '<i class="fa-solid fa-moon"></i> Dark Mode';
             }
         });
     }
 
-    // 3. Live Search Filter Logic
+    // 4. Live Search Filter Logic (Typing, Paste, Voice & Clear button sabke liye)
     const mainSearchInput = document.getElementById('searchInput') || document.getElementById('service-search');
     if (mainSearchInput) {
-        mainSearchInput.addEventListener('keyup', function () {
+        mainSearchInput.addEventListener('input', function () {
             const value = this.value.toLowerCase().trim();
             const cards = document.querySelectorAll('.card');
 
-            cards.forEach(card => {
-                const cardTitle = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
+            cards.forEach(function (card) {
+                const h3 = card.querySelector('h3');
+                const cardTitle = h3 ? h3.textContent.toLowerCase() : '';
                 const dataTitle = (card.getAttribute('data-title') || '').toLowerCase();
-                if (cardTitle.includes(value) || dataTitle.includes(value)) {
-                    card.style.display = '';
-                } else {
-                    card.style.display = 'none';
-                }
+                card.style.display = (cardTitle.includes(value) || dataTitle.includes(value)) ? '' : 'none';
             });
         });
     }
 
-    // 4. Footer Copyright Year Only (main content layout bilkul safe)
+    // 5. Footer Copyright Year Only (main content layout bilkul safe)
     const copyEl = document.querySelector('.footer-copy');
     if (copyEl) {
         const year = new Date().getFullYear();

@@ -3,66 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDF Merger | H.P. CSC Portal</title>
+  <title data-key="pdf_merger_page_title">PDF Merger | H.P. CSC Portal</title>
   <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+  <!-- Dark Mode State Check Script -->
   <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', () => {
-          document.body.classList.add('dark-theme');
-        });
-      }
-    } catch (e) {}
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('dark-theme');
+          });
+        }
+      } catch (e) {}
+    })();
   </script>
+
   <style>
-    .tool-wrap { max-width: 860px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
-    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
-    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
-    .upload-box { border: 2px dashed #15803d; border-radius: 8px; padding: 16px; background: #f8fafc; }
-    body.dark-theme .upload-box, html.dark-theme .upload-box { background: #0f172a; border-color: #22c55e; }
-    .file-list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-color, #f1f5f9);
+      color: var(--text-color, #0f172a);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    html.dark-theme body,
+    body.dark-theme {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .tool-wrap {
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    body.dark-theme .tool-card,
+    html.dark-theme .tool-card {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    .tool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tool-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #15803d;
+    }
+    body.dark-theme .tool-title,
+    html.dark-theme .tool-title {
+      color: #4ade80;
+    }
+    .back-link {
+      background: #15803d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-link:hover {
+      background: #166534;
+    }
+    .upload-box {
+      border: 2px dashed #15803d;
+      border-radius: 8px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    body.dark-theme .upload-box,
+    html.dark-theme .upload-box {
+      background: #0f172a;
+      border-color: #22c55e;
+    }
+    .file-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .file-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
     }
-    body.dark-theme .file-item, html.dark-theme .file-item { background: #0f172a; border-color: #334155; }
-    .file-meta { display: flex; flex-direction: column; gap: 3px; min-width: 200px; flex: 1; }
-    .file-meta strong { word-break: break-word; }
-    .file-meta small { color: #64748b; }
-    body.dark-theme .file-meta small, html.dark-theme .file-meta small { color: #94a3b8; }
-    .item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .mini-btn { border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.85rem; }
-    body.dark-theme .mini-btn, html.dark-theme .mini-btn { background: #1e293b; border-color: #475569; color: #f8fafc; }
-    .mini-btn.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
-    .controls-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+    body.dark-theme .file-item,
+    html.dark-theme .file-item {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .file-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 200px;
+      flex: 1;
+    }
+    .file-meta strong {
+      word-break: break-word;
+    }
+    .file-meta small {
+      color: #64748b;
+    }
+    body.dark-theme .file-meta small,
+    html.dark-theme .file-meta small {
+      color: #94a3b8;
+    }
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    body.dark-theme .mini-btn,
+    html.dark-theme .mini-btn {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+    .mini-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .mini-btn.danger {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+    .mini-btn.danger:hover {
+      background: #b91c1c;
+    }
+    .controls-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
     .controls-row input[type="text"] {
-      flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px;
-      background: #fff; color: #0f172a;
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
     }
-    body.dark-theme .controls-row input[type="text"], html.dark-theme .controls-row input[type="text"] {
-      background: #0f172a; border-color: #475569; color: #f8fafc;
+    body.dark-theme .controls-row input[type="text"],
+    html.dark-theme .controls-row input[type="text"] {
+      background: #0f172a;
+      border-color: #475569;
+      color: #f8fafc;
     }
-    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .status-msg { margin-top: 12px; font-weight: 600; color: #ea580c; min-height: 20px; }
+    .btn-primary {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #166534;
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #475569;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: #334155;
+    }
+    .status-msg {
+      margin-top: 12px;
+      font-weight: 600;
+      color: #ea580c;
+      min-height: 20px;
+    }
+    body.dark-theme .status-msg,
+    html.dark-theme .status-msg {
+      color: #fb923c;
+    }
+    .site-footer {
+      text-align: center;
+      padding: 16px;
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--text-muted, #475569);
+    }
+    body.dark-theme .site-footer,
+    html.dark-theme .site-footer {
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
   <div class="tool-wrap">
     <div class="tool-head">
-      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">PDF Merger (Combine PDFs)</h1>
-      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+      <h1 class="tool-title" data-key="pdf_merger_heading">PDF Merger (Combine PDFs)</h1>
+      <a href="../tools.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> <span data-key="all_tools_btn">All Tools</span>
+      </a>
     </div>
 
     <div class="tool-card">
       <div class="upload-box">
         <label style="display:flex; flex-direction:column; gap:8px; font-weight:700;">
-          <span>Select PDF Files (2 ya usse zyada PDFs chunein — aap baad mein bhi add kar sakte hain)</span>
+          <span data-key="pm_select_label">Select PDF Files (2 ya usse zyada PDFs chunein — aap baad mein bhi add kar sakte hain)</span>
           <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple />
         </label>
       </div>
@@ -72,14 +261,19 @@
       <div class="controls-row">
         <input type="text" id="outName" value="merged-documents" placeholder="Output file name" />
         <button type="button" class="btn-primary" id="mergeBtn">
-          <i class="fa-solid fa-object-group"></i> Merge &amp; Download PDF
+          <i class="fa-solid fa-object-group"></i> <span data-key="pm_merge_btn">Merge &amp; Download PDF</span>
         </button>
-        <button type="button" class="btn-secondary" id="clearBtn">Clear All</button>
+        <button type="button" class="btn-secondary" id="clearBtn" data-key="clear_all_btn">Clear All</button>
       </div>
 
       <div class="status-msg" id="statusMsg"></div>
     </div>
   </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p style="margin:0;" data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+  </footer>
 
   <script>
     const pdfInput = document.getElementById('pdfInput');
@@ -89,7 +283,7 @@
     const clearBtn = document.getElementById('clearBtn');
     const statusMsg = document.getElementById('statusMsg');
 
-    let items = []; // { id, file, pages, sizeKB }
+    let items = []; // { id, file, pages }
 
     function formatKB(bytes) {
       return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -111,7 +305,10 @@
     function renderList() {
       fileListEl.innerHTML = '';
       if (!items.length) {
-        fileListEl.innerHTML = '<small style="color:#64748b;">Abhi koi PDF select nahi hui.</small>';
+        const emptyMsg = document.createElement('small');
+        emptyMsg.style.color = '#64748b';
+        emptyMsg.textContent = 'Abhi koi PDF select nahi hui.';
+        fileListEl.appendChild(emptyMsg);
         return;
       }
 
@@ -121,17 +318,46 @@
 
         const row = document.createElement('div');
         row.className = 'file-item';
-        row.innerHTML = `
-          <div class="file-meta">
-            <strong>${idx + 1}. ${item.file.name}</strong>
-            <small>Pages: ${item.pages} • Size: ${formatKB(item.file.size)}</small>
-          </div>
-          <div class="item-actions">
-            <button type="button" class="mini-btn" data-act="up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}>↑ Up</button>
-            <button type="button" class="mini-btn" data-act="down" data-idx="${idx}" ${idx === items.length - 1 ? 'disabled' : ''}>↓ Down</button>
-            <button type="button" class="mini-btn danger" data-act="del" data-idx="${idx}">Remove</button>
-          </div>
-        `;
+
+        const meta = document.createElement('div');
+        meta.className = 'file-meta';
+
+        const title = document.createElement('strong');
+        title.textContent = `${idx + 1}. ${item.file.name}`;
+
+        const info = document.createElement('small');
+        info.textContent = `Pages: ${item.pages} • Size: ${formatKB(item.file.size)}`;
+
+        meta.append(title, info);
+
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'mini-btn';
+        upBtn.dataset.act = 'up';
+        upBtn.dataset.idx = String(idx);
+        upBtn.disabled = idx === 0;
+        upBtn.textContent = '↑ Up';
+
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.className = 'mini-btn';
+        downBtn.dataset.act = 'down';
+        downBtn.dataset.idx = String(idx);
+        downBtn.disabled = idx === items.length - 1;
+        downBtn.textContent = '↓ Down';
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'mini-btn danger';
+        delBtn.dataset.act = 'del';
+        delBtn.dataset.idx = String(idx);
+        delBtn.textContent = 'Remove';
+
+        actions.append(upBtn, downBtn, delBtn);
+        row.append(meta, actions);
         fileListEl.appendChild(row);
       });
 
@@ -159,7 +385,7 @@
 
     fileListEl.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-act]');
-      if (!btn) return;
+      if (!btn || btn.disabled) return;
       const idx = Number(btn.dataset.idx);
       const act = btn.dataset.act;
 
@@ -222,7 +448,7 @@
         setTimeout(() => URL.revokeObjectURL(url), 4000);
         statusMsg.textContent = `Done! "${cleanName}.pdf" download ho gayi.`;
       } catch (err) {
-        statusMsg.textContent = 'Merge fail hua—shayd koi PDF password-protected ya corrupted hai.';
+        statusMsg.textContent = 'Merge fail hua—shayad koi PDF password-protected ya corrupted hai.';
       } finally {
         mergeBtn.disabled = false;
       }
@@ -230,5 +456,8 @@
 
     renderList();
   </script>
+
+  <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+  <script src="../../JS/translations.js"></script>
 </body>
 </html>

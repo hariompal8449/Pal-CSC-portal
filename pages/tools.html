@@ -1,54 +1,74 @@
-<style>
-  .back-home-wrap {
-    max-width: 920px;
-    margin: 14px auto 6px;
-    padding: 0 12px;
-  }
-  .back-home-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #ea580c;
-    font-weight: 700;
-    text-decoration: none;
-    font-size: 0.95rem;
-    transition: color 0.2s ease, transform 0.2s ease;
-  }
-  .back-home-link:hover,
-  .back-home-link:focus-visible {
-    color: #15803d;
-    transform: translateX(-2px);
-    text-decoration: underline;
-  }
-  body.dark-theme .back-home-link,
-  html.dark-theme .back-home-link {
-    color: #fb923c;
-  }
-  body.dark-theme .back-home-link:hover,
-  html.dark-theme .back-home-link:hover,
-  body.dark-theme .back-home-link:focus-visible,
-  html.dark-theme .back-home-link:focus-visible {
-    color: #4ade80;
-  }
-</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Utility Tools - CSC Digital Seva Portal</title>
+  <!-- Root style link -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-<div class="back-home-wrap">
-  <a href="../index.html" class="back-home-link">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M19 12H5"></path>
-      <path d="M12 19l-7-7 7-7"></path>
-    </svg>
-    <span>Back to Home Page</span>
-  </a>
-</div>
+  <!-- Dark Mode State Check Script -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-<section class="useful-links-section" id="csc-tools-section" aria-label="Online Utility Tools">
   <style>
+    body {
+      margin: 0;
+      padding: 16px 0 36px;
+      background: var(--bg-color, #f1f5f9);
+      color: var(--text-color, #1e293b);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    html.dark-theme body,
+    body.dark-theme {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .back-home-wrap {
+      max-width: 920px;
+      margin: 14px auto 6px;
+      padding: 0 12px;
+    }
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ea580c;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .back-home-link:hover,
+    .back-home-link:focus-visible {
+      color: #15803d;
+      transform: translateX(-2px);
+      text-decoration: underline;
+    }
+    body.dark-theme .back-home-link,
+    html.dark-theme .back-home-link {
+      color: #fb923c;
+    }
+    body.dark-theme .back-home-link:hover,
+    html.dark-theme .back-home-link:hover,
+    body.dark-theme .back-home-link:focus-visible,
+    html.dark-theme .back-home-link:focus-visible {
+      color: #4ade80;
+    }
+
     #csc-tools-section {
       max-width: 920px;
       margin: 12px auto 24px;
       padding: 0 12px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
     #csc-tools-section .useful-links-heading {
       color: #ea580c;
@@ -65,6 +85,7 @@
     }
     #csc-tools-section .sarkari-links-table {
       width: 100%;
+      min-width: 420px;
       border-collapse: collapse;
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -149,6 +170,7 @@
     html.dark-theme #csc-tool-modal .modal-box {
       background: #1e293b;
       color: #f8fafc;
+      border: 1px solid #334155;
     }
     #csc-tool-modal .modal-head {
       background: #15803d;
@@ -182,6 +204,18 @@
       border: 1px solid #cbd5e1;
       font-size: 0.95rem;
     }
+    body.dark-theme #csc-tool-modal .modal-body input,
+    html.dark-theme #csc-tool-modal .modal-body input,
+    body.dark-theme #csc-tool-modal .modal-body select,
+    html.dark-theme #csc-tool-modal .modal-body select {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+    body.dark-theme #csc-tool-modal .modal-body a,
+    html.dark-theme #csc-tool-modal .modal-body a {
+      color: #60a5fa !important;
+    }
     #csc-tool-modal .modal-body button.run-btn {
       background: #15803d;
       color: #ffffff;
@@ -189,101 +223,120 @@
       font-weight: 700;
       cursor: pointer;
     }
+    #csc-tool-modal .modal-body button.run-btn:hover {
+      background: #166534;
+    }
   </style>
+</head>
+<body>
 
-  <h3 class="useful-links-heading">
-    <i class="fa-solid fa-link"></i> Useful Online Tools
-  </h3>
-
-  <div class="table-responsive">
-    <table class="sarkari-links-table">
-      <thead>
-        <tr>
-                <thead>
-        <tr>
-          <th colspan="2">All Important CSC &amp; Document Tools</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>PDF to JPG</td>
-          <td><a href="tools/pdf-to-jpg.html" data-tool="pdf-to-jpg">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>JPG to PDF</td>
-          <td><a href="tools/jpg-to-pdf.html" data-tool="jpg-to-pdf">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>PDF Compressor</td>
-          <td><a href="tools/pdf-compressor.html" data-tool="pdf-compressor">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>PDF Merger</td>
-          <td><a href="tools/pdf-merger.html" data-tool="pdf-merger">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>PDF Splitter</td>
-          <td><a href="tools/pdf-splitter.html" data-tool="pdf-splitter">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>PDF to Word</td>
-          <td><a href="tools/pdf-to-word.html" data-tool="pdf-to-word">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>Passport Photo Maker</td>
-          <td><a href="tools/passport-photo.html" data-tool="passport-photo">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>Photo Resizer</td>
-          <td><a href="tools/photo-resizer.html" data-tool="photo-resizer">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>Photo Compressor</td>
-          <td><a href="tools/photo-compressor.html" data-tool="photo-compressor">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>Signature Maker</td>
-          <td><a href="tools/signature-maker.html" data-tool="signature-maker">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>Background Remover</td>
-          <td><a href="tools/bg-remover.html" data-tool="bg-remover">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>Age Calculator</td>
-          <td><a href="tools/age-calculator.html" data-tool="age-calculator">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>OCR Text Extractor</td>
-          <td><a href="tools/ocr-extractor.html" data-tool="ocr-extractor">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>PDF Form Filler</td>
-          <td><a href="tools/pdf-filler.html" data-tool="pdf-filler">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>AI Form Assistant</td>
-          <td><a href="tools/ai-assistant.html" data-tool="ai-assistant">Click Here</a></td>
-        </tr>
-        <tr>
-          <td>Document Checklist Generator</td>
-          <td><a href="tools/checklist.html" data-tool="checklist">Click Here</a></td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="back-home-wrap">
+    <a href="../index.html" class="back-home-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"></path>
+        <path d="M12 19l-7-7 7-7"></path>
+      </svg>
+      <span data-key="back_to_home">Back to Home Page</span>
+    </a>
   </div>
 
+  <section class="useful-links-section" id="csc-tools-section" aria-label="Online Utility Tools">
+    <h3 class="useful-links-heading">
+      <i class="fa-solid fa-link"></i> Useful Online Tools
+    </h3>
 
-  <!-- Modal for instant tool preview / Age Calculator / Checklist -->
-  <div id="csc-tool-modal" role="dialog" aria-modal="true" aria-labelledby="cscModalTitle">
-    <div class="modal-box">
-      <div class="modal-head">
-        <span id="cscModalTitle">Tool</span>
-        <button type="button" class="modal-close" id="cscModalClose">Close</button>
-      </div>
-      <div class="modal-body" id="cscModalBody"></div>
+    <div class="table-responsive">
+      <table class="sarkari-links-table">
+        <thead>
+          <tr>
+            <th colspan="2">All Important CSC &amp; Document Tools</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PDF to JPG</td>
+            <td><a href="tools/pdf-to-jpg.html" data-tool="pdf-to-jpg">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>JPG to PDF</td>
+            <td><a href="tools/jpg-to-pdf.html" data-tool="jpg-to-pdf">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>PDF Compressor</td>
+            <td><a href="tools/pdf-compressor.html" data-tool="pdf-compressor">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>PDF Merger</td>
+            <td><a href="tools/pdf-merger.html" data-tool="pdf-merger">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>PDF Splitter</td>
+            <td><a href="tools/pdf-splitter.html" data-tool="pdf-splitter">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>PDF to Word</td>
+            <td><a href="tools/pdf-to-word.html" data-tool="pdf-to-word">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>Passport Photo Maker</td>
+            <td><a href="tools/passport-photo.html" data-tool="passport-photo">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>Photo Resizer</td>
+            <td><a href="tools/photo-resizer.html" data-tool="photo-resizer">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>Photo Compressor</td>
+            <td><a href="tools/photo-compressor.html" data-tool="photo-compressor">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>Signature Maker</td>
+            <td><a href="tools/signature-maker.html" data-tool="signature-maker">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>Background Remover</td>
+            <td><a href="tools/bg-remover.html" data-tool="bg-remover">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>Age Calculator</td>
+            <td><a href="tools/age-calculator.html" data-tool="age-calculator">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>OCR Text Extractor</td>
+            <td><a href="tools/ocr-extractor.html" data-tool="ocr-extractor">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>PDF Form Filler</td>
+            <td><a href="tools/pdf-filler.html" data-tool="pdf-filler">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>AI Form Assistant</td>
+            <td><a href="tools/ai-assistant.html" data-tool="ai-assistant">Click Here</a></td>
+          </tr>
+          <tr>
+            <td>Document Checklist Generator</td>
+            <td><a href="tools/checklist.html" data-tool="checklist">Click Here</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-  </div>
+
+    <!-- Modal for instant tool preview / Age Calculator / Checklist -->
+    <div id="csc-tool-modal" role="dialog" aria-modal="true" aria-labelledby="cscModalTitle">
+      <div class="modal-box">
+        <div class="modal-head">
+          <span id="cscModalTitle">Tool</span>
+          <button type="button" class="modal-close" id="cscModalClose">Close</button>
+        </div>
+        <div class="modal-body" id="cscModalBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="text-align: center; padding: 15px; margin-top: 20px;">
+    <p data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+  </footer>
 
   <script>
     (function () {
@@ -302,6 +355,9 @@
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
       });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
 
       function openTool(tool, label, href) {
         if (href && href.startsWith('#')) {
@@ -315,7 +371,7 @@
         if (tool === 'age-calculator') {
           titleEl.textContent = 'Age Calculator';
           bodyEl.innerHTML = `
-            <label>Date of Birth: <input type="date" id="mDob" style="width:100%"></label>
+            <label>Date of Birth: <input type="date" id="mDob" style="width:100%;margin-top:6px;"></label>
             <button type="button" class="run-btn" id="mCalcAge">Calculate Age</button>
             <div id="mAgeOut" style="font-weight:700;"></div>
           `;
@@ -343,7 +399,7 @@
               <option value="pan">PAN Card</option>
               <option value="domicile">Domicile / Caste / Income</option>
             </select>
-            <ul id="mList" style="margin:0;padding-left:18px;"></ul>
+            <ul id="mList" style="margin:0;padding-left:18px;line-height:1.7;"></ul>
           `;
           const docs = {
             aadhaar: ['Proof of Identity', 'Proof of Address', 'Registered Mobile Number'],
@@ -391,4 +447,8 @@
       });
     })();
   </script>
-</section>
+
+  <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+  <script src="../JS/translations.js"></script>
+</body>
+</html>

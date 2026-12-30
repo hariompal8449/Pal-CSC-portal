@@ -3,34 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PM-KISAN Yojana - CSC Digital Portal</title>
+    <title data-key="pmkisan_page_title">PM-KISAN Yojana - CSC Digital Portal</title>
     <!-- Root style link -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Dark Mode State Check Script -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <style>
         .service-detail-container {
             max-width: 900px;
             margin: 30px auto;
             padding: 20px;
-            background: var(--card-bg);
+            background: var(--card-bg, #ffffff);
+            color: var(--text-color, #1e293b);
             border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
         .back-btn {
             display: inline-block;
             margin-bottom: 20px;
-            color: var(--primary-color);
+            color: var(--primary-color, #2563eb);
             text-decoration: none;
             font-weight: bold;
+            font-size: 16px;
+        }
+        .divider {
+            margin: 15px 0;
+            border: 0;
+            border-top: 1px solid var(--border-color, #cbd5e1);
         }
         .section-box {
             margin-bottom: 25px;
             padding-bottom: 15px;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid var(--border-color, #e2e8f0);
         }
         .section-box h3 {
-            color: var(--primary-color);
+            color: var(--primary-color, #1e293b);
             margin-bottom: 10px;
+            font-size: 18px;
         }
         .info-grid {
             display: grid;
@@ -41,22 +61,29 @@
             border-radius: 8px;
         }
 
+        /* Responsive Table Wrapper for Mobile */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
         /* Useful Links Table Style (Sarkari Result Style) */
         .links-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
             font-size: 15px;
+            min-width: 450px;
         }
         .links-table th {
             background-color: #16a34a;
-            color: white;
+            color: #ffffff;
             padding: 12px;
             text-align: center;
             font-size: 18px;
         }
         .links-table td {
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--border-color, #cbd5e1);
             padding: 12px;
             text-align: center;
         }
@@ -74,109 +101,124 @@
             text-decoration: underline;
             color: #1d4ed8;
         }
+        .faq-item {
+            margin-bottom: 15px;
+        }
+        .faq-item p {
+            margin-top: 5px;
+            color: var(--text-muted, #475569);
+        }
     </style>
 </head>
 <body>
 
     <!-- Service Detail Content -->
     <div class="service-detail-container">
-        <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home Page</a>
+        <a href="../index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> <span data-key="back_to_home">Back to Home Page</span>
+        </a>
 
-        <h1><i class="fa-solid fa-wheat-awn"></i> PM-KISAN Scheme</h1>
-        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ccc;">
+        <h1>
+            <i class="fa-solid fa-wheat-awn"></i> <span data-key="pmkisan_main_heading">PM-KISAN Scheme</span>
+        </h1>
+        <hr class="divider">
 
         <!-- 📌 Service Introduction -->
         <div class="section-box">
-            <h3>📌 Service Introduction</h3>
-            <p>Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a flagship scheme of the Government of India under which financial assistance of ₹6,000 per year is provided to eligible farmer families. This amount is directly transferred into the bank accounts of farmers (DBT) in three equal installments of ₹2,000. From here, check new farmer registration, OTP/Face e-KYC, and installment status (Beneficiary Status).</p>
+            <h3 data-key="intro_heading">📌 Service Introduction</h3>
+            <p data-key="pmkisan_intro_desc">Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a flagship scheme of the Government of India under which financial assistance of ₹6,000 per year is provided to eligible farmer families. This amount is directly transferred into the bank accounts of farmers (DBT) in three equal installments of ₹2,000. From here, check new farmer registration, OTP/Face e-KYC, and installment status (Beneficiary Status).</p>
         </div>
 
         <!-- 📋 Required Documents -->
         <div class="section-box">
-            <h3>📋 Required Documents</h3>
+            <h3 data-key="docs_heading">📋 Required Documents</h3>
             <ul>
-                <li><strong>Applicant's Identity Proof:</strong> [Aadhaar Redacted].</li>
-                <li><strong>Land Documents:</strong> Khatauni / Jamabandi (For Land Seeding).</li>
-                <li><strong>Bank Account Details:</strong> Bank Passbook (Mandatory link with [Aadhaar Redacted]).</li>
-                <li><strong>Others:</strong> Active Mobile Number (For OTP Verification).</li>
+                <li><strong data-key="pmkisan_doc_1_title">Applicant's Identity Proof:</strong> <span data-key="pmkisan_doc_1_desc">Aadhaar Card.</span></li>
+                <li><strong data-key="pmkisan_doc_2_title">Land Documents:</strong> <span data-key="pmkisan_doc_2_desc">Khatauni / Jamabandi (For Land Seeding).</span></li>
+                <li><strong data-key="pmkisan_doc_3_title">Bank Account Details:</strong> <span data-key="pmkisan_doc_3_desc">Bank Passbook (Mandatory link with Aadhaar).</span></li>
+                <li><strong data-key="pmkisan_doc_4_title">Others:</strong> <span data-key="pmkisan_doc_4_desc">Active Mobile Number (For OTP Verification).</span></li>
             </ul>
         </div>
 
         <!-- ⏱️ Benefits & Assistance Amount -->
         <div class="section-box">
-            <h3>⏱️ Benefits & Assistance Amount</h3>
+            <h3 data-key="pmkisan_benefits_heading">⏱️ Benefits &amp; Assistance Amount</h3>
             <div class="info-grid">
                 <div>
-                    <strong>💰 Annual Financial Assistance:</strong>
-                    <p>₹6,000 per year (₹2,000 x 3 installments)</p>
+                    <strong data-key="pmkisan_benefit_title">💰 Annual Financial Assistance:</strong>
+                    <p data-key="pmkisan_benefit_desc">₹6,000 per year (₹2,000 x 3 installments)</p>
                 </div>
                 <div>
-                    <strong>💰 Portal/CSC Fee:</strong>
-                    <p>Online Application / e-KYC: ₹15 - ₹50</p>
+                    <strong data-key="gov_fee_title">💰 Portal/CSC Fee:</strong>
+                    <p data-key="pmkisan_fee_desc">Online Application / e-KYC: ₹15 - ₹50</p>
                 </div>
             </div>
         </div>
 
         <!-- 🔗 Useful Important Links Section -->
         <div class="section-box">
-            <h3>🔗 Useful Important Links</h3>
-            <table class="links-table">
-                <thead>
-                    <tr>
-                        <th colspan="2">Some Useful Important Links</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>New Farmer Registration</td>
-                        <td><a href="https://pmkisan.gov.in/RegistrationFormupdated.aspx" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>OTP Based e-KYC</td>
-                        <td><a href="https://pmkisan.gov.in" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Check Beneficiary Status</td>
-                        <td><a href="https://pmkisan.gov.in/BeneficiaryStatus_New.aspx" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Check Beneficiary List</td>
-                        <td><a href="https://pmkisan.gov.in/Rpt_BeneficiaryStatus_pub.aspx" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Name / [Aadhaar Redacted] Correction in PM-KISAN</td>
-                        <td><a href="https://pmkisan.gov.in/Rpt_BeneficiaryStatus_pub.aspx beneficiary list" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Join WhatsApp Channel (Latest Updates)</td>
-                        <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Official PM-KISAN Portal</td>
-                        <td><a href="https://pmkisan.gov.in" target="_blank">pmkisan.gov.in</a></td>
-                    </tr>
-                </tbody>
-            </table>
+            <h3 data-key="useful_links_heading">🔗 Useful Important Links</h3>
+            <div class="table-responsive">
+                <table class="links-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2" data-key="links_table_header">Some Useful Important Links</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-key="pmkisan_link_1">New Farmer Registration</td>
+                            <td><a href="https://pmkisan.gov.in/RegistrationFormupdated.aspx" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="pmkisan_link_2">OTP Based e-KYC</td>
+                            <td><a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="pmkisan_link_3">Check Beneficiary Status</td>
+                            <td><a href="https://pmkisan.gov.in/BeneficiaryStatus_New.aspx" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="pmkisan_link_4">Check Beneficiary List</td>
+                            <td><a href="https://pmkisan.gov.in/Rpt_BeneficiaryStatus_pub.aspx" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="pmkisan_link_5">Name / Aadhaar Correction in PM-KISAN</td>
+                            <td><a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="pmkisan_link_whatsapp">Join WhatsApp Channel (Latest Updates)</td>
+                            <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="pmkisan_link_6">Official PM-KISAN Portal</td>
+                            <td><a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer">pmkisan.gov.in</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <!-- ❓ FAQ -->
         <div class="section-box" style="border-bottom: none;">
-            <h3>❓ Frequently Asked Questions (FAQ)</h3>
+            <h3 data-key="faq_heading">❓ Frequently Asked Questions (FAQ)</h3>
             <div class="faq-item">
-                <strong>Q1. What is required to receive the next installment?</strong>
-                <p>Ans: To receive installments, it is mandatory to complete e-KYC, have Land Seeding status as 'YES', and have the bank account seeded with [Aadhaar Redacted].</p>
+                <strong data-key="pmkisan_faq_q1">Q1. What is required to receive the next installment?</strong>
+                <p data-key="pmkisan_faq_a1">Ans: To receive installments, it is mandatory to complete e-KYC, have Land Seeding status as 'YES', and have the bank account seeded with Aadhaar.</p>
             </div>
             <div class="faq-item">
-                <strong>Q2. How can I do PM-KISAN e-KYC?</strong>
-                <p>Ans: You can do free self e-KYC on the portal using [Aadhaar Redacted] OTP or visit the nearest CSC center for biometric/face authentication.</p>
+                <strong data-key="pmkisan_faq_q2">Q2. How can I do PM-KISAN e-KYC?</strong>
+                <p data-key="pmkisan_faq_a2">Ans: You can do free self e-KYC on the portal using Aadhaar OTP or visit the nearest CSC center for biometric/face authentication.</p>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
     <footer style="text-align: center; padding: 15px; margin-top: 30px;">
-        <p>&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+        <p data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
     </footer>
 
+    <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+    <script src="../JS/translations.js"></script>
 </body>
 </html>

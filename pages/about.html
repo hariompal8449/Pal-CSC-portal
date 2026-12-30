@@ -5,7 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - CSC Digital Seva Portal</title>
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Dark Mode State Check Script -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <style>
         body {
             background: linear-gradient(135deg, #1e3a8a, #3b82f6, #06b6d4);
@@ -13,7 +25,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 40px 20px;
-            color: #333;
+            color: #333333;
         }
         .container {
             max-width: 900px;
@@ -30,7 +42,7 @@
         }
         .header-banner {
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white;
+            color: #ffffff;
             padding: 40px 30px;
             text-align: center;
         }
@@ -86,8 +98,8 @@
             border-left: 4px solid #2563eb;
             padding: 20px;
             border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-            transition: transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease, background 0.3s ease;
         }
         .feature-box:hover {
             transform: translateY(-5px);
@@ -112,7 +124,7 @@
             align-items: center;
             gap: 10px;
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white;
+            color: #ffffff;
             padding: 14px 28px;
             text-decoration: none;
             border-radius: 30px;
@@ -125,6 +137,76 @@
             background: linear-gradient(135deg, #1d4ed8, #1e40af);
             box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
             transform: scale(1.05);
+            color: #ffffff;
+        }
+
+        /* Dark Mode Support */
+        html.dark-theme body,
+        body.dark-theme {
+            background: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark-theme .container,
+        body.dark-theme .container {
+            background: #1e293b;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+        }
+        html.dark-theme .header-banner,
+        body.dark-theme .header-banner {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        }
+        html.dark-theme .section-title,
+        body.dark-theme .section-title {
+            color: #38bdf8;
+            border-bottom-color: #334155;
+        }
+        html.dark-theme .section-title i,
+        body.dark-theme .section-title i {
+            color: #60a5fa;
+        }
+        html.dark-theme .content-body p,
+        body.dark-theme .content-body p {
+            color: #cbd5e1;
+        }
+        html.dark-theme .content-body strong,
+        body.dark-theme .content-body strong {
+            color: #f8fafc;
+        }
+        html.dark-theme .feature-box,
+        body.dark-theme .feature-box {
+            background: #0f172a;
+            border-left-color: #38bdf8;
+            border: 1px solid #334155;
+            border-left: 4px solid #38bdf8;
+        }
+        html.dark-theme .feature-box:hover,
+        body.dark-theme .feature-box:hover {
+            background: #162032;
+        }
+        html.dark-theme .feature-box h4,
+        body.dark-theme .feature-box h4 {
+            color: #f8fafc;
+        }
+        html.dark-theme .feature-box p,
+        body.dark-theme .feature-box p {
+            color: #94a3b8;
+        }
+
+        /* Mobile Responsive Padding */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+            .header-banner {
+                padding: 30px 20px;
+            }
+            .header-banner h1 {
+                font-size: 26px;
+            }
+            .content-body {
+                padding: 22px 18px;
+            }
         }
     </style>
 </head>
@@ -134,7 +216,7 @@
         <div class="header-banner">
             <i class="fa-solid fa-circle-info"></i>
             <h1>About Our Portal</h1>
-            <p>Digital Empowerment & Government Services at Your Fingertips</p>
+            <p>Digital Empowerment &amp; Government Services at Your Fingertips</p>
         </div>
 
         <div class="content-body">
@@ -151,7 +233,7 @@
             
             <div class="features-grid">
                 <div class="feature-box">
-                    <h4><i class="fa-solid fa-bolt" style="color: #f59e0b;"></i> Fast & Easy</h4>
+                    <h4><i class="fa-solid fa-bolt" style="color: #f59e0b;"></i> Fast &amp; Easy</h4>
                     <p>Instant and seamless access to government services and application links.</p>
                 </div>
                 <div class="feature-box">
@@ -163,7 +245,7 @@
                     <p>Full support for Hindi, English, Gujarati, and Marathi languages.</p>
                 </div>
                 <div class="feature-box">
-                    <h4><i class="fa-solid fa-headset" style="color: #ef4444;"></i> Support & Updates</h4>
+                    <h4><i class="fa-solid fa-headset" style="color: #ef4444;"></i> Support &amp; Updates</h4>
                     <p>Regular updates and alerts via WhatsApp and YouTube channels.</p>
                 </div>
             </div>

@@ -3,59 +3,211 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photo Resizer | H.P. CSC Portal</title>
+  <title data-key="photo_resizer_page_title">Photo Resizer | H.P. CSC Portal</title>
   <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Dark Mode State Check Script -->
   <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', () => {
-          document.body.classList.add('dark-theme');
-        });
-      }
-    } catch (e) {}
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('dark-theme');
+          });
+        }
+      } catch (e) {}
+    })();
   </script>
+
   <style>
-    .tool-wrap { max-width: 900px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
-    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
-    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .controls label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; }
-    .controls input, .controls select {
-      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-color, #f1f5f9);
+      color: var(--text-color, #0f172a);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
-    body.dark-theme .controls input, html.dark-theme .controls input,
-    body.dark-theme .controls select, html.dark-theme .controls select {
-      background: #0f172a; border-color: #475569; color: #f8fafc;
+    html.dark-theme body,
+    body.dark-theme {
+      background: #0f172a;
+      color: #f8fafc;
     }
-    .check-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 8px 0 14px; font-weight: 600; font-size: 0.92rem; }
-    .preview-box { border: 2px dashed #15803d; border-radius: 8px; padding: 14px; text-align: center; background: #f8fafc; overflow: auto; }
-    body.dark-theme .preview-box, html.dark-theme .preview-box { background: #0f172a; border-color: #22c55e; }
-    canvas#resizeCanvas { max-width: 100%; height: auto; border-radius: 4px; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+    .tool-wrap {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    body.dark-theme .tool-card,
+    html.dark-theme .tool-card {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    .tool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tool-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #15803d;
+    }
+    body.dark-theme .tool-title,
+    html.dark-theme .tool-title {
+      color: #4ade80;
+    }
+    .back-link {
+      background: #15803d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-link:hover {
+      background: #166534;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .controls input,
+    .controls select {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    body.dark-theme .controls input,
+    html.dark-theme .controls input,
+    body.dark-theme .controls select,
+    html.dark-theme .controls select {
+      background: #0f172a;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 8px 0 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .preview-box {
+      border: 2px dashed #15803d;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      overflow: auto;
+    }
+    body.dark-theme .preview-box,
+    html.dark-theme .preview-box {
+      background: #0f172a;
+      border-color: #22c55e;
+    }
+    canvas#resizeCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn-primary {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #166534;
+    }
+    .btn-secondary {
+      background: #475569;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: #334155;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #ea580c;
+      min-height: 20px;
+    }
+    body.dark-theme .status-msg,
+    html.dark-theme .status-msg {
+      color: #fb923c;
+    }
+    .site-footer {
+      text-align: center;
+      padding: 16px;
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--text-muted, #475569);
+    }
+    body.dark-theme .site-footer,
+    html.dark-theme .site-footer {
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
   <div class="tool-wrap">
     <div class="tool-head">
-      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">Photo Resizer</h1>
-      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+      <h1 class="tool-title" data-key="photo_resizer_heading">Photo Resizer</h1>
+      <a href="../tools.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> <span data-key="all_tools_btn">All Tools</span>
+      </a>
     </div>
 
     <div class="tool-card">
       <div class="controls">
         <label>
-          Select Image (JPG / PNG / WEBP)
+          <span data-key="pr_select_label">Select Image (JPG / PNG / WEBP)</span>
           <input type="file" id="imgInput" accept="image/jpeg,image/jpg,image/png,image/webp" />
         </label>
         <label>
-          Quick Preset
+          <span data-key="pr_preset_label">Quick Preset</span>
           <select id="presetSelect">
             <option value="custom" selected>Custom Dimensions</option>
             <option value="200x230">Passport (200 × 230 px)</option>
@@ -65,15 +217,15 @@
           </select>
         </label>
         <label>
-          Width (px)
+          <span data-key="pr_width_label">Width (px)</span>
           <input type="number" id="widthInput" min="16" max="4000" value="600" />
         </label>
         <label>
-          Height (px)
+          <span data-key="pr_height_label">Height (px)</span>
           <input type="number" id="heightInput" min="16" max="4000" value="400" />
         </label>
         <label>
-          Format
+          <span data-key="pr_format_label">Format</span>
           <select id="formatSelect">
             <option value="image/jpeg" selected>JPG</option>
             <option value="image/png">PNG</option>
@@ -84,10 +236,10 @@
 
       <div class="check-row">
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="lockRatio" checked /> Lock Aspect Ratio
+          <input type="checkbox" id="lockRatio" checked /> <span data-key="pr_lock_ratio">Lock Aspect Ratio</span>
         </label>
         <button type="button" class="btn-secondary" id="rotateBtn" style="padding:6px 12px;">
-          <i class="fa-solid fa-rotate-right"></i> Rotate 90°
+          <i class="fa-solid fa-rotate-right"></i> <span data-key="pr_rotate_btn">Rotate 90°</span>
         </button>
       </div>
 
@@ -97,14 +249,19 @@
 
       <div class="actions">
         <button type="button" class="btn-primary" id="downloadBtn">
-          <i class="fa-solid fa-download"></i> Download Resized Photo
+          <i class="fa-solid fa-download"></i> <span data-key="pr_download_btn">Download Resized Photo</span>
         </button>
-        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+        <button type="button" class="btn-secondary" id="clearBtn" data-key="clear_btn">Clear</button>
       </div>
 
       <div class="status-msg" id="statusMsg"></div>
     </div>
   </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p style="margin:0;" data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+  </footer>
 
   <script>
     const imgInput = document.getElementById('imgInput');
@@ -130,10 +287,11 @@
       canvas.width = w;
       canvas.height = h;
 
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
 
       if (!sourceImg) {
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, w, h);
         ctx.fillStyle = '#64748b';
         ctx.font = '600 16px sans-serif';
         ctx.textAlign = 'center';
@@ -141,7 +299,14 @@
         return;
       }
 
+      if (formatSelect.value === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      }
+
       ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.translate(w / 2, h / 2);
       ctx.rotate((rotation * Math.PI) / 180);
       const swap = rotation % 180 !== 0;
@@ -167,6 +332,9 @@
           drawResized();
           statusMsg.textContent = `Original: ${img.width} × ${img.height} px`;
         };
+        img.onerror = () => {
+          statusMsg.textContent = 'Image load nahi ho saki—valid JPG/PNG/WEBP file select karein.';
+        };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
@@ -180,6 +348,8 @@
       if (sourceImg) aspect = w / h;
       drawResized();
     });
+
+    formatSelect.addEventListener('change', drawResized);
 
     widthInput.addEventListener('input', () => {
       presetSelect.value = 'custom';
@@ -200,6 +370,7 @@
     });
 
     rotateBtn.addEventListener('click', () => {
+      if (!sourceImg) return;
       rotation = (rotation + 90) % 360;
       aspect = 1 / aspect;
       const oldW = widthInput.value;
@@ -226,11 +397,18 @@
       sourceImg = null;
       imgInput.value = '';
       rotation = 0;
+      aspect = 1.5;
+      widthInput.value = 600;
+      heightInput.value = 400;
+      presetSelect.value = 'custom';
       drawResized();
       statusMsg.textContent = '';
     });
 
     drawResized();
   </script>
+
+  <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+  <script src="../../JS/translations.js"></script>
 </body>
 </html>

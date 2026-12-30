@@ -8,18 +8,20 @@
 
   <!-- Main portal stylesheet and Font Awesome icons -->
   <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Sync dark theme from localStorage before first paint -->
   <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', () => {
-          document.body.classList.add('dark-theme');
-        });
-      }
-    } catch (e) {}
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('dark-theme');
+          });
+        }
+      } catch (e) {}
+    })();
   </script>
 
   <style>
@@ -45,7 +47,8 @@
       padding: 28px 30px 36px;
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
     }
-    body.dark-theme .detail-sheet {
+    body.dark-theme .detail-sheet,
+    html.dark-theme .detail-sheet {
       background: #1e293b;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     }
@@ -63,15 +66,45 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #ffffff;
-      color: #fb9b00;
+      background: #f8fafc;
+      color: #d97706;
+      border: 1px solid #e2e8f0;
       text-decoration: none;
-      padding: 7px 12px;
+      padding: 7px 14px;
       border-radius: 6px;
       font-weight: 700;
       font-size: 0.88rem;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .back-btn:hover { background: #ffffff; }
+    .back-btn:hover {
+      background: #e2e8f0;
+    }
+    .tools-btn {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .tools-btn:hover {
+      background: #cbd5e1;
+    }
+    body.dark-theme .back-btn,
+    html.dark-theme .back-btn {
+      background: #0f172a;
+      color: #fbbf24;
+      border-color: #334155;
+    }
+    body.dark-theme .back-btn:hover,
+    html.dark-theme .back-btn:hover {
+      background: #334155;
+    }
+    body.dark-theme .tools-btn,
+    html.dark-theme .tools-btn {
+      background: #334155;
+      color: #f8fafc;
+    }
+    body.dark-theme .tools-btn:hover,
+    html.dark-theme .tools-btn:hover {
+      background: #475569;
+    }
 
     /* Page title */
     .page-title {
@@ -84,9 +117,14 @@
       padding-bottom: 16px;
       border-bottom: 1px solid #e2e8f0;
     }
-    body.dark-theme .page-title { color: #f8fafc; border-color: #334155; }
+    body.dark-theme .page-title,
+    html.dark-theme .page-title {
+      color: #f8fafc;
+      border-color: #334155;
+    }
     .page-title i { color: #334155; }
-    body.dark-theme .page-title i { color: #cbd5e1; }
+    body.dark-theme .page-title i,
+    html.dark-theme .page-title i { color: #cbd5e1; }
 
     /* Section blocks */
     .section-block {
@@ -94,7 +132,8 @@
       border-bottom: 1px solid #e2e8f0;
     }
     .section-block:last-child { border-bottom: none; padding-bottom: 0; }
-    body.dark-theme .section-block { border-color: #334155; }
+    body.dark-theme .section-block,
+    html.dark-theme .section-block { border-color: #334155; }
 
     .section-heading {
       font-size: 1.12rem;
@@ -111,7 +150,8 @@
       line-height: 1.65;
       color: #334155;
     }
-    body.dark-theme .intro-text { color: #cbd5e1; }
+    body.dark-theme .intro-text,
+    html.dark-theme .intro-text { color: #cbd5e1; }
 
     /* Required documents list */
     .doc-list {
@@ -122,7 +162,8 @@
       font-size: 0.97rem;
       color: #1e293b;
     }
-    body.dark-theme .doc-list { color: #e2e8f0; }
+    body.dark-theme .doc-list,
+    html.dark-theme .doc-list { color: #e2e8f0; }
 
     /* Time & Fees callout box */
     .meta-box {
@@ -133,7 +174,8 @@
       grid-template-columns: repeat(2, minmax(220px, 1fr));
       gap: 18px;
     }
-    body.dark-theme .meta-box { background: #0f172a; }
+    body.dark-theme .meta-box,
+    html.dark-theme .meta-box { background: #0f172a; }
     @media (max-width: 640px) {
       .meta-box { grid-template-columns: 1fr; }
       .detail-sheet { padding: 18px 16px 24px; }
@@ -147,9 +189,17 @@
       gap: 6px;
       margin-bottom: 4px;
     }
-    body.dark-theme .meta-label { color: #f8fafc; }
+    body.dark-theme .meta-label,
+    html.dark-theme .meta-label { color: #f8fafc; }
     .meta-value { font-size: 0.95rem; color: #334155; }
-    body.dark-theme .meta-value { color: #cbd5e1; }
+    body.dark-theme .meta-value,
+    html.dark-theme .meta-value { color: #cbd5e1; }
+
+    /* Responsive Table Wrapper */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
 
     /* Sarkari-style Useful Important Links table */
     .links-table {
@@ -157,8 +207,10 @@
       border-collapse: collapse;
       margin-top: 8px;
       border: 1px solid #cbd5e1;
+      min-width: 450px;
     }
-    body.dark-theme .links-table { border-color: #475569; }
+    body.dark-theme .links-table,
+    html.dark-theme .links-table { border-color: #475569; }
     .links-table th {
       background: #0d8a42;
       color: #ffffff;
@@ -173,13 +225,15 @@
       border: 1px solid #cbd5e1;
       font-size: 0.98rem;
     }
-    body.dark-theme .links-table td { border-color: #475569; }
+    body.dark-theme .links-table td,
+    html.dark-theme .links-table td { border-color: #475569; }
     .links-table td:first-child {
       color: #d97706;
       font-weight: 600;
       width: 62%;
     }
-    body.dark-theme .links-table td:first-child { color: #fbbf24; }
+    body.dark-theme .links-table td:first-child,
+    html.dark-theme .links-table td:first-child { color: #fbbf24; }
     .links-table td:last-child {
       text-align: center;
       width: 38%;
@@ -189,7 +243,8 @@
       font-weight: 700;
       text-decoration: none;
     }
-    body.dark-theme .links-table a { color: #60a5fa; }
+    body.dark-theme .links-table a,
+    html.dark-theme .links-table a { color: #60a5fa; }
     .links-table a:hover { text-decoration: underline; }
 
     /* FAQ cards with left accent bar */
@@ -205,7 +260,8 @@
       border-radius: 4px;
       padding: 14px 18px;
     }
-    body.dark-theme .faq-card { background: #0f172a; border-left-color: #60a5fa; }
+    body.dark-theme .faq-card,
+    html.dark-theme .faq-card { background: #0f172a; border-left-color: #60a5fa; }
     .faq-q {
       font-weight: 700;
       color: #ea580c;
@@ -217,15 +273,16 @@
       font-size: 0.95rem;
       line-height: 1.55;
     }
-    body.dark-theme .faq-a { color: #cbd5e1; }
+    body.dark-theme .faq-a,
+    html.dark-theme .faq-a { color: #cbd5e1; }
   </style>
 </head>
 <body>
   <main class="detail-sheet">
     <!-- Navigation bar -->
     <div class="top-bar">
-      <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to home page </a>
-      <a href="tools.html" class="back-btn" style="background:#e2e8f0;"><i class="fa-solid fa-screwdriver-wrench"></i> CSC Tools</a>
+      <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home Page</a>
+      <a href="tools.html" class="back-btn tools-btn"><i class="fa-solid fa-screwdriver-wrench"></i> CSC Tools</a>
     </div>
 
     <!-- Main service title -->
@@ -270,48 +327,49 @@
     <!-- Useful Important Links Table -->
     <section class="section-block">
       <h2 class="section-heading"><i class="fa-solid fa-link"></i> Useful Important Links</h2>
-      <table class="links-table">
-        <thead>
-          <tr>
-            <th colspan="2">Some Useful Important Links</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            
-            <td>Apply Online / Official Portal</td>
-            <td><a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx/" target="_blank" rel="noopener noreferrer">Click Here</a></td>
-          </tr>
-          <td>check status</td>
-            <td><a href="https://cmkamal.up.gov.in/Status.aspx/" target="_blank" rel="noopener noreferrer">Click Here</a></td>
-          </tr>
-          <tr>
-            <td>Check Bank Aadhaar Seeding (NPCI)</td>
-            <td><a href="https://base.npci.org.in/base/mapperStatus/" target="_blank" rel="noopener noreferrer">Click Here</a></td>
-          </tr>
-          <tr>
-            <td>Voter Roll Search (Part &amp; Serial No.)</td>
-            <td><a href="https://voters.eci.gov.in/download-eroll/" target="_blank" rel="noopener noreferrer">Click Here</a></td>
-          </tr>
-          <tr>
-            <td>Resize &amp; Compress Documents (CSC Tool)</td>
-            <td><a href="tools/photo-compressor.html">Click Here</a></td>
-          </tr>
-          <tr>
-            <td>Merge PDF Files (CSC Tool)</td>
-            <td><a href="tools/pdf-merger.html">Click Here</a></td>
-          </tr>
-
-          <td>Join WhatsApp Channel (Latest Updates)</td>
-            <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T">Click Here</a></td>
-          </tr>
-
-          <tr>
-            <td>Official Portal Domain</td>
-            <td><a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer">cmkamal.up.gov.in</a></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-responsive">
+        <table class="links-table">
+          <thead>
+            <tr>
+              <th colspan="2">Some Useful Important Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Apply Online / Official Portal</td>
+              <td><a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx" target="_blank" rel="noopener noreferrer">Click Here</a></td>
+            </tr>
+            <tr>
+              <td>Check Application Status</td>
+              <td><a href="https://cmkamal.up.gov.in/Status.aspx" target="_blank" rel="noopener noreferrer">Click Here</a></td>
+            </tr>
+            <tr>
+              <td>Check Bank Aadhaar Seeding (NPCI)</td>
+              <td><a href="https://base.npci.org.in/base/mapperStatus/" target="_blank" rel="noopener noreferrer">Click Here</a></td>
+            </tr>
+            <tr>
+              <td>Voter Roll Search (Part &amp; Serial No.)</td>
+              <td><a href="https://voters.eci.gov.in/download-eroll/" target="_blank" rel="noopener noreferrer">Click Here</a></td>
+            </tr>
+            <tr>
+              <td>Resize &amp; Compress Documents (CSC Tool)</td>
+              <td><a href="tools/photo-compressor.html">Click Here</a></td>
+            </tr>
+            <tr>
+              <td>Merge PDF Files (CSC Tool)</td>
+              <td><a href="tools/pdf-merger.html">Click Here</a></td>
+            </tr>
+            <tr>
+              <td>Join WhatsApp Channel (Latest Updates)</td>
+              <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer">Click Here</a></td>
+            </tr>
+            <tr>
+              <td>Official Portal Domain</td>
+              <td><a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer">cmkamal.up.gov.in</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Frequently Asked Questions -->
@@ -333,5 +391,10 @@
       </div>
     </section>
   </main>
+
+  <!-- Footer -->
+  <footer style="text-align: center; padding: 15px; margin-top: 30px;">
+    <p>&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+  </footer>
 </body>
 </html>

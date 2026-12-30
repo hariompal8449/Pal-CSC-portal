@@ -3,79 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photo Compressor | H.P. CSC Portal</title>
+  <title data-key="photo_comp_page_title">Photo Compressor | H.P. CSC Portal</title>
   <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Dark Mode State Check Script -->
   <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', () => {
-          document.body.classList.add('dark-theme');
-        });
-      }
-    } catch (e) {}
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('dark-theme');
+          });
+        }
+      } catch (e) {}
+    })();
   </script>
+
   <style>
-    .tool-wrap { max-width: 900px; margin: 24px auto; padding: 0 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    .tool-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; }
-    body.dark-theme .tool-card, html.dark-theme .tool-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
-    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .back-link { background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .controls label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; }
-    .controls input, .controls select {
-      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #0f172a;
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-color, #f1f5f9);
+      color: var(--text-color, #0f172a);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
-    body.dark-theme .controls input, html.dark-theme .controls input,
-    body.dark-theme .controls select, html.dark-theme .controls select {
-      background: #0f172a; border-color: #475569; color: #f8fafc;
+    html.dark-theme body,
+    body.dark-theme {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .tool-wrap {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    body.dark-theme .tool-card,
+    html.dark-theme .tool-card {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    .tool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tool-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #15803d;
+    }
+    body.dark-theme .tool-title,
+    html.dark-theme .tool-title {
+      color: #4ade80;
+    }
+    .back-link {
+      background: #15803d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-link:hover {
+      background: #166534;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .controls input,
+    .controls select {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    body.dark-theme .controls input,
+    html.dark-theme .controls input,
+    body.dark-theme .controls select,
+    html.dark-theme .controls select {
+      background: #0f172a;
+      border-color: #475569;
+      color: #f8fafc;
     }
     .stats-bar {
-      display: flex; gap: 14px; flex-wrap: wrap; padding: 12px; border-radius: 8px;
-      border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 600; margin-bottom: 14px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
-    body.dark-theme .stats-bar, html.dark-theme .stats-bar { background: #0f172a; border-color: #334155; }
-    .preview-box { border: 2px dashed #15803d; border-radius: 8px; padding: 14px; text-align: center; background: #f8fafc; }
-    body.dark-theme .preview-box, html.dark-theme .preview-box { background: #0f172a; border-color: #22c55e; }
-    .preview-box img { max-width: 100%; max-height: 360px; border-radius: 4px; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .btn-primary { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .btn-secondary { background: #475569; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .status-msg { margin-top: 10px; font-weight: 600; color: #ea580c; min-height: 20px; }
+    body.dark-theme .stats-bar,
+    html.dark-theme .stats-bar {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .preview-box {
+      border: 2px dashed #15803d;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    body.dark-theme .preview-box,
+    html.dark-theme .preview-box {
+      background: #0f172a;
+      border-color: #22c55e;
+    }
+    .preview-box img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 4px;
+    }
+    .empty-hint {
+      color: #64748b;
+      font-weight: 600;
+    }
+    body.dark-theme .empty-hint,
+    html.dark-theme .empty-hint {
+      color: #94a3b8;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn-primary {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #166534;
+    }
+    .btn-blue {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-blue:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+    .btn-secondary {
+      background: #475569;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #334155;
+    }
+    .btn-primary:disabled,
+    .btn-blue:disabled,
+    .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #ea580c;
+      min-height: 20px;
+    }
+    body.dark-theme .status-msg,
+    html.dark-theme .status-msg {
+      color: #fb923c;
+    }
+    .site-footer {
+      text-align: center;
+      padding: 16px;
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--text-muted, #475569);
+    }
+    body.dark-theme .site-footer,
+    html.dark-theme .site-footer {
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
   <div class="tool-wrap">
     <div class="tool-head">
-      <h1 style="margin:0; font-size:1.35rem; color:#15803d;">Photo Compressor</h1>
-      <a href="../tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All Tools</a>
+      <h1 class="tool-title" data-key="photo_comp_heading">Photo Compressor</h1>
+      <a href="../tools.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> <span data-key="all_tools_btn">All Tools</span>
+      </a>
     </div>
 
     <div class="tool-card">
       <div class="controls">
         <label>
-          Select Image (JPG / PNG / WEBP)
+          <span data-key="pc_select_label">Select Image (JPG / PNG / WEBP)</span>
           <input type="file" id="imgInput" accept="image/jpeg,image/jpg,image/png,image/webp" />
         </label>
         <label>
-          Output Format
+          <span data-key="pc_format_label">Output Format</span>
           <select id="formatSelect">
             <option value="image/jpeg" selected>JPG (Best for Forms)</option>
             <option value="image/webp">WEBP (Smallest)</option>
           </select>
         </label>
         <label>
-          Max Width (px)
+          <span data-key="pc_maxwidth_label">Max Width (px)</span>
           <input type="number" id="maxWidthInput" min="150" max="4000" value="1200" />
         </label>
         <label>
-          Quality: <span id="qualityLabel">75%</span>
+          <span><span data-key="pc_quality_label">Quality</span>: <span id="qualityLabel">75%</span></span>
           <input type="range" id="qualityRange" min="10" max="98" value="75" />
         </label>
         <label>
-          Target Size (KB, optional)
+          <span data-key="pc_target_label">Target Size (KB, optional)</span>
           <input type="number" id="targetKbInput" min="10" max="2000" placeholder="e.g. 50" />
         </label>
       </div>
@@ -88,22 +267,27 @@
 
       <div class="preview-box">
         <img id="compPreview" alt="Compressed photo preview" style="display:none;" />
-        <div id="emptyHint" style="color:#64748b;font-weight:600;">Upload photo to compress</div>
+        <div id="emptyHint" class="empty-hint" data-key="pc_empty_hint">Upload photo to compress</div>
       </div>
 
       <div class="actions">
         <button type="button" class="btn-blue" id="fitTargetBtn">
-          <i class="fa-solid fa-bullseye"></i> Auto-Fit Target KB
+          <i class="fa-solid fa-bullseye"></i> <span data-key="pc_autofit_btn">Auto-Fit Target KB</span>
         </button>
         <button type="button" class="btn-primary" id="downloadBtn">
-          <i class="fa-solid fa-download"></i> Download Compressed Photo
+          <i class="fa-solid fa-download"></i> <span data-key="pc_download_btn">Download Compressed Photo</span>
         </button>
-        <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
+        <button type="button" class="btn-secondary" id="clearBtn" data-key="clear_btn">Clear</button>
       </div>
 
       <div class="status-msg" id="statusMsg"></div>
     </div>
   </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p style="margin:0;" data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
+  </footer>
 
   <script>
     const imgInput = document.getElementById('imgInput');
@@ -117,6 +301,9 @@
     const savedPctEl = document.getElementById('savedPct');
     const compPreview = document.getElementById('compPreview');
     const emptyHint = document.getElementById('emptyHint');
+    const fitTargetBtn = document.getElementById('fitTargetBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const clearBtn = document.getElementById('clearBtn');
     const statusMsg = document.getElementById('statusMsg');
 
     let origFile = null;
@@ -185,6 +372,9 @@
           statusMsg.textContent = `Loaded ${file.name} (${img.width}×${img.height}).`;
           compressNow();
         };
+        img.onerror = () => {
+          statusMsg.textContent = 'Image load nahi ho saki—valid JPG/PNG/WEBP file select karein.';
+        };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
@@ -194,37 +384,49 @@
     formatSelect.addEventListener('change', () => compressNow());
     maxWidthInput.addEventListener('change', () => compressNow());
 
-    document.getElementById('fitTargetBtn').addEventListener('click', async () => {
+    fitTargetBtn.addEventListener('click', async () => {
       if (!origImg) {
         statusMsg.textContent = 'Pehle image select karein.';
         return;
       }
-      const targetBytes = (Number(targetKbInput.value) || 0) * 1024;
-      if (!targetBytes) {
-        statusMsg.textContent = 'Target KB likhein (jaise 50).';
+      const targetKb = Number(targetKbInput.value) || 0;
+      const targetBytes = targetKb * 1024;
+      if (!targetBytes || targetKb < 10) {
+        statusMsg.textContent = 'Valid Target KB likhein (kam se kam 10 KB, jaise 50).';
         return;
       }
 
-      const mime = formatSelect.value;
-      const maxW = Math.max(150, Math.min(4000, Number(maxWidthInput.value) || 1200));
+      fitTargetBtn.disabled = true;
+      statusMsg.textContent = `Target ${targetKb} KB ke liye optimize ho raha hai...`;
 
-      let low = 10, high = 95, bestQ = 10;
-      for (let i = 0; i < 7; i++) {
-        const mid = Math.round((low + high) / 2);
-        const blob = await renderCanvasBlob(mid / 100, maxW, mime);
-        if (blob && blob.size <= targetBytes) {
-          bestQ = mid;
-          low = mid + 1;
-        } else {
-          high = mid - 1;
+      try {
+        const mime = formatSelect.value;
+        const maxW = Math.max(150, Math.min(4000, Number(maxWidthInput.value) || 1200));
+
+        let low = 10, high = 95, bestQ = 10;
+        for (let i = 0; i < 7; i++) {
+          const mid = Math.round((low + high) / 2);
+          const blob = await renderCanvasBlob(mid / 100, maxW, mime);
+          if (blob && blob.size <= targetBytes) {
+            bestQ = mid;
+            low = mid + 1;
+          } else {
+            high = mid - 1;
+          }
         }
-      }
 
-      await compressNow(bestQ);
-      statusMsg.textContent = `Target ${Math.round(targetBytes / 1024)} KB ke kareeb quality ${bestQ}% set hui.`;
+        await compressNow(bestQ);
+        if (lastBlob && lastBlob.size > targetBytes) {
+          statusMsg.textContent = `Minimum quality (${bestQ}%) par ${fmtKB(lastBlob.size)} bana—aur chhota karne ke liye Max Width kam karein.`;
+        } else {
+          statusMsg.textContent = `Target ${targetKb} KB ke kareeb quality ${bestQ}% set hui.`;
+        }
+      } finally {
+        fitTargetBtn.disabled = false;
+      }
     });
 
-    document.getElementById('downloadBtn').addEventListener('click', () => {
+    downloadBtn.addEventListener('click', () => {
       if (!lastBlob || !lastUrl) {
         statusMsg.textContent = 'Pehle image upload karein.';
         return;
@@ -237,11 +439,13 @@
       statusMsg.textContent = `compressed-photo.${ext} download ho gayi.`;
     });
 
-    document.getElementById('clearBtn').addEventListener('click', () => {
+    clearBtn.addEventListener('click', () => {
       origFile = null;
       origImg = null;
       lastBlob = null;
       imgInput.value = '';
+      targetKbInput.value = '';
+      compPreview.src = '';
       compPreview.style.display = 'none';
       emptyHint.style.display = 'block';
       origSizeEl.textContent = 'Original: -';
@@ -254,5 +458,8 @@
       }
     });
   </script>
+
+  <!-- JS Translation Script (Folder ka exact naam check karein: JS ya js) -->
+  <script src="../../JS/translations.js"></script>
 </body>
 </html>

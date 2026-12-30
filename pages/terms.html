@@ -3,9 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms & Conditions - CSC Digital Seva Portal</title>
+    <title>Terms &amp; Conditions - CSC Digital Seva Portal</title>
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Dark Mode State Check Script -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <style>
         body {
             background: linear-gradient(135deg, #1e3a8a, #3b82f6, #06b6d4);
@@ -13,7 +25,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 40px 20px;
-            color: #333;
+            color: #333333;
         }
         .container {
             max-width: 900px;
@@ -30,7 +42,7 @@
         }
         .header-banner {
             background: linear-gradient(135deg, #4f46e5, #4338ca);
-            color: white;
+            color: #ffffff;
             padding: 40px 30px;
             text-align: center;
         }
@@ -67,6 +79,9 @@
             padding-bottom: 8px;
             margin-top: 25px;
         }
+        .section-title:first-child {
+            margin-top: 0;
+        }
         .section-title i {
             color: #4f46e5;
         }
@@ -87,15 +102,15 @@
             border-left: 4px solid #4f46e5;
             padding: 18px 20px;
             border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-            transition: transform 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s ease, background 0.2s ease;
         }
         .term-box:hover {
             transform: translateX(5px);
             background: #f1f5f9;
         }
         .term-box h4 {
-            margin: 0 0 5px;
+            margin: 0 0 6px;
             color: #1e293b;
             font-size: 17px;
             display: flex;
@@ -106,6 +121,7 @@
             margin: 0;
             font-size: 14px;
             color: #64748b;
+            line-height: 1.6;
         }
         .footer-action {
             text-align: center;
@@ -116,7 +132,7 @@
             align-items: center;
             gap: 10px;
             background: linear-gradient(135deg, #4f46e5, #4338ca);
-            color: white;
+            color: #ffffff;
             padding: 14px 28px;
             text-decoration: none;
             border-radius: 30px;
@@ -129,6 +145,76 @@
             background: linear-gradient(135deg, #4338ca, #3730a3);
             box-shadow: 0 6px 20px rgba(79, 70, 229, 0.6);
             transform: scale(1.05);
+            color: #ffffff;
+        }
+
+        /* Dark Mode Support */
+        html.dark-theme body,
+        body.dark-theme {
+            background: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark-theme .container,
+        body.dark-theme .container {
+            background: #1e293b;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+        }
+        html.dark-theme .header-banner,
+        body.dark-theme .header-banner {
+            background: linear-gradient(135deg, #312e81, #3730a3);
+        }
+        html.dark-theme .section-title,
+        body.dark-theme .section-title {
+            color: #38bdf8;
+            border-bottom-color: #334155;
+        }
+        html.dark-theme .section-title i,
+        body.dark-theme .section-title i {
+            color: #818cf8;
+        }
+        html.dark-theme .content-body p,
+        body.dark-theme .content-body p {
+            color: #cbd5e1;
+        }
+        html.dark-theme .term-box,
+        body.dark-theme .term-box {
+            background: #0f172a;
+            border-left-color: #818cf8;
+            border-top: 1px solid #334155;
+            border-right: 1px solid #334155;
+            border-bottom: 1px solid #334155;
+        }
+        html.dark-theme .term-box:hover,
+        body.dark-theme .term-box:hover {
+            background: #162032;
+        }
+        html.dark-theme .term-box h4,
+        body.dark-theme .term-box h4 {
+            color: #f8fafc;
+        }
+        html.dark-theme .term-box p,
+        body.dark-theme .term-box p {
+            color: #94a3b8;
+        }
+
+        /* Mobile Responsive Padding */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+            .header-banner {
+                padding: 30px 20px;
+            }
+            .header-banner h1 {
+                font-size: 26px;
+            }
+            .content-body {
+                padding: 22px 18px;
+            }
+            .section-title {
+                font-size: 19px;
+            }
         }
     </style>
 </head>
@@ -137,20 +223,20 @@
     <div class="container">
         <div class="header-banner">
             <i class="fa-solid fa-file-contract"></i>
-            <h1>Terms & Conditions</h1>
+            <h1>Terms &amp; Conditions</h1>
             <p>Please read these terms carefully before using our digital portal services</p>
         </div>
 
         <div class="content-body">
             <div class="section-title">
-                <i class="fa-solid fa-circle-exclamation"></i> Introduction & Usage Policy
+                <i class="fa-solid fa-circle-exclamation"></i> Introduction &amp; Usage Policy
             </div>
             <p>
                 All information, links, and digital assistance provided on the CSC Digital Seva Portal are strictly for the convenience of citizens. By using this website, you agree to comply with all our terms and conditions.
             </p>
 
             <div class="section-title">
-                <i class="fa-solid fa-list-check"></i> Key Guidelines & Rules
+                <i class="fa-solid fa-list-check"></i> Key Guidelines &amp; Rules
             </div>
 
             <div class="terms-grid">
@@ -167,7 +253,7 @@
                     <p>While we strive to keep information accurate, the portal will not be held responsible for technical errors, data changes, or modifications in government guidelines.</p>
                 </div>
                 <div class="term-box">
-                    <h4><i class="fa-solid fa-copyright" style="color: #8b5cf6;"></i> 4. Content & Intellectual Property</h4>
+                    <h4><i class="fa-solid fa-copyright" style="color: #8b5cf6;"></i> 4. Content &amp; Intellectual Property</h4>
                     <p>The design, layout, and content of this website are protected. These terms are subject to periodic review and updates as needed.</p>
                 </div>
             </div>
@@ -176,7 +262,7 @@
                 <i class="fa-solid fa-headset"></i> Need Help?
             </div>
             <p>
-                If you have any questions or concerns regarding our Terms & Conditions, you can reach out to us via our official support channels, WhatsApp, or YouTube.
+                If you have any questions or concerns regarding our Terms &amp; Conditions, you can reach out to us via our official support channels, WhatsApp, or YouTube.
             </p>
 
             <div class="footer-action">

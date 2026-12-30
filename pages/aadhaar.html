@@ -7,14 +7,25 @@
     <!-- Root style link -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <style>
         .service-detail-container {
             max-width: 900px;
             margin: 30px auto;
             padding: 20px;
             background: var(--card-bg, #ffffff);
+            color: var(--text-color, #1e293b);
             border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
         .back-btn {
             display: inline-block;
@@ -24,10 +35,15 @@
             font-weight: bold;
             font-size: 16px;
         }
+        .divider {
+            margin: 15px 0;
+            border: 0;
+            border-top: 1px solid var(--border-color, #cbd5e1);
+        }
         .section-box {
             margin-bottom: 25px;
             padding-bottom: 15px;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid var(--border-color, #e2e8f0);
         }
         .section-box h3 {
             color: var(--primary-color, #1e293b);
@@ -43,22 +59,29 @@
             border-radius: 8px;
         }
 
+        /* Responsive Table Wrapper for Mobile */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
         /* Useful Links Table Style (Sarkari Result Style) */
         .links-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
             font-size: 15px;
+            min-width: 450px;
         }
         .links-table th {
             background-color: #16a34a;
-            color: white;
+            color: #ffffff;
             padding: 12px;
             text-align: center;
             font-size: 18px;
         }
         .links-table td {
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--border-color, #cbd5e1);
             padding: 12px;
             text-align: center;
         }
@@ -81,7 +104,7 @@
         }
         .faq-item p {
             margin-top: 5px;
-            color: #475569;
+            color: var(--text-muted, #475569);
         }
     </style>
 </head>
@@ -89,10 +112,14 @@
 
     <!-- Service Detail Content -->
     <div class="service-detail-container">
-        <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> <span data-key="back_to_home">Back to Home Page</span></a>
+        <a href="../index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> <span data-key="back_to_home">Back to Home Page</span>
+        </a>
 
-        <h1><i class="fa-solid fa-id-card"></i> <span data-key="aadhaar_main_heading">Aadhaar Card Services</span></h1>
-        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ccc;">
+        <h1>
+            <i class="fa-solid fa-id-card"></i> <span data-key="aadhaar_main_heading">Aadhaar Card Services</span>
+        </h1>
+        <hr class="divider">
 
         <!-- 📌 Service Introduction -->
         <div class="section-box">
@@ -128,43 +155,45 @@
         <!-- 🔗 Useful Important Links Section -->
         <div class="section-box">
             <h3 data-key="useful_links_heading">🔗 Useful Important Links</h3>
-            <table class="links-table">
-                <thead>
-                    <tr>
-                        <th colspan="2" data-key="links_table_header">Some Useful Important Links</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td data-key="aadhaar_link_1">Book Aadhaar Appointment</td>
-                        <td><a href="https://bookappointment.uidai.gov.in/" target="_blank" data-key="click_here">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td data-key="aadhaar_link_2">Download e-Aadhaar</td>
-                        <td><a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" target="_blank" data-key="click_here">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td data-key="aadhaar_link_3">Check Update / Enrolment Status</td>
-                        <td><a href="https://myaadhaar.uidai.gov.in/CheckAadhaarStatus/en" target="_blank" data-key="click_here">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td data-key="aadhaar_link_4">Order Aadhaar PVC Card</td>
-                        <td><a href="https://myaadhaar.uidai.gov.in" target="_blank" data-key="click_here">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td data-key="aadhaar_link_5">Check Bank Aadhaar Seeding Status</td>
-                        <td><a href="https://tathya.uidai.gov.in/access/login?role=resident" target="_blank" data-key="click_here">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td>Join WhatsApp Channel (Latest Updates)</td>
-                        <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank">Click Here</a></td>
-                    </tr>
-                    <tr>
-                        <td data-key="aadhaar_link_6">Official UIDAI Portal</td>
-                        <td><a href="https://uidai.gov.in" target="_blank">uidai.gov.in</a></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table class="links-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2" data-key="links_table_header">Some Useful Important Links</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-key="aadhaar_link_1">Book Aadhaar Appointment</td>
+                            <td><a href="https://bookappointment.uidai.gov.in/" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="aadhaar_link_2">Download e-Aadhaar</td>
+                            <td><a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="aadhaar_link_3">Check Update / Enrolment Status</td>
+                            <td><a href="https://myaadhaar.uidai.gov.in/CheckAadhaarStatus/en" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="aadhaar_link_4">Order Aadhaar PVC Card</td>
+                            <td><a href="https://myaadhaar.uidai.gov.in" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="aadhaar_link_5">Check Bank Aadhaar Seeding Status</td>
+                            <td><a href="https://tathya.uidai.gov.in/access/login?role=resident" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="aadhaar_link_whatsapp">Join WhatsApp Channel (Latest Updates)</td>
+                            <td><a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer" data-key="click_here">Click Here</a></td>
+                        </tr>
+                        <tr>
+                            <td data-key="aadhaar_link_6">Official UIDAI Portal</td>
+                            <td><a href="https://uidai.gov.in" target="_blank" rel="noopener noreferrer">uidai.gov.in</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <!-- ❓ FAQ -->
@@ -186,5 +215,7 @@
         <p data-key="footer_rights">&copy; 2026 CSC Digital Seva Portal | All Rights Reserved</p>
     </footer>
 
+    <!-- Translation / Main JS Script -->
+    <script src="../js/script.js"></script>
 </body>
 </html>
