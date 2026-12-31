@@ -86,7 +86,7 @@
     }
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
@@ -106,6 +106,12 @@
       background: #ffffff;
       color: #0f172a;
       font-size: 0.92rem;
+    }
+    .controls input[type="color"] {
+      width: 100%;
+      height: 38px;
+      padding: 2px 4px;
+      cursor: pointer;
     }
     body.dark-theme .controls input,
     html.dark-theme .controls input,
@@ -158,17 +164,17 @@
       max-width: 100%;
       height: auto;
     }
+    /* Transparent text overlay on PDF */
     .stamp-tag {
       position: absolute;
-      transform: translate(-2px, -85%);
+      transform: translate(0, -85%);
       pointer-events: none;
-      background: rgba(254, 240, 138, 0.9);
-      color: #0f172a;
-      border: 1px dashed #d97706;
-      padding: 1px 5px;
-      border-radius: 3px;
+      background: transparent;
+      border: none;
+      padding: 0;
       font-weight: 700;
       white-space: nowrap;
+      line-height: 1;
     }
     .actions {
       display: flex;
@@ -262,6 +268,10 @@
           <span data-key="pf_fontsize_label">Font Size (pt)</span>
           <input type="number" id="fontSize" min="8" max="36" value="12" />
         </label>
+        <label>
+          <span data-key="pf_color_label">Text Color</span>
+          <input type="color" id="textColor" value="#0f172a" title="Choose text color" />
+        </label>
       </div>
 
       <div class="fields-box" id="acroFieldsBox" style="display:none;"></div>
@@ -302,6 +312,7 @@
     const pageSelect = document.getElementById('pageSelect');
     const stampText = document.getElementById('stampText');
     const fontSizeEl = document.getElementById('fontSize');
+    const textColorEl = document.getElementById('textColor');
     const acroFieldsBox = document.getElementById('acroFieldsBox');
     const saveAcroBtn = document.getElementById('saveAcroBtn');
     const exportStampedBtn = document.getElementById('exportStampedBtn');
@@ -317,7 +328,18 @@
     let currentPageNum = 1;
     let currentViewport = null;
     let acroInputs = [];
-    let stamps = []; // { page, xNorm, yNorm, text, size }
+    let stamps = []; // { page, xNorm, yNorm, text, size, color }
+
+    function hexToRgb01(hex) {
+      const clean = String(hex || '#0f172a').replace('#', '');
+      const full = clean.length === 3
+        ? clean.split('').map((c) => c + c).join('')
+        : clean.padEnd(6, '0');
+      const r = parseInt(full.slice(0, 2), 16) || 0;
+      const g = parseInt(full.slice(2, 4), 16) || 0;
+      const b = parseInt(full.slice(4, 6), 16) || 0;
+      return { r: r / 255, g: g / 255, b: b / 255 };
+    }
 
     function renderOverlayTags() {
       pageShell.querySelectorAll('.stamp-tag').forEach((el) => el.remove());
@@ -329,6 +351,7 @@
           tag.style.left = `${s.xNorm * 100}%`;
           tag.style.top = `${s.yNorm * 100}%`;
           tag.style.fontSize = `${s.size}px`;
+          tag.style.color = s.color || '#0f172a';
           tag.textContent = s.text;
           pageShell.appendChild(tag);
         });
@@ -440,8 +463,9 @@
       const xNorm = (e.clientX - rect.left) / rect.width;
       const yNorm = (e.clientY - rect.top) / rect.height;
       const size = Math.max(8, Math.min(36, Number(fontSizeEl.value) || 12));
+      const color = textColorEl.value || '#0f172a';
 
-      stamps.push({ page: currentPageNum, xNorm, yNorm, text, size });
+      stamps.push({ page: currentPageNum, xNorm, yNorm, text, size, color });
       renderOverlayTags();
       statusMsg.textContent = `Page ${currentPageNum} par text place ho gaya (${stamps.length} total).`;
     });
@@ -501,12 +525,13 @@
           const { width, height } = page.getSize();
           const x = s.xNorm * width;
           const y = height - s.yNorm * height;
+          const c = hexToRgb01(s.color);
           page.drawText(s.text, {
             x,
             y,
             size: s.size,
             font,
-            color: rgb(0.06, 0.09, 0.16)
+            color: rgb(c.r, c.g, c.b)
           });
         });
 

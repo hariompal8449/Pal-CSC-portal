@@ -228,6 +228,70 @@
     .dl-btn:hover {
       background: #1d4ed8;
     }
+    .preview-wrap {
+      margin-top: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      background: #f8fafc;
+      display: none;
+    }
+    body.dark-theme .preview-wrap,
+    html.dark-theme .preview-wrap {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #15803d;
+      flex-wrap: wrap;
+    }
+    body.dark-theme .preview-head,
+    html.dark-theme .preview-head {
+      color: #4ade80;
+    }
+    .preview-pages {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .preview-page-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+    }
+    body.dark-theme .preview-page-card,
+    html.dark-theme .preview-page-card {
+      background: #1e293b;
+      border-color: #475569;
+    }
+    .preview-page-card canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 4px;
+    }
+    .preview-page-label {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #475569;
+    }
+    body.dark-theme .preview-page-label,
+    html.dark-theme .preview-page-label {
+      color: #94a3b8;
+    }
     .hint {
       font-size: 0.85rem;
       opacity: 0.85;
@@ -328,6 +392,15 @@
           <i class="fa-solid fa-download"></i> <span data-key="pdf_download_btn">Download Compressed PDF</span>
         </a>
       </div>
+
+      <!-- Compressed PDF Live Preview -->
+      <div class="preview-wrap" id="previewWrap">
+        <div class="preview-head">
+          <span><i class="fa-solid fa-eye"></i> <span data-key="pdf_preview_heading">Compressed PDF Preview</span></span>
+          <span id="previewMeta" style="font-size:0.86rem; font-weight:600;"></span>
+        </div>
+        <div class="preview-pages" id="previewPages"></div>
+      </div>
     </div>
   </div>
 
@@ -359,6 +432,9 @@
     const summaryBox = document.getElementById('summaryBox');
     const summaryText = document.getElementById('summaryText');
     const downloadLink = document.getElementById('downloadLink');
+    const previewWrap = document.getElementById('previewWrap');
+    const previewPages = document.getElementById('previewPages');
+    const previewMeta = document.getElementById('previewMeta');
 
     let selectedFile = null;
     let lastBlobUrl = null;
@@ -386,6 +462,56 @@
       ctx.putImageData(img, 0, 0);
     }
 
+    function clearPreview() {
+      previewPages.innerHTML = '';
+      previewMeta.textContent = '';
+      previewWrap.style.display = 'none';
+    }
+
+    async function renderCompressedPreview(blob) {
+      clearPreview();
+      try {
+        const buf = await blob.arrayBuffer();
+        const previewPdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const maxPreviewPages = Math.min(previewPdf.numPages, 10);
+
+        previewMeta.textContent = previewPdf.numPages > 10
+          ? `Showing 10 of ${previewPdf.numPages} pages`
+          : `Total Pages: ${previewPdf.numPages}`;
+        previewWrap.style.display = 'block';
+
+        for (let p = 1; p <= maxPreviewPages; p++) {
+          const page = await previewPdf.getPage(p);
+          const viewport = page.getViewport({ scale: 1.1 });
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(viewport.width));
+          canvas.height = Math.max(1, Math.round(viewport.height));
+
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          await page.render({ canvasContext: ctx, viewport }).promise;
+
+          const card = document.createElement('div');
+          card.className = 'preview-page-card';
+          card.appendChild(canvas);
+
+          const label = document.createElement('div');
+          label.className = 'preview-page-label';
+          label.textContent = `Page ${p} of ${previewPdf.numPages}`;
+          card.appendChild(label);
+
+          previewPages.appendChild(card);
+        }
+
+        await previewPdf.destroy();
+      } catch (_) {
+        previewMeta.textContent = 'Preview load nahi ho paaya, par file download ke liye ready hai.';
+        previewWrap.style.display = 'block';
+      }
+    }
+
     compressMode.addEventListener('change', () => {
       const isTarget = compressMode.value === 'target';
       targetWrap.style.display = isTarget ? 'flex' : 'none';
@@ -395,6 +521,7 @@
     pdfInput.addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       summaryBox.style.display = 'none';
+      clearPreview();
       progressFill.style.width = '0%';
       statusMsg.textContent = '';
 
@@ -475,6 +602,7 @@
 
       compressBtn.disabled = true;
       summaryBox.style.display = 'none';
+      clearPreview();
       progressFill.style.width = '8%';
       statusMsg.textContent = 'PDF analyze ho rahi hai...';
 
@@ -562,8 +690,11 @@
         }
 
         summaryBox.style.display = 'flex';
+        statusMsg.textContent = 'Preview generate ho raha hai...';
+        await renderCompressedPreview(finalBlob);
+
         progressFill.style.width = '100%';
-        statusMsg.textContent = 'Done!';
+        statusMsg.textContent = 'Done! Neeche preview check karke download kar sakte hain.';
       } catch (err) {
         statusMsg.textContent = 'Compress fail hua—shayad PDF password-protected ya corrupted hai.';
       } finally {
@@ -578,6 +709,7 @@
       targetKbEl.value = '';
       origInfo.textContent = '';
       summaryBox.style.display = 'none';
+      clearPreview();
       progressFill.style.width = '0%';
       statusMsg.textContent = '';
       if (lastBlobUrl) {

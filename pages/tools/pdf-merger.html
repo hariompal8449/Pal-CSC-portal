@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../../css/style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <!-- Dark Mode State Check Script -->
   <script>
@@ -226,6 +227,99 @@
     html.dark-theme .status-msg {
       color: #fb923c;
     }
+    .summary-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      display: none;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    body.dark-theme .summary-box,
+    html.dark-theme .summary-box {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .dl-btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .dl-btn:hover {
+      background: #1d4ed8;
+    }
+    .preview-wrap {
+      margin-top: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      background: #f8fafc;
+      display: none;
+    }
+    body.dark-theme .preview-wrap,
+    html.dark-theme .preview-wrap {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #15803d;
+      flex-wrap: wrap;
+    }
+    body.dark-theme .preview-head,
+    html.dark-theme .preview-head {
+      color: #4ade80;
+    }
+    .preview-pages {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .preview-page-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+    }
+    body.dark-theme .preview-page-card,
+    html.dark-theme .preview-page-card {
+      background: #1e293b;
+      border-color: #475569;
+    }
+    .preview-page-card canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 4px;
+    }
+    .preview-page-label {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #475569;
+    }
+    body.dark-theme .preview-page-label,
+    html.dark-theme .preview-page-label {
+      color: #94a3b8;
+    }
     .site-footer {
       text-align: center;
       padding: 16px;
@@ -261,12 +355,29 @@
       <div class="controls-row">
         <input type="text" id="outName" value="merged-documents" placeholder="Output file name" />
         <button type="button" class="btn-primary" id="mergeBtn">
-          <i class="fa-solid fa-object-group"></i> <span data-key="pm_merge_btn">Merge &amp; Download PDF</span>
+          <i class="fa-solid fa-object-group"></i> <span data-key="pm_merge_btn">Merge &amp; Preview PDF</span>
         </button>
         <button type="button" class="btn-secondary" id="clearBtn" data-key="clear_all_btn">Clear All</button>
       </div>
 
       <div class="status-msg" id="statusMsg"></div>
+
+      <!-- Summary & Download Box -->
+      <div class="summary-box" id="summaryBox">
+        <div id="summaryText" style="font-weight:600;"></div>
+        <a id="downloadLink" class="dl-btn" href="#" download="merged-documents.pdf">
+          <i class="fa-solid fa-download"></i> <span data-key="pm_download_btn">Download Merged PDF</span>
+        </a>
+      </div>
+
+      <!-- Merged PDF Live Preview -->
+      <div class="preview-wrap" id="previewWrap">
+        <div class="preview-head">
+          <span><i class="fa-solid fa-eye"></i> <span data-key="pm_preview_heading">Merged PDF Preview</span></span>
+          <span id="previewMeta" style="font-size:0.86rem; font-weight:600;"></span>
+        </div>
+        <div class="preview-pages" id="previewPages"></div>
+      </div>
     </div>
   </div>
 
@@ -276,17 +387,93 @@
   </footer>
 
   <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
     const pdfInput = document.getElementById('pdfInput');
     const fileListEl = document.getElementById('fileList');
     const outNameEl = document.getElementById('outName');
     const mergeBtn = document.getElementById('mergeBtn');
     const clearBtn = document.getElementById('clearBtn');
     const statusMsg = document.getElementById('statusMsg');
+    const summaryBox = document.getElementById('summaryBox');
+    const summaryText = document.getElementById('summaryText');
+    const downloadLink = document.getElementById('downloadLink');
+    const previewWrap = document.getElementById('previewWrap');
+    const previewPages = document.getElementById('previewPages');
+    const previewMeta = document.getElementById('previewMeta');
 
     let items = []; // { id, file, pages }
+    let lastBlobUrl = null;
 
-    function formatKB(bytes) {
-      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    function formatSize(bytes) {
+      if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function clearPreviewAndOutput() {
+      summaryBox.style.display = 'none';
+      previewWrap.style.display = 'none';
+      previewPages.innerHTML = '';
+      previewMeta.textContent = '';
+      if (lastBlobUrl) {
+        URL.revokeObjectURL(lastBlobUrl);
+        lastBlobUrl = null;
+      }
+    }
+
+    async function renderMergedPreview(blob) {
+      previewPages.innerHTML = '';
+      previewMeta.textContent = '';
+
+      if (typeof pdfjsLib === 'undefined') {
+        previewMeta.textContent = 'Preview library load nahi hui, par file download ke liye ready hai.';
+        previewWrap.style.display = 'block';
+        return;
+      }
+
+      try {
+        const buf = await blob.arrayBuffer();
+        const previewPdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const maxPreviewPages = Math.min(previewPdf.numPages, 10);
+
+        previewMeta.textContent = previewPdf.numPages > 10
+          ? `Showing 10 of ${previewPdf.numPages} pages`
+          : `Total Pages: ${previewPdf.numPages}`;
+        previewWrap.style.display = 'block';
+
+        for (let p = 1; p <= maxPreviewPages; p++) {
+          const page = await previewPdf.getPage(p);
+          const viewport = page.getViewport({ scale: 1.1 });
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(viewport.width));
+          canvas.height = Math.max(1, Math.round(viewport.height));
+
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          await page.render({ canvasContext: ctx, viewport }).promise;
+
+          const card = document.createElement('div');
+          card.className = 'preview-page-card';
+          card.appendChild(canvas);
+
+          const label = document.createElement('div');
+          label.className = 'preview-page-label';
+          label.textContent = `Page ${p} of ${previewPdf.numPages}`;
+          card.appendChild(label);
+
+          previewPages.appendChild(card);
+        }
+
+        await previewPdf.destroy();
+      } catch (_) {
+        previewMeta.textContent = 'Preview load nahi ho paaya, par file download ke liye ready hai.';
+        previewWrap.style.display = 'block';
+      }
     }
 
     async function inspectPdf(file) {
@@ -326,7 +513,7 @@
         title.textContent = `${idx + 1}. ${item.file.name}`;
 
         const info = document.createElement('small');
-        info.textContent = `Pages: ${item.pages} • Size: ${formatKB(item.file.size)}`;
+        info.textContent = `Pages: ${item.pages} • Size: ${formatSize(item.file.size)}`;
 
         meta.append(title, info);
 
@@ -370,6 +557,7 @@
       );
       if (!files.length) return;
 
+      clearPreviewAndOutput();
       statusMsg.textContent = 'PDF pages check ho rahe hain...';
       for (const file of files) {
         const info = await inspectPdf(file);
@@ -396,12 +584,14 @@
       } else if (act === 'del') {
         items.splice(idx, 1);
       }
+      clearPreviewAndOutput();
       renderList();
     });
 
     clearBtn.addEventListener('click', () => {
       items = [];
       pdfInput.value = '';
+      clearPreviewAndOutput();
       renderList();
       statusMsg.textContent = '';
     });
@@ -418,6 +608,7 @@
       }
 
       mergeBtn.disabled = true;
+      clearPreviewAndOutput();
       statusMsg.textContent = 'PDFs merge ho rahi hain...';
 
       try {
@@ -433,20 +624,22 @@
 
         const bytes = await mergedPdf.save();
         const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
+        lastBlobUrl = URL.createObjectURL(blob);
 
         const cleanName = (outNameEl.value || 'merged-documents')
           .trim()
           .replace(/[^a-zA-Z0-9-_]+/g, '-')
           .replace(/\.pdf$/i, '') || 'merged-documents';
 
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${cleanName}.pdf`;
-        a.click();
+        downloadLink.href = lastBlobUrl;
+        downloadLink.download = `${cleanName}.pdf`;
+        summaryText.textContent = `Merged Ready: ${mergedPdf.getPageCount()} pages • ${formatSize(blob.size)}`;
+        summaryBox.style.display = 'flex';
 
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        statusMsg.textContent = `Done! "${cleanName}.pdf" download ho gayi.`;
+        statusMsg.textContent = 'Preview generate ho raha hai...';
+        await renderMergedPreview(blob);
+
+        statusMsg.textContent = `Done! Neeche preview check karke "${cleanName}.pdf" download karein.`;
       } catch (err) {
         statusMsg.textContent = 'Merge fail hua—shayad koi PDF password-protected ya corrupted hai.';
       } finally {
