@@ -1233,3 +1233,123 @@ html, body {
         text-align: center !important;
     }
 }
+   
+
+/* ===== Header Hindi / English Toggle Button ===== */
+.lang-toggle-btn {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 20px;
+    padding: 5px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.lang-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Sarkari Jobs / Admit Card / Result Board ===== */
+.sarkari-board {
+    margin: 32px 0 10px;
+}
+
+.board-heading {
+    text-align: center;
+    font-size: 1.45rem;
+    color: var(--primary-dark, #122852);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+html.dark-theme .board-heading,
+body.dark-theme .board-heading {
+    color: #38bdf8;
+}
+
+.board-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.board-col {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.board-col-head {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 12px 14px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.jobs-head { background: #15803d; }
+.admit-head { background: #2563eb; }
+.result-head { background: #ea580c; }
+
+.board-list {
+    list-style: none;
+    padding: 12px 16px;
+    margin: 0;
+}
+
+.board-list li {
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--border-color, #cbd5e1);
+    font-size: 0.94rem;
+}
+
+.board-list li:last-child {
+    border-bottom: none;
+}
+
+.board-list li a {
+    color: #1d4ed8;
+    font-weight: 600;
+    display: block;
+    transition: color 0.2s ease;
+}
+
+.board-list li a:hover {
+    color: #15803d;
+    text-decoration: underline;
+}
+
+html.dark-theme .board-list li a,
+body.dark-theme .board-list li a {
+    color: #60a5fa;
+}
+
+html.dark-theme .board-list li a:hover,
+body.dark-theme .board-list li a:hover {
+    color: #4ade80;
+}
+
+@media (max-width: 768px) {
+    .board-grid {
+        grid-template-columns: 1fr;
+    }
+    .board-heading {
+        font-size: 1.2rem;
+    }
+}

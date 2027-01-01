@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   
 
     <title>CSC Digital Seva Portal - Portal Home</title>
     <meta name="google-site-verification" content="EfVf095QE5sYNvIMqQ_jLMKAmnca6sjpq1pZCezvUgY" />
     <meta name="description" content="Official website for CSC Digital Seva Kendra services like Aadhaar, PAN Card, and more." />
     <link rel="icon" type="image/png" href="sitelogo.png">
     <link rel="canonical" href="https://hariompal8449.github.io/Pal-CSC-portal/" />
+
+    <!-- PWA App Manifest & Theme Color -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#15803d">
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -53,6 +56,11 @@
                     <input type="text" data-key="search_placeholder" placeholder="Search services..." id="service-search" onkeyup="filterServices()">
                     <button type="button" id="searchBtn" onclick="filterServices()"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </div>
+
+                <!-- Hindi / English Quick Toggle Button -->
+                <button type="button" id="langToggleBtn" class="lang-toggle-btn" onclick="toggleQuickLanguage()" title="Switch Language (Hindi / English)">
+                    <i class="fa-solid fa-language"></i> <span id="langToggleText">हिं</span>
+                </button>
 
                 <!-- 3-Line Menu Trigger Button -->
                 <button class="hamburger-btn" id="menuToggle" aria-label="Toggle Navigation">
@@ -282,19 +290,17 @@
                 <a href="pages/cm-kamal-yojana.html" class="card-btn"><span data-key="view_service">View Service</span> <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
+            <!-- 15. Passport Seva -->
+            <div class="card" data-service="passport-seva" data-title="passport seva apply online renewal status check">
+                <div>
+                    <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-passport"></i></div>
+                    <h3 class="card-title" data-key="passport_seva_title">Passport Seva</h3>
+                    <p class="card-desc" data-key="passport_seva_desc">New Passport Apply, Renewal, Police Verification &amp; Status Check.</p>
+                </div>
+                <a href="pages/passport.html" class="card-btn"><span data-key="view_service">View Service</span> <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
 
-            <!-- Passport Seva -->
-<div class="card" data-service="passport-seva" data-title="passport seva apply online renewal status check">
-    <div>
-        <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-passport"></i></div>
-        <h3 class="card-title" data-key="passport_seva_title">Passport Seva</h3>
-        <p class="card-desc" data-key="passport_seva_desc">New Passport Apply, Renewal, Police Verification &amp; Status Check.</p>
-    </div>
-    <a href="pages/passport.html" class="card-btn"><span data-key="view_service">View Service</span> <i class="fa-solid fa-arrow-right"></i></a>
-</div>
-
-
-            <!-- 15. UP Tablet / Smartphone Yojana -->
+            <!-- 16. UP Tablet / Smartphone Yojana -->
             <div class="card" data-service="up-tablet-yojna" data-title="up tablet smartphone yojana digishakti free tablet student">
                 <div>
                     <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-tablet-screen-button"></i></div>
@@ -305,6 +311,55 @@
             </div>
 
         </div>
+
+        <!-- ===== Latest Sarkari Jobs / Admit Card / Result Board ===== -->
+        <section class="sarkari-board" id="sarkari-updates">
+            <h2 class="board-heading">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span data-key="sarkari_board_title">Latest Sarkari Updates (Jobs, Admit Card &amp; Results)</span>
+            </h2>
+
+            <div class="board-grid">
+                <!-- Column 1: Latest Jobs -->
+                <div class="board-col">
+                    <div class="board-col-head jobs-head">
+                        <i class="fa-solid fa-briefcase"></i> <span data-key="latest_jobs_title">Latest Jobs</span>
+                    </div>
+                    <ul class="board-list">
+                        <li><a href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer">SSC CGL / CHSL Online Form 2026</a></li>
+                        <li><a href="https://uppbpb.gov.in/" target="_blank" rel="noopener noreferrer">UP Police Constable Recruitment</a></li>
+                        <li><a href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener noreferrer">Railway RRB NTPC / Group D Apply</a></li>
+                        <li><a href="https://upsssc.gov.in/" target="_blank" rel="noopener noreferrer">UPSSSC PET / Lekhpal Online Form</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Admit Card -->
+                <div class="board-col">
+                    <div class="board-col-head admit-head">
+                        <i class="fa-solid fa-id-card"></i> <span data-key="admit_card_title">Admit Card</span>
+                    </div>
+                    <ul class="board-list">
+                        <li><a href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer">SSC GD / MTS Exam Admit Card</a></li>
+                        <li><a href="https://uppsc.up.nic.in/" target="_blank" rel="noopener noreferrer">UPPSC PCS Pre Admit Card</a></li>
+                        <li><a href="https://ctet.nic.in/" target="_blank" rel="noopener noreferrer">CTET Exam City &amp; Admit Card</a></li>
+                        <li><a href="https://www.indianrailways.gov.in/" target="_blank" rel="noopener noreferrer">Railway ALP / Technician Admit Card</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Results -->
+                <div class="board-col">
+                    <div class="board-col-head result-head">
+                        <i class="fa-solid fa-square-poll-vertical"></i> <span data-key="results_title">Results</span>
+                    </div>
+                    <ul class="board-list">
+                        <li><a href="https://upresults.nic.in/" target="_blank" rel="noopener noreferrer">UP Board 10th / 12th Result</a></li>
+                        <li><a href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer">SSC Final Result &amp; Cutoff List</a></li>
+                        <li><a href="https://upsssc.gov.in/" target="_blank" rel="noopener noreferrer">UPSSSC PET Score Card Download</a></li>
+                        <li><a href="https://results.cbse.nic.in/" target="_blank" rel="noopener noreferrer">CBSE Board Exam Results</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </div>
 
     <!-- Back to Top Button & Chatbot UI -->
@@ -361,163 +416,24 @@
                 </a>
             </div>
 
-
             <p class="footer-copy">&copy; 2026 CSC Digital Seva Portal | <span data-key="footer_rights">All Rights Reserved</span></p>
             <p class="footer-sub" data-key="footer_desc">Dedicated to Digital Services and Citizen Welfare</p>
         </div>
     </footer>
 
-    <!-- Website Core & Chatbot JavaScript Functions -->
+    <!-- Live Search Helper -->
     <script>
-        let isVoiceMuted = false;
-
-        document.addEventListener('DOMContentLoaded', function () {
-            const themeMenuText = document.getElementById('themeMenuText');
-            const isDarkInitial = document.documentElement.classList.contains('dark-theme');
-            if (isDarkInitial) {
-                document.body.classList.add('dark-theme');
-                if (themeMenuText) {
-                    themeMenuText.innerHTML = '<i class="fa-solid fa-sun"></i> Light Mode';
-                }
-            }
-        });
-
-        window.onscroll = function () {
-            const topBtn = document.getElementById("backToTopBtn");
-            if (topBtn) {
-                if (document.body.scrollTop > 150 || document.documentElement.scrollTop > 150) {
-                    topBtn.style.display = "block";
-                } else {
-                    topBtn.style.display = "none";
-                }
-            }
-        };
-
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function toggleSidebar() {
-            const sideMenu = document.getElementById('sideMenu');
-            const menuOverlay = document.getElementById('menuOverlay');
-            if (sideMenu && menuOverlay) {
-                sideMenu.classList.toggle('open');
-                menuOverlay.classList.toggle('active');
-            }
-        }
-
-        function toggleSubMenu() {
-            const subMenu = document.getElementById('subMenuList');
-            const icon = document.getElementById('dropdownIcon');
-            if (subMenu) {
-                subMenu.classList.toggle('show');
-                if (icon) {
-                    icon.classList.toggle('fa-chevron-down', !subMenu.classList.contains('show'));
-                    icon.classList.toggle('fa-chevron-up', subMenu.classList.contains('show'));
-                }
-            }
-        }
-
         function filterServices() {
-            const input = document.getElementById('service-search').value.toLowerCase();
+            const searchEl = document.getElementById('service-search');
+            if (!searchEl) return;
+            const input = searchEl.value.toLowerCase().trim();
             const cards = document.querySelectorAll('.card');
 
             cards.forEach(card => {
-                const title = card.getAttribute('data-title') ? card.getAttribute('data-title').toLowerCase() : '';
-                card.style.display = title.includes(input) ? "flex" : "none";
+                const title = (card.getAttribute('data-title') || '').toLowerCase();
+                const heading = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
+                card.style.display = (title.includes(input) || heading.includes(input)) ? "flex" : "none";
             });
-        }
-
-        function toggleMute() {
-            isVoiceMuted = !isVoiceMuted;
-            const muteIcon = document.getElementById('mute-icon');
-            if (muteIcon) {
-                muteIcon.className = isVoiceMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
-            }
-            if (isVoiceMuted && 'speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
-        }
-
-        function speakText(textToSpeak) {
-            if (!isVoiceMuted && 'speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(textToSpeak);
-                utterance.lang = 'en-US';
-                window.speechSynthesis.speak(utterance);
-            }
-        }
-
-        function toggleChatbot() {
-            const chatbotWindow = document.getElementById('chatbot-window');
-            if (chatbotWindow) {
-                chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
-            }
-        }
-
-        function handleKeyPress(event) {
-            if (event.key === 'Enter') {
-                sendMessage();
-            }
-        }
-
-        function sendMessage() {
-            const inputField = document.getElementById('user-input');
-            const chatBody = document.getElementById('chat-body');
-            const userText = inputField.value.trim();
-
-            if (userText === '') return;
-
-            const userMsgDiv = document.createElement('div');
-            userMsgDiv.className = 'user-msg';
-            userMsgDiv.textContent = userText;
-            chatBody.appendChild(userMsgDiv);
-
-            inputField.value = '';
-            chatBody.scrollTop = chatBody.scrollHeight;
-
-            setTimeout(() => {
-                let botReply = "Sorry, I didn't understand your query. Please ask about Aadhaar, PAN, Voter ID, or other services.";
-                
-                const lowerText = userText.toLowerCase();
-                if (lowerText.includes('aadhaar')) {
-                    botReply = "For Aadhaar, you can apply for new enrollment, update name/address, or download e-Aadhaar.";
-                } else if (lowerText.includes('pan')) {
-                    botReply = "You can apply for a new PAN card (Form 49A), make corrections, or link PAN with Aadhaar.";
-                } else if (lowerText.includes('voter')) {
-                    botReply = "For Voter ID (Form 6 for new and Form 8 for corrections), please check the Voter section.";
-                } else if (lowerText.includes('hello') || lowerText.includes('hi')) {
-                    botReply = "Hello! Which government service can I help you with today?";
-                }
-
-                const botMsgDiv = document.createElement('div');
-                botMsgDiv.className = 'bot-msg';
-                botMsgDiv.textContent = botReply;
-                chatBody.appendChild(botMsgDiv);
-                chatBody.scrollTop = chatBody.scrollHeight;
-
-                speakText(botReply);
-            }, 600);
-        }
-
-        function startVoiceRecognition() {
-            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-                const recognition = new SpeechRecognition();
-                recognition.lang = 'en-US';
-                recognition.interimResults = false;
-                recognition.maxAlternatives = 1;
-
-                recognition.onresult = function(event) {
-                    const speechResult = event.results[0][0].transcript;
-                    document.getElementById('user-input').value = speechResult;
-                    sendMessage();
-                };
-
-                recognition.start();
-            } else {
-                alert("Your browser does not support voice search.");
-            }
         }
     </script>
 
@@ -581,8 +497,14 @@
                 card13_desc: "PDF to JPG, JPG to PDF, Merger, Splitter, Compressor, Passport Photo, Signature & OCR.",
                 card14_title: "CM Kamal Yojana",
                 card14_desc: "UP women empowerment scheme (grant & loan support), eligibility check, documents, and official portal link.",
+                passport_seva_title: "Passport Seva",
+                passport_seva_desc: "New Passport Apply, Renewal, Police Verification & Status Check.",
                 card15_title: "UP Tablet / Smartphone Yojana",
                 card15_desc: "UP Free Tablet & Smartphone Yojana (DigiShakti) eligibility, required documents, and official portal links.",
+                sarkari_board_title: "Latest Sarkari Updates (Jobs, Admit Card & Results)",
+                latest_jobs_title: "Latest Jobs",
+                admit_card_title: "Admit Card",
+                results_title: "Results",
                 footer_home: "Home",
                 footer_about: "About Us",
                 footer_privacy: "Privacy Policy",
@@ -647,8 +569,14 @@
                 card13_desc: "PDF से JPG, JPG से PDF, मर्जर, स्प्लिटर, कंप्रेसर, पासपोर्ट फोटो, सिग्नेचर और OCR।",
                 card14_title: "सीएम कमल योजना",
                 card14_desc: "यूपी महिला सशक्तिकरण योजना (अनुदान एवं ऋण सहायता), पात्रता, दस्तावेज़ और आधिकारिक लिंक।",
+                passport_seva_title: "पासपोर्ट सेवा",
+                passport_seva_desc: "नया पासपोर्ट आवेदन, रिन्यूअल, पुलिस वेरिफिकेशन और स्टेटस चेक करें।",
                 card15_title: "यूपी टैबलेट / स्मार्टफोन योजना",
                 card15_desc: "यूपी फ्री टैबलेट और स्मार्टफोन योजना (DigiShakti) पात्रता, दस्तावेज़ और आधिकारिक पोर्टल लिंक।",
+                sarkari_board_title: "नवीनतम सरकारी अपडेट (भर्ती, एडमिट कार्ड और रिजल्ट)",
+                latest_jobs_title: "नवीनतम भर्तियाँ (Latest Jobs)",
+                admit_card_title: "एडमिट कार्ड (Admit Card)",
+                results_title: "रिजल्ट (Results)",
                 footer_home: "होम",
                 footer_about: "हमारे बारे में",
                 footer_privacy: "गोपनीयता नीति",
@@ -713,8 +641,14 @@
                 card13_desc: "PDF થી JPG, JPG થી PDF, મર્જર, સ્પ્લિટર, કમ્પ્રેસર, પાસપોર્ટ ફોટો, સિગ્નેચર અને OCR.",
                 card14_title: "CM કમલ યોજના",
                 card14_desc: "UP મહિલા સશક્તિકરણ યોજના (ગ્રાન્ટ અને લોન સહાય), પાત્રતા, દસ્તાવેજો અને સત્તાવાર લિંક.",
+                passport_seva_title: "પાસપોર્ટ સેવા",
+                passport_seva_desc: "નવો પાસપોર્ટ અરજી, રિન્યુઅલ, પોલીસ વેરિફિકેશન અને સ્ટેટસ ચેક.",
                 card15_title: "UP ટેબ્લેટ / સ્માર્ટફોન યોજના",
                 card15_desc: "UP ફ્રી ટેબ્લેટ અને સ્માર્ટફોન યોજના (DigiShakti) પાત્રતા, દસ્તાવેજો અને પોર્ટલ લિંક્સ.",
+                sarkari_board_title: "નવીનતમ સરકારી અપડેટ્સ (ભરતી, એડમિટ કાર્ડ અને રિઝલ્ટ)",
+                latest_jobs_title: "નવીનતમ ભરતી",
+                admit_card_title: "એડમિટ કાર્ડ",
+                results_title: "રિઝલ્ટ",
                 footer_home: "હોમ",
                 footer_about: "અમારા વિશે",
                 footer_privacy: "પ્રાઈવસી પોલિસી",
@@ -779,8 +713,14 @@
                 card13_desc: "PDF ते JPG, JPG ते PDF, मर्जर, स्प्लिटर, कंप्रेसर, पासपोर्ट फोटो, सिग्नेचर आणि OCR.",
                 card14_title: "CM कमल योजना",
                 card14_desc: "UP महिला सक्षमीकरण योजना (अनुदान व कर्ज सहाय्य), पात्रता, कागदपत्रे आणि अधिकृत लिंक.",
+                passport_seva_title: "पासपोर्ट सेवा",
+                passport_seva_desc: "नवीन पासपोर्ट अर्ज, नूतनीकरण, पोलीस पडताळणी आणि स्टेटस तपासा.",
                 card15_title: "UP टॅब्लेट / स्मार्टफोन योजना",
                 card15_desc: "UP मोफत टॅब्लेट आणि स्मार्टफोन योजना (DigiShakti) पात्रता, कागदपत्रे आणि पोर्टल लिंक.",
+                sarkari_board_title: "नवीनतम सरकारी अपडेट्स (भरती, प्रवेशपत्र आणि निकाल)",
+                latest_jobs_title: "नवीनतम भरती",
+                admit_card_title: "प्रवेशपत्र (Admit Card)",
+                results_title: "निकाल (Results)",
                 footer_home: "होम",
                 footer_about: "आमच्याबद्दल",
                 footer_privacy: "गोपनीयता धोरण",
@@ -791,33 +731,60 @@
         };
 
         function changeLanguage(lang) {
+            const safeLang = translations[lang] ? lang : 'en';
             try {
-                localStorage.setItem('selectedLang', lang);
+                localStorage.setItem('selectedLang', safeLang);
             } catch (e) {}
+
             document.querySelectorAll('[data-key]').forEach(element => {
                 const key = element.getAttribute('data-key');
-                if (translations[lang] && translations[lang][key]) {
+                if (translations[safeLang] && translations[safeLang][key]) {
                     if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
-                        element.placeholder = translations[lang][key];
+                        element.placeholder = translations[safeLang][key];
                     } else {
-                        element.innerText = translations[lang][key];
+                        element.innerText = translations[safeLang][key];
                     }
                 }
             });
+
+            // Sync sidebar dropdown & header quick toggle button
+            const selectBox = document.getElementById('languageSelect');
+            if (selectBox) selectBox.value = safeLang;
+
+            const langToggleText = document.getElementById('langToggleText');
+            if (langToggleText) {
+                langToggleText.textContent = safeLang === 'hi' ? 'EN' : 'हिं';
+            }
+        }
+
+        function toggleQuickLanguage() {
+            let current = 'en';
+            try {
+                current = localStorage.getItem('selectedLang') || 'en';
+            } catch (e) {}
+            changeLanguage(current === 'hi' ? 'en' : 'hi');
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('selectedLang') || 'en';
-            const selectBox = document.getElementById('languageSelect');
-            if (selectBox) {
-                selectBox.value = savedLang;
-            }
+            let savedLang = 'en';
+            try {
+                savedLang = localStorage.getItem('selectedLang') || 'en';
+            } catch (e) {}
             changeLanguage(savedLang);
         });
     </script>
 
-    <!-- Note: Agar folder ka naam small 'js' hai toh 'JS/' ko 'js/' kar dein -->
+    <!-- Core Scripts (Note: Folder ka exact naam check karein: JS ya js) -->
     <script src="JS/script.js"></script>
     <script src="JS/chatbot.js"></script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
 </body>
 </html>

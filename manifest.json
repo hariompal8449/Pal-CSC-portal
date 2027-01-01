@@ -1,0 +1,21 @@
+{
+  "name": "H.P. CSC Digital Seva Portal",
+  "short_name": "CSC Portal",
+  "description": "All major government services, PDF tools, and digital citizen utilities in one place.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#15803d",
+  "icons": [
+    {
+      "src": "./images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
