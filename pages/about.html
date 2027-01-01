@@ -13,6 +13,9 @@
             try {
                 if (localStorage.getItem('theme') === 'dark') {
                     document.documentElement.classList.add('dark-theme');
+                    document.addEventListener('DOMContentLoaded', () => {
+                        document.body.classList.add('dark-theme');
+                    });
                 }
             } catch (e) {}
         })();
@@ -24,8 +27,12 @@
             background-attachment: fixed;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
+            min-height: 100vh;
             color: #333333;
+        }
+        .page-wrap {
+            padding: 40px 20px;
         }
         .container {
             max-width: 900px;
@@ -195,7 +202,7 @@
 
         /* Mobile Responsive Padding */
         @media (max-width: 600px) {
-            body {
+            .page-wrap {
                 padding: 20px 12px;
             }
             .header-banner {
@@ -212,58 +219,74 @@
 </head>
 <body>
 
-    <div class="container">
-        <div class="header-banner">
-            <i class="fa-solid fa-circle-info"></i>
-            <h1>About Our Portal</h1>
-            <p>Digital Empowerment &amp; Government Services at Your Fingertips</p>
-        </div>
-
-        <div class="content-body">
-            <div class="section-title">
-                <i class="fa-solid fa-bullseye"></i> Our Mission
-            </div>
-            <p>
-                Welcome to the <strong>CSC Digital Seva Portal</strong>. Our primary objective is to provide citizens with quick, secure, and seamless access to essential government and digital schemes. In today's digital age, our platform brings all important links and services together in one place so you don't have to wander around for updates, documents, or scholarship details.
-            </p>
-
-            <div class="section-title">
-                <i class="fa-solid fa-star"></i> Key Features
-            </div>
-            
-            <div class="features-grid">
-                <div class="feature-box">
-                    <h4><i class="fa-solid fa-bolt" style="color: #f59e0b;"></i> Fast &amp; Easy</h4>
-                    <p>Instant and seamless access to government services and application links.</p>
-                </div>
-                <div class="feature-box">
-                    <h4><i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> 100% Reliable</h4>
-                    <p>Verified links directing to official government web portals.</p>
-                </div>
-                <div class="feature-box">
-                    <h4><i class="fa-solid fa-language" style="color: #8b5cf6;"></i> Multi-Language</h4>
-                    <p>Full support for Hindi, English, Gujarati, and Marathi languages.</p>
-                </div>
-                <div class="feature-box">
-                    <h4><i class="fa-solid fa-headset" style="color: #ef4444;"></i> Support &amp; Updates</h4>
-                    <p>Regular updates and alerts via WhatsApp and YouTube channels.</p>
-                </div>
+    <div class="page-wrap">
+        <div class="container">
+            <div class="header-banner">
+                <i class="fa-solid fa-circle-info"></i>
+                <h1>About Our Portal</h1>
+                <p>Digital Empowerment &amp; Government Services at Your Fingertips</p>
             </div>
 
-            <div class="section-title">
-                <i class="fa-solid fa-handshake"></i> Connect With Us
-            </div>
-            <p>
-                We continuously work to improve this portal to ensure you have a hassle-free digital experience. If you have any suggestions or wish to receive our latest updates, feel free to connect through our official social channels.
-            </p>
+            <div class="content-body">
+                <div class="section-title">
+                    <i class="fa-solid fa-bullseye"></i> Our Mission
+                </div>
+                <p>
+                    Welcome to the <strong>CSC Digital Seva Portal</strong>. Our primary objective is to provide citizens with quick, secure, and seamless access to essential government and digital schemes. In today's digital age, our platform brings all important links and services together in one place so you don't have to wander around for updates, documents, or scholarship details.
+                </p>
 
-            <div class="footer-action">
-                <a href="../index.html" class="back-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Back to Home
-                </a>
+                <div class="section-title">
+                    <i class="fa-solid fa-star"></i> Key Features
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <h4><i class="fa-solid fa-bolt" style="color: #f59e0b;"></i> Fast &amp; Easy</h4>
+                        <p>Instant and seamless access to government services and application links.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4><i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> 100% Reliable</h4>
+                        <p>Verified links directing to official government web portals.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4><i class="fa-solid fa-language" style="color: #8b5cf6;"></i> Multi-Language</h4>
+                        <p>Full support for Hindi, English, Gujarati, and Marathi languages.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4><i class="fa-solid fa-headset" style="color: #ef4444;"></i> Support &amp; Updates</h4>
+                        <p>Regular updates and alerts via WhatsApp and YouTube channels.</p>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <i class="fa-solid fa-handshake"></i> Connect With Us
+                </div>
+                <p>
+                    We continuously work to improve this portal to ensure you have a hassle-free digital experience. If you have any suggestions or wish to receive our latest updates, feel free to connect through our official social channels.
+                </p>
+
+                <div class="footer-action">
+                    <a href="../index.html" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
             </div>
         </div>
     </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <p class="footer-copy">&copy; 2027 CSC Digital Seva Portal | All Rights Reserved</p>
+        </div>
+    </footer>
 
 </body>
 </html>

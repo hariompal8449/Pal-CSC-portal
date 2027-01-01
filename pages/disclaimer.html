@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disclaimer | CSC Digital Seva Portal</title>
+  <meta name="description" content="Official Disclaimer for CSC Digital Seva Portal clarifying non-affiliation with any government body or CSC SPV." />
+  <link rel="stylesheet" href="../css/style.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Dark Mode State Check -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('dark-theme');
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #f97316 0%, #ef4444 50%, #db2777 100%);
+      color: #1e293b;
+    }
+    html.dark-theme body,
+    body.dark-theme {
+      background: linear-gradient(135deg, #1e1b4b 0%, #450a0a 50%, #431407 100%);
+      color: #e2e8f0;
+    }
+    .legal-wrap {
+      max-width: 880px;
+      margin: 30px auto;
+      padding: 0 14px;
+    }
+    .legal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      line-height: 1.7;
+      color: #1e293b;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25);
+    }
+    html.dark-theme .legal-card,
+    body.dark-theme .legal-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+    }
+    .legal-hero {
+      background: linear-gradient(135deg, #dc2626 0%, #ea580c 55%, #f59e0b 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 32px 20px 26px;
+    }
+    .hero-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 12px;
+      background: #ffffff;
+      color: #dc2626;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    .legal-hero h1 {
+      margin: 0;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .legal-body {
+      padding: 26px 24px 30px;
+    }
+    .notice-box {
+      background: linear-gradient(135deg, #fef2f2, #fff7ed);
+      border: 1px solid #fecaca;
+      border-left: 5px solid #dc2626;
+      padding: 15px 18px;
+      border-radius: 10px;
+      margin: 0 0 20px;
+      font-weight: 600;
+      color: #991b1b;
+    }
+    html.dark-theme .notice-box,
+    body.dark-theme .notice-box {
+      background: rgba(220, 38, 38, 0.14);
+      border-color: rgba(248, 113, 113, 0.35);
+      border-left-color: #ef4444;
+      color: #fca5a5;
+    }
+    .section-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #ea580c;
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+    html.dark-theme .section-box,
+    body.dark-theme .section-box {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .section-box.c-red    { border-left-color: #dc2626; }
+    .section-box.c-amber  { border-left-color: #d97706; }
+    .section-box.c-blue   { border-left-color: #2563eb; }
+    .section-box.c-green  { border-left-color: #16a34a; }
+    .section-box.c-purple { border-left-color: #7c3aed; }
+
+    .legal-card h2 {
+      font-size: 1.12rem;
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .section-box.c-red h2    { color: #b91c1c; }
+    .section-box.c-amber h2  { color: #b45309; }
+    .section-box.c-blue h2   { color: #1d4ed8; }
+    .section-box.c-green h2  { color: #15803d; }
+    .section-box.c-purple h2 { color: #6d28d9; }
+
+    html.dark-theme .section-box h2,
+    body.dark-theme .section-box h2 {
+      color: #fb923c;
+    }
+    .section-box p:last-child,
+    .section-box ul:last-child {
+      margin-bottom: 0;
+    }
+    .legal-card ul {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+    }
+    .legal-card li {
+      margin-bottom: 6px;
+    }
+    .legal-card a {
+      color: #ea580c;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    html.dark-theme .legal-card a,
+    body.dark-theme .legal-card a {
+      color: #fb923c;
+    }
+    .btn-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .home-btn {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #ffffff !important;
+      text-decoration: none !important;
+      padding: 11px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+    }
+    .home-btn:hover {
+      opacity: 0.92;
+    }
+    @media (max-width: 600px) {
+      .legal-wrap { margin: 16px auto; }
+      .legal-body { padding: 18px 14px 22px; }
+      .legal-hero h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="legal-wrap">
+    <div class="legal-card">
+      <div class="legal-hero">
+        <div class="hero-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h1>Disclaimer</h1>
+      </div>
+
+      <div class="legal-body">
+        <div class="notice-box">
+          Important Notice: This website is NOT an official government website, nor is it affiliated with CSC e-Governance Services India Limited (CSC SPV), UIDAI, Income Tax Department, or any Central/State Government agency. This is an independent informational and free document-utility portal created for public assistance.
+        </div>
+
+        <div class="section-box c-red">
+          <h2>1. Informational Purpose Only</h2>
+          <p>
+            All information published on this website regarding government schemes, Aadhaar, PAN Card, Voter ID, Pension, Scholarships, Sarkari Jobs, Admit Cards, and Results is provided in good faith for general awareness and educational purposes only.
+          </p>
+        </div>
+
+        <div class="section-box c-amber">
+          <h2>2. Verification from Official Portals</h2>
+          <p>
+            Government rules, fees, eligibility criteria, and last dates change frequently. While we strive to keep information accurate and up to date, we make no warranties about completeness or accuracy. Visitors are strongly advised to verify all details directly on the respective <strong>official government (.gov.in / .nic.in) websites</strong> before applying or making any payment.
+          </p>
+        </div>
+
+        <div class="section-box c-blue">
+          <h2>3. No Government Fees or Applications Collected</h2>
+          <ul>
+            <li>We do not process official government applications on our website.</li>
+            <li>We do not ask users for bank details, OTPs, passwords, or government application fees.</li>
+            <li>All official links redirect you directly to the respective government portals.</li>
+          </ul>
+        </div>
+
+        <div class="section-box c-green">
+          <h2>4. Free Online Tools Disclaimer</h2>
+          <p>
+            Our free PDF and image tools (such as PDF Compressor, Merger, Form Filler, etc.) run locally in your browser and are provided "as is". Always review the downloaded output file before uploading it to any official portal.
+          </p>
+        </div>
+
+        <div class="section-box c-purple">
+          <h2>5. Contact Us</h2>
+          <p>
+            If you spot any outdated link, factual error, or copyright concern, please inform us via our <a href="contact.html">Contact Us</a> page and we will update or remove it promptly.
+          </p>
+        </div>
+
+        <div class="btn-wrap">
+          <a href="../index.html" class="home-btn">
+            <i class="fa-solid fa-house"></i> Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <p class="footer-copy">&copy; 2027 CSC Digital Seva Portal | All Rights Reserved</p>
+    </div>
+  </footer>
+</body>
+</html>

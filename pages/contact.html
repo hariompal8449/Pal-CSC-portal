@@ -13,6 +13,9 @@
             try {
                 if (localStorage.getItem('theme') === 'dark') {
                     document.documentElement.classList.add('dark-theme');
+                    document.addEventListener('DOMContentLoaded', () => {
+                        document.body.classList.add('dark-theme');
+                    });
                 }
             } catch (e) {}
         })();
@@ -24,8 +27,12 @@
             background-attachment: fixed;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
+            min-height: 100vh;
             color: #333333;
+        }
+        .page-wrap {
+            padding: 40px 20px;
         }
         .container {
             max-width: 900px;
@@ -200,7 +207,7 @@
 
         /* Mobile Responsive Padding */
         @media (max-width: 600px) {
-            body {
+            .page-wrap {
                 padding: 20px 12px;
             }
             .header-banner {
@@ -217,55 +224,71 @@
 </head>
 <body>
 
-    <div class="container">
-        <div class="header-banner">
-            <i class="fa-solid fa-headset"></i>
-            <h1>Contact Us</h1>
-            <p>Get in touch with us through our official social channels and support links</p>
-        </div>
-
-        <div class="content-body">
-            <div class="section-title">
-                <i class="fa-solid fa-address-book"></i> Connect With Us
-            </div>
-            <p>
-                If you have any questions regarding any service, form, or portal update, or if you wish to share your feedback and suggestions, please feel free to reach out to us through our official platforms below:
-            </p>
-
-            <div class="contact-grid">
-                <a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer" class="contact-card" style="border-top-color: #25d366;">
-                    <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
-                    <h4>WhatsApp Channel</h4>
-                    <span>Join for instant updates &amp; alerts</span>
-                </a>
-
-                <a href="https://youtube.com/@hariompaloffical?si=9wmts3mOF4OsRF2a" target="_blank" rel="noopener noreferrer" class="contact-card" style="border-top-color: #ff0000;">
-                    <i class="fa-brands fa-youtube" style="color: #ff0000;"></i>
-                    <h4>YouTube Channel</h4>
-                    <span>Watch video tutorials &amp; guidelines</span>
-                </a>
-
-                <a href="https://www.linkedin.com/in/hariom-pal-3913b4384" target="_blank" rel="noopener noreferrer" class="contact-card" style="border-top-color: #0a66c2;">
-                    <i class="fa-brands fa-linkedin" style="color: #0a66c2;"></i>
-                    <h4>LinkedIn Profile</h4>
-                    <span>Connect on professional network</span>
-                </a>
+    <div class="page-wrap">
+        <div class="container">
+            <div class="header-banner">
+                <i class="fa-solid fa-headset"></i>
+                <h1>Contact Us</h1>
+                <p>Get in touch with us through our official social channels and support links</p>
             </div>
 
-            <div class="section-title" style="margin-top: 30px;">
-                <i class="fa-solid fa-clock"></i> Support Availability
-            </div>
-            <p>
-                Our team remains active on these official channels to help resolve your queries promptly. Please ensure you use only our official links for all interactions.
-            </p>
+            <div class="content-body">
+                <div class="section-title">
+                    <i class="fa-solid fa-address-book"></i> Connect With Us
+                </div>
+                <p>
+                    If you have any questions regarding any service, form, or portal update, or if you wish to share your feedback and suggestions, please feel free to reach out to us through our official platforms below:
+                </p>
 
-            <div class="footer-action">
-                <a href="../index.html" class="back-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Back to Home
-                </a>
+                <div class="contact-grid">
+                    <a href="https://whatsapp.com/channel/0029VbDDQxCHgZWdzLBAbC2T" target="_blank" rel="noopener noreferrer" class="contact-card" style="border-top-color: #25d366;">
+                        <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+                        <h4>WhatsApp Channel</h4>
+                        <span>Join for instant updates &amp; alerts</span>
+                    </a>
+
+                    <a href="https://youtube.com/@hariompaloffical?si=9wmts3mOF4OsRF2a" target="_blank" rel="noopener noreferrer" class="contact-card" style="border-top-color: #ff0000;">
+                        <i class="fa-brands fa-youtube" style="color: #ff0000;"></i>
+                        <h4>YouTube Channel</h4>
+                        <span>Watch video tutorials &amp; guidelines</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/hariom-pal-3913b4384" target="_blank" rel="noopener noreferrer" class="contact-card" style="border-top-color: #0a66c2;">
+                        <i class="fa-brands fa-linkedin" style="color: #0a66c2;"></i>
+                        <h4>LinkedIn Profile</h4>
+                        <span>Connect on professional network</span>
+                    </a>
+                </div>
+
+                <div class="section-title" style="margin-top: 30px;">
+                    <i class="fa-solid fa-clock"></i> Support Availability
+                </div>
+                <p>
+                    Our team remains active on these official channels to help resolve your queries promptly. Please ensure you use only our official links for all interactions.
+                </p>
+
+                <div class="footer-action">
+                    <a href="../index.html" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
             </div>
         </div>
     </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <p class="footer-copy">&copy; 2027 CSC Digital Seva Portal | All Rights Reserved</p>
+        </div>
+    </footer>
 
 </body>
 </html>

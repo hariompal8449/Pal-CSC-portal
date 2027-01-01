@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | CSC Digital Seva Portal</title>
+  <meta name="description" content="Privacy Policy for CSC Digital Seva Portal explaining cookies, Google AdSense, and local browser-based tool privacy." />
+  <link rel="stylesheet" href="../css/style.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Dark Mode State Check -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('dark-theme');
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 50%, #7c3aed 100%);
+      color: #1e293b;
+    }
+    html.dark-theme body,
+    body.dark-theme {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0c4a6e 100%);
+      color: #e2e8f0;
+    }
+    .legal-wrap {
+      max-width: 880px;
+      margin: 30px auto;
+      padding: 0 14px;
+    }
+    .legal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      line-height: 1.7;
+      color: #1e293b;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25);
+    }
+    html.dark-theme .legal-card,
+    body.dark-theme .legal-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+    }
+    .legal-hero {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 55%, #059669 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 32px 20px 26px;
+    }
+    .hero-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 12px;
+      background: #ffffff;
+      color: #0284c7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    .legal-hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .updated-date {
+      display: inline-block;
+      margin: 0;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+    }
+    .legal-body {
+      padding: 26px 24px 30px;
+    }
+    .intro-para {
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+    .section-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #0284c7;
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+    html.dark-theme .section-box,
+    body.dark-theme .section-box {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .section-box.c-green  { border-left-color: #16a34a; }
+    .section-box.c-blue   { border-left-color: #2563eb; }
+    .section-box.c-purple { border-left-color: #7c3aed; }
+    .section-box.c-orange { border-left-color: #ea580c; }
+    .section-box.c-pink   { border-left-color: #db2777; }
+    .section-box.c-teal   { border-left-color: #0d9488; }
+    .section-box.c-indigo { border-left-color: #4f46e5; }
+
+    .legal-card h2 {
+      font-size: 1.12rem;
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    html.dark-theme .legal-card h2,
+    body.dark-theme .legal-card h2 {
+      color: #38bdf8;
+    }
+    .section-box.c-green h2  { color: #15803d; }
+    .section-box.c-blue h2   { color: #1d4ed8; }
+    .section-box.c-purple h2 { color: #6d28d9; }
+    .section-box.c-orange h2 { color: #c2410c; }
+    .section-box.c-pink h2   { color: #be185d; }
+    .section-box.c-teal h2   { color: #0f766e; }
+    .section-box.c-indigo h2 { color: #4338ca; }
+
+    html.dark-theme .section-box h2,
+    body.dark-theme .section-box h2 {
+      color: #38bdf8;
+    }
+    .section-box p:last-child,
+    .section-box ul:last-child {
+      margin-bottom: 0;
+    }
+    .legal-card ul {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+    }
+    .legal-card li {
+      margin-bottom: 6px;
+    }
+    .legal-card a {
+      color: #2563eb;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    html.dark-theme .legal-card a,
+    body.dark-theme .legal-card a {
+      color: #60a5fa;
+    }
+    .btn-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .home-btn {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff !important;
+      text-decoration: none !important;
+      padding: 11px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+    }
+    .home-btn:hover {
+      opacity: 0.92;
+    }
+    @media (max-width: 600px) {
+      .legal-wrap { margin: 16px auto; }
+      .legal-body { padding: 18px 14px 22px; }
+      .legal-hero h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="legal-wrap">
+    <div class="legal-card">
+      <div class="legal-hero">
+        <div class="hero-icon">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <h1>Privacy Policy</h1>
+        <p class="updated-date"><strong>Last Updated:</strong> January 2027</p>
+      </div>
+
+      <div class="legal-body">
+        <p class="intro-para">
+          Welcome to <strong>CSC Digital Seva Portal</strong> (accessible from
+          <a href="https://hariompal8449.github.io/Pal-CSC-portal/" target="_blank" rel="noopener noreferrer">hariompal8449.github.io/Pal-CSC-portal</a>).
+          Protecting the privacy of our visitors is one of our main priorities. This Privacy Policy explains what types of information are collected and how we use it.
+        </p>
+
+        <div class="section-box c-green">
+          <h2>1. Document &amp; File Privacy (PDF / Photo Tools)</h2>
+          <p>
+            All online utility tools on this website (such as PDF Compressor, PDF Merger, PDF Form Filler, Photo Resizer, Passport Photo Maker, and OCR tools) work <strong>100% locally inside your web browser</strong> using client-side JavaScript.
+          </p>
+          <ul>
+            <li>We <strong>do not upload, store, view, or share</strong> any PDF, photo, signature, or personal document you select in our tools.</li>
+            <li>Your files remain strictly on your own device and are cleared automatically when you close or refresh the page.</li>
+          </ul>
+        </div>
+
+        <div class="section-box c-blue">
+          <h2>2. Information We Collect</h2>
+          <p>
+            We do not require users to create an account or submit personal identity numbers to browse this portal. We only use browser <strong>localStorage</strong> to remember your basic preferences, such as:
+          </p>
+          <ul>
+            <li>Selected website language (English, Hindi, Gujarati, Marathi)</li>
+            <li>Theme preference (Light Mode or Dark Mode)</li>
+          </ul>
+          <p>
+            If you contact us directly via our Contact Us page, we may receive your name, email address, and message solely to reply to your inquiry.
+          </p>
+        </div>
+
+        <div class="section-box c-purple">
+          <h2>3. Cookies and Web Beacons</h2>
+          <p>
+            Like most websites, we may use standard cookies to improve user experience, analyze traffic, and customize web content based on browser type or user preferences.
+          </p>
+        </div>
+
+        <div class="section-box c-orange">
+          <h2>4. Google AdSense &amp; Third-Party Advertising</h2>
+          <p>
+            In the future, we may display advertisements through <strong>Google AdSense</strong> and other third-party ad partners.
+          </p>
+          <ul>
+            <li>Google, as a third-party vendor, uses cookies (including the DoubleClick DART cookie) to serve ads to visitors based on their visits to this and other websites on the internet.</li>
+            <li>Users may opt out of personalized advertising by visiting <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings &amp; Privacy Policy</a>.</li>
+            <li>We have no access to or control over cookies used by third-party advertisers.</li>
+          </ul>
+        </div>
+
+        <div class="section-box c-pink">
+          <h2>5. External Government &amp; Third-Party Links</h2>
+          <p>
+            Our portal contains direct links to official government portals (such as UIDAI, NSDL, NVSP, PM-KISAN, SSC, etc.) for public convenience. Once you leave our website, we are not responsible for the privacy practices or content of those external websites.
+          </p>
+        </div>
+
+        <div class="section-box c-teal">
+          <h2>6. Children's Information</h2>
+          <p>
+            We do not knowingly collect any Personal Identifiable Information from children under the age of 13. If you believe your child provided such information on our website, please contact us immediately so we can remove it.
+          </p>
+        </div>
+
+        <div class="section-box c-indigo">
+          <h2>7. Consent &amp; Contact</h2>
+          <p>
+            By using our website, you hereby consent to our Privacy Policy and agree to its terms. If you have any questions, please reach out through our <a href="contact.html">Contact Us</a> page.
+          </p>
+        </div>
+
+        <div class="btn-wrap">
+          <a href="../index.html" class="home-btn">
+            <i class="fa-solid fa-house"></i> Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <p class="footer-copy">&copy; 2027 CSC Digital Seva Portal | All Rights Reserved</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -13,6 +13,9 @@
             try {
                 if (localStorage.getItem('theme') === 'dark') {
                     document.documentElement.classList.add('dark-theme');
+                    document.addEventListener('DOMContentLoaded', () => {
+                        document.body.classList.add('dark-theme');
+                    });
                 }
             } catch (e) {}
         })();
@@ -24,8 +27,12 @@
             background-attachment: fixed;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
+            min-height: 100vh;
             color: #333333;
+        }
+        .page-wrap {
+            padding: 40px 20px;
         }
         .container {
             max-width: 900px;
@@ -200,7 +207,7 @@
 
         /* Mobile Responsive Padding */
         @media (max-width: 600px) {
-            body {
+            .page-wrap {
                 padding: 20px 12px;
             }
             .header-banner {
@@ -220,58 +227,74 @@
 </head>
 <body>
 
-    <div class="container">
-        <div class="header-banner">
-            <i class="fa-solid fa-file-contract"></i>
-            <h1>Terms &amp; Conditions</h1>
-            <p>Please read these terms carefully before using our digital portal services</p>
-        </div>
-
-        <div class="content-body">
-            <div class="section-title">
-                <i class="fa-solid fa-circle-exclamation"></i> Introduction &amp; Usage Policy
-            </div>
-            <p>
-                All information, links, and digital assistance provided on the CSC Digital Seva Portal are strictly for the convenience of citizens. By using this website, you agree to comply with all our terms and conditions.
-            </p>
-
-            <div class="section-title">
-                <i class="fa-solid fa-list-check"></i> Key Guidelines &amp; Rules
+    <div class="page-wrap">
+        <div class="container">
+            <div class="header-banner">
+                <i class="fa-solid fa-file-contract"></i>
+                <h1>Terms &amp; Conditions</h1>
+                <p>Please read these terms carefully before using our digital portal services</p>
             </div>
 
-            <div class="terms-grid">
-                <div class="term-box">
-                    <h4><i class="fa-solid fa-shield-halved" style="color: #4f46e5;"></i> 1. Official Verification</h4>
-                    <p>We provide official links to government schemes, but users are strongly advised to cross-verify details on official government portals for final document submissions or payments.</p>
+            <div class="content-body">
+                <div class="section-title">
+                    <i class="fa-solid fa-circle-exclamation"></i> Introduction &amp; Usage Policy
                 </div>
-                <div class="term-box">
-                    <h4><i class="fa-solid fa-user-lock" style="color: #10b981;"></i> 2. User Responsibility</h4>
-                    <p>Do not share confidential personal information (such as Aadhaar/PAN numbers) on unauthorized platforms. Forms and samples provided here are for guidance purposes only.</p>
-                </div>
-                <div class="term-box">
-                    <h4><i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> 3. Disclaimer of Liability</h4>
-                    <p>While we strive to keep information accurate, the portal will not be held responsible for technical errors, data changes, or modifications in government guidelines.</p>
-                </div>
-                <div class="term-box">
-                    <h4><i class="fa-solid fa-copyright" style="color: #8b5cf6;"></i> 4. Content &amp; Intellectual Property</h4>
-                    <p>The design, layout, and content of this website are protected. These terms are subject to periodic review and updates as needed.</p>
-                </div>
-            </div>
+                <p>
+                    All information, links, and digital assistance provided on the CSC Digital Seva Portal are strictly for the convenience of citizens. By using this website, you agree to comply with all our terms and conditions.
+                </p>
 
-            <div class="section-title">
-                <i class="fa-solid fa-headset"></i> Need Help?
-            </div>
-            <p>
-                If you have any questions or concerns regarding our Terms &amp; Conditions, you can reach out to us via our official support channels, WhatsApp, or YouTube.
-            </p>
+                <div class="section-title">
+                    <i class="fa-solid fa-list-check"></i> Key Guidelines &amp; Rules
+                </div>
 
-            <div class="footer-action">
-                <a href="../index.html" class="back-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Back to Home
-                </a>
+                <div class="terms-grid">
+                    <div class="term-box">
+                        <h4><i class="fa-solid fa-shield-halved" style="color: #4f46e5;"></i> 1. Official Verification</h4>
+                        <p>We provide official links to government schemes, but users are strongly advised to cross-verify details on official government portals for final document submissions or payments.</p>
+                    </div>
+                    <div class="term-box">
+                        <h4><i class="fa-solid fa-user-lock" style="color: #10b981;"></i> 2. User Responsibility</h4>
+                        <p>Do not share confidential personal information (such as Aadhaar/PAN numbers) on unauthorized platforms. Forms and samples provided here are for guidance purposes only.</p>
+                    </div>
+                    <div class="term-box">
+                        <h4><i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> 3. Disclaimer of Liability</h4>
+                        <p>While we strive to keep information accurate, the portal will not be held responsible for technical errors, data changes, or modifications in government guidelines.</p>
+                    </div>
+                    <div class="term-box">
+                        <h4><i class="fa-solid fa-copyright" style="color: #8b5cf6;"></i> 4. Content &amp; Intellectual Property</h4>
+                        <p>The design, layout, and content of this website are protected. These terms are subject to periodic review and updates as needed.</p>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <i class="fa-solid fa-headset"></i> Need Help?
+                </div>
+                <p>
+                    If you have any questions or concerns regarding our Terms &amp; Conditions, you can reach out to us via our official support channels, WhatsApp, or YouTube.
+                </p>
+
+                <div class="footer-action">
+                    <a href="../index.html" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
             </div>
         </div>
     </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <p class="footer-copy">&copy; 2027 CSC Digital Seva Portal | All Rights Reserved</p>
+        </div>
+    </footer>
 
 </body>
 </html>
