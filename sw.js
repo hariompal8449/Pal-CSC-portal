@@ -1,4 +1,4 @@
-const CACHE_NAME = 'csc-portal-v5';
+const CACHE_NAME = 'csc-portal-v6';
 
 // Install hote hi turant active ho jaye (wait na kare)
 self.addEventListener('install', (event) => {

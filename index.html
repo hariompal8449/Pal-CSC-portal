@@ -782,13 +782,26 @@
     <script src="JS/script.js"></script>
     <script src="JS/chatbot.js"></script>
 
-    <!-- PWA Service Worker Registration -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
-            });
-        }
-    </script>
+   <!-- PWA Service Worker + Auto-Refresh on Update -->
+<script>
+  if ('serviceWorker' in navigator) {
+    let refreshing = false;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        reg.update();
+      }).catch((err) => {
+        console.log('SW registration failed:', err);
+      });
+    });
+  }
+</script>
+
 </body>
 </html>
